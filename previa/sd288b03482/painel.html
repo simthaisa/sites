@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0f0d0c;--card:#1a1613;--card2:#221d19;--line:rgba(201,164,106,.22);--gold:#C9A46A;--gold2:#E7CC97;--txt:#F4ECE2;--soft:#a89a84;--s:#E7CC97;--l:#8fd1c0}
+:root{--bg:#0f0d0c;--card:#1a1613;--card2:#221d19;--line:rgba(201,164,106,.22);--gold:#C9A46A;--gold2:#E7CC97;--txt:#F4ECE2;--soft:#a89a84;--s:#F08DB0;--l:#F5A25D}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--bg);color:var(--txt);font:400 15px/1.45 Jost,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;color:inherit}
@@ -94,7 +94,14 @@ nav.tb .mid svg{width:54px;height:54px;padding:14px;border-radius:50%;background
 .pin p{color:var(--soft);font-size:14px}
 .test{font-size:12px;color:var(--soft);text-align:center;margin-top:18px}
 .load{text-align:center;color:var(--soft);padding:30px}
-#sbox textarea{width:100%;box-sizing:border-box;background:#1b1815;color:#f4ece2;border:1px solid #3a332b;border-radius:14px;padding:14px;font:400 16px/1.45 Jost,sans-serif;margin:6px 0 10px;resize:vertical}#sbox .go2{width:100%;padding:14px;border-radius:40px;border:1px solid #c9a46a;background:transparent;color:#e7cc97;font:600 15px Jost,sans-serif;margin-bottom:6px}</style>
+#sbox textarea{width:100%;box-sizing:border-box;background:#1b1815;color:#f4ece2;border:1px solid #3a332b;border-radius:14px;padding:14px;font:400 16px/1.45 Jost,sans-serif;margin:6px 0 10px;resize:vertical}#sbox .go2{width:100%;padding:14px;border-radius:40px;border:1px solid #c9a46a;background:transparent;color:#e7cc97;font:600 15px Jost,sans-serif;margin-bottom:6px}
+.sep{height:1px;background:var(--line);margin:26px 0 8px}
+.rem{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 12px 12px 14px;margin-bottom:9px}
+.rem .bar{width:3px;align-self:stretch;border-radius:3px;background:var(--s)}.rem.l .bar{background:var(--l)}.rem.bd .bar{background:var(--gold2)}
+.rem b{display:block;font-weight:500;font-size:15px}.rem span{display:block;font-size:12.5px;color:var(--soft)}
+.rem .wbtn{margin-left:auto;background:#25d366;color:#08311a;font-weight:600;font-size:13px;padding:10px 14px;border-radius:99px;text-decoration:none;white-space:nowrap}
+.empty.sm{padding:16px 10px}
+select#fc{margin-bottom:2px}</style>
 </head>
 <body>
 <div id="root"></div>
@@ -114,6 +121,11 @@ function hm(m){return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function days(n){var r=[],d=new Date();d.setHours(12,0,0,0);for(var i=0;i<n;i++){var x=new Date(d);x.setDate(d.getDate()+i);r.push(x)}return r}
 function today(){return ds(new Date())}
+function nextWork(){var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+(d.getDay()===6?2:1));return d}
+function num(t){var n=String(t||'').replace(/\D/g,'');return n.length===9?'351'+n:n}
+function waL(x,d){var hoje1=ds(d)===ds(new Date(Date.now()+864e5));var quando=hoje1?'amanhã':'na '+['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'][d.getDay()]+', dia '+String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');return 'https://wa.me/'+num(x.t)+'?text='+encodeURIComponent('Olá '+String(x.c).trim().split(' ')[0]+'! Lembramos a sua marcação '+quando+', às '+x.h+', para '+x.s+'. Confirma a sua presença?')}
+function waP(nome,tel){return 'https://wa.me/'+num(tel)+'?text='+encodeURIComponent('Olá '+String(nome).trim().split(' ')[0]+'! Muitos parabéns pelo seu aniversário 🎉 Por ser um dia especial, preparámos uma condição especial para si: 10% de desconto em qualquer tratamento que ainda não tenha feito, se marcar hoje. Desejamos-lhe um dia muito feliz. Um beijinho, Stela Cristina')}
+function avisos(){var nd=nextWork(),k=ds(nd),L=data.filter(function(x){return x.d===k&&String(x.c).trim().toLowerCase()!=='bloqueado'}).sort(function(a,b){return a.h<b.h?-1:1});var hj=new Date(),dm=String(hj.getDate()).padStart(2,'0')+'/'+String(hj.getMonth()+1).padStart(2,'0'),cs=clients(),A=Object.keys(NOTES).filter(function(n){return String(NOTES[n].b||'').slice(0,5)===dm});var dn=['domingo','segunda','terça','quarta','quinta','sexta','sábado'][nd.getDay()];return '<h2>Lembretes · <em>'+dn+'</em></h2>'+(L.length?L.map(function(x){return '<div class="rem '+(x.p==='Lurdes'?'l':'')+'"><i class="bar"></i><div><b>'+esc(x.h)+' · '+esc(x.c)+'</b><span>'+esc(x.s)+' · '+esc(x.p)+'</span></div><a class="wbtn" target="_blank" href="'+waL(x,nd)+'">Lembrete</a></div>'}).join(''):'<div class="empty sm">Sem marcações.</div>')+(A.length?'<h2>Aniversários <em>hoje</em></h2>'+A.map(function(n){var c=cs.find(function(z){return z.c===n});return '<div class="rem bd"><i class="bar"></i><div><b>'+esc(n)+'</b><span>Faz anos hoje 🎂</span></div>'+(c?'<a class="wbtn" target="_blank" href="'+waP(n,c.t)+'">Parabéns</a>':'')+'</div>'}).join(''):'')}
 function load(cb){R.innerHTML='<div class="load">A carregar…</div>';var t=days(1)[0];
  Promise.all([fetch(API+'?painel=1&pin='+encodeURIComponent(pin)).then(function(r){return r.json()}),fetch(API+'?from='+ds(t)+'&days=21').then(function(r){return r.json()})]).then(function(a){
   if(!a[0].ok){try{localStorage.removeItem(KEY)}catch(e){}pin='';return pinScreen('Código errado. Tente de novo.')}
@@ -136,7 +148,7 @@ function agenda(){if(!selDay)selDay=today();var ds_=days(14),l=data.filter(funct
  '<div class="days">'+ds_.map(function(d){var k=ds(d),has=data.some(function(x){return x.d===k});return '<button class="day'+(k===selDay?' sel':'')+(has?' has':'')+'" data-d="'+k+'"><small>'+DOW[d.getDay()]+'</small><b>'+d.getDate()+'</b><i class="dot"></i></button>'}).join('')+'</div>'+
  '<h2>'+(selDay===t?'Hoje, ':'')+'<em>'+DOW[d0.getDay()]+', '+d0.getDate()+' de '+MON[d0.getMonth()]+'</em></h2>'+
  '<div class="legend"><span><i style="background:var(--s)"></i>Stela</span><span><i style="background:var(--l)"></i>Lurdes</span></div>'+
- (l.length?l.map(function(x,i){return '<div class="appt '+(x.p==='Lurdes'?'l':'')+'" data-c="'+esc(x.c)+'"><div class="hr">'+esc(x.h)+'</div><i class="bar"></i><div><b>'+esc(x.c)+'</b><span>'+esc(x.s)+' · '+esc(x.p)+'</span></div><span class="tag">'+esc(x.via||'')+'</span></div>'}).join(''):'<div class="empty">Sem marcações neste dia.</div>')}
+ (l.length?l.map(function(x,i){return '<div class="appt '+(x.p==='Lurdes'?'l':'')+'" data-c="'+esc(x.c)+'"><div class="hr">'+esc(x.h)+'</div><i class="bar"></i><div><b>'+esc(x.c)+'</b><span>'+esc(x.s)+' · '+esc(x.p)+'</span></div><span class="tag">'+esc(x.via||'')+'</span></div>'}).join(''):'<div class="empty">Sem marcações neste dia.</div>')+'<div class="sep"></div>'+avisos()}
 function bindAg(){R.querySelectorAll('.day').forEach(function(b){b.onclick=function(){selDay=b.dataset.d;render()}});R.querySelectorAll('.appt').forEach(function(a){a.onclick=function(){ficha(a.dataset.c)}})}
 /* NOVA */
 function slots(){var s=SV[nf.svc],dur=s[2],who=nf.who==='x'?s[3].split(''):[nf.who],b=busy[ds(nf.day)]||[],out=[],now=new Date();
@@ -145,7 +157,8 @@ function slots(){var s=SV[nf.svc],dur=s[2],who=nf.who==='x'?s[3].split(''):[nf.w
   if(who.some(function(w){return b.every(function(x){return x.st!==w||t+dur<=x.a||t>=x.b})}))out.push(t)}return out}
 function nova(){if(!nf.day){var L=days(14).filter(function(d){return d.getDay()!==0});nf.day=L.find(function(d){nf.day=d;return slots().length})||L[0]}var sl=slots();
  return '<h2>Nova <em>marcação</em></h2>'+
- '<label>Cliente</label><input id="fn" placeholder="Nome" value="'+esc(nf.n||'')+'" list="cls"><datalist id="cls">'+clients().map(function(c){return '<option value="'+esc(c.c)+'">'}).join('')+'</datalist>'+
+ '<label>Cliente já registada</label><select id="fc"><option value="">— Escolher da lista —</option>'+clients().map(function(c){return '<option'+(c.c===nf.n?' selected':'')+'>'+esc(c.c)+'</option>'}).join('')+'</select>'+
+ '<label>Ou nova cliente</label><input id="fn" placeholder="Nome" value="'+esc(nf.n||'')+'" list="cls"><datalist id="cls">'+clients().map(function(c){return '<option value="'+esc(c.c)+'">'}).join('')+'</datalist>'+
  '<div class="row2"><div><label>Telemóvel</label><input id="fp" inputmode="tel" placeholder="9xx xxx xxx" value="'+esc(nf.p||'')+'"></div><div><label>Como conheceu</label><select id="fo"><option></option><option>Instagram</option><option>Google</option><option>Indicação</option><option>Facebook</option><option>Passou na porta</option><option>Outro</option></select></div></div>'+
  '<label>Tratamento</label><select id="fs">'+SV.map(function(s,i){return '<option value="'+i+'"'+(i==nf.svc?' selected':'')+'>'+s[0]+' · '+s[1]+'</option>'}).join('')+'</select>'+
  '<label>Profissional</label><select id="fw"><option value="x">Quem estiver livre</option><option value="s"'+(nf.who=='s'?' selected':'')+'>Stela</option><option value="l"'+(nf.who=='l'?' selected':'')+'>Lurdes</option></select>'+
@@ -153,7 +166,7 @@ function nova(){if(!nf.day){var L=days(14).filter(function(d){return d.getDay()!
  '<label>Hora</label>'+(sl.length?'<div class="slots">'+sl.map(function(t){return '<button class="slot'+(nf.slot===t?' sel':'')+'" data-t="'+t+'">'+hm(t)+'</button>'}).join('')+'</div>':'<div class="empty">Sem horários livres neste dia.</div>')+
  '<button class="go" id="go"'+(nf.slot==null?' disabled':'')+'>Marcar</button><div class="msg" id="msg"></div>'}
 function keep(){var g=function(i){var e=document.getElementById(i);return e?e.value:''};nf.n=g('fn');nf.p=g('fp');nf.o=g('fo')}
-function bindNv(){var fn=document.getElementById('fn');fn.onchange=function(){var c=clients().find(function(x){return x.c===fn.value});if(c){document.getElementById('fp').value=c.t}};
+function bindNv(){var fc=document.getElementById('fc');fc.onchange=function(){keep();var c=clients().find(function(x){return x.c===fc.value});if(c){nf.n=c.c;nf.p=c.t;nf.o=c.o||''}render()};var fn=document.getElementById('fn');fn.onchange=function(){var c=clients().find(function(x){return x.c===fn.value});if(c){document.getElementById('fp').value=c.t}};
  document.getElementById('fs').onchange=function(e){keep();nf.svc=+e.target.value;nf.slot=null;render()};
  document.getElementById('fw').onchange=function(e){keep();nf.who=e.target.value;nf.slot=null;render()};
  if(nf.o)document.getElementById('fo').value=nf.o;
