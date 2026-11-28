@@ -94,7 +94,7 @@ nav.tb .mid svg{width:54px;height:54px;padding:14px;border-radius:50%;background
 .pin p{color:var(--soft);font-size:14px}
 .test{font-size:12px;color:var(--soft);text-align:center;margin-top:18px}
 .load{text-align:center;color:var(--soft);padding:30px}
-</style>
+#sbox textarea{width:100%;box-sizing:border-box;background:#1b1815;color:#f4ece2;border:1px solid #3a332b;border-radius:14px;padding:14px;font:400 16px/1.45 Jost,sans-serif;margin:6px 0 10px;resize:vertical}#sbox .go2{width:100%;padding:14px;border-radius:40px;border:1px solid #c9a46a;background:transparent;color:#e7cc97;font:600 15px Jost,sans-serif;margin-bottom:6px}</style>
 </head>
 <body>
 <div id="root"></div>
@@ -108,6 +108,7 @@ var SV=[['Depilação laser mulher (corpo inteiro)','50 €',60,'sl'],['Depilaç
 var DOW=['dom','seg','ter','qua','qui','sex','sáb'],MON=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 var R=document.getElementById('root'),pin='',data=[],busy={},tab='ag',selDay=null,nf={svc:0,who:'x',day:null,slot:null};
 try{pin=localStorage.getItem(KEY)||''}catch(e){}
+var NOTES={};(function(){var m=location.hash.match(/(?:^#|&)c=([0-9]{6})/);if(m){pin=m[1];try{localStorage.setItem(KEY,pin)}catch(e){}history.replaceState(null,'',location.pathname)}})();
 function ds(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function hm(m){return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -116,7 +117,7 @@ function today(){return ds(new Date())}
 function load(cb){R.innerHTML='<div class="load">A carregar…</div>';var t=days(1)[0];
  Promise.all([fetch(API+'?painel=1&pin='+encodeURIComponent(pin)).then(function(r){return r.json()}),fetch(API+'?from='+ds(t)+'&days=21').then(function(r){return r.json()})]).then(function(a){
   if(!a[0].ok){try{localStorage.removeItem(KEY)}catch(e){}pin='';return pinScreen('Código errado. Tente de novo.')}
-  data=a[0].m;busy=a[1].busy||{};cb()}).catch(function(){R.innerHTML='<div class="load">Sem ligação. Tente de novo.</div>'})}
+  data=a[0].m;NOTES=a[0].d||{};busy=a[1].busy||{};cb()}).catch(function(){R.innerHTML='<div class="load">Sem ligação. Tente de novo.</div>'})}
 function pinScreen(err){R.innerHTML='<div class="pin"><img src="'+MONO+'" alt=""><h2>Painel da <em>Stela</em></h2><p>Introduza o código de acesso</p><input id="pi" inputmode="numeric" maxlength="6" autocomplete="off">'+(err?'<p class="msg err">'+err+'</p>':'')+'<p class="test">Versão de teste</p></div>';
  var i=document.getElementById('pi');i.focus();i.oninput=function(){if(i.value.length===6){pin=i.value;try{localStorage.setItem(KEY,pin)}catch(e){}load(render)}}}
 function head(){return '<header><img src="'+MONO+'" alt=""><div><h1>Stela Cristina</h1><small>Painel · teste</small></div><button class="rf" id="rf" aria-label="Atualizar">↻</button></header>'}
@@ -167,7 +168,7 @@ function bindNv(){var fn=document.getElementById('fn');fn.onchange=function(){va
    else{go.disabled=false;go.textContent='Marcar';m.className='msg err';m.textContent=j.err==='ocupado'?'Esse horário acabou de ficar ocupado.':'Não foi possível marcar. Verifique os dados.'}
   }).catch(function(){go.disabled=false;go.textContent='Marcar';m.className='msg err';m.textContent='Sem ligação. Tente de novo.'})}}
 /* CLIENTES */
-function clients(){var map={},t=today();data.forEach(function(x){var k=String(x.c).trim().toLowerCase();var c=map[k]||(map[k]={c:x.c,t:x.t,e:x.e,o:x.o,v:[],f:[]});(x.d<t?c.v:c.f).push(x);if(x.o&&!c.o)c.o=x.o});
+function clients(){var map={},t=today();data.forEach(function(x){if(String(x.c).trim().toLowerCase()==='bloqueado')return;var k=String(x.c).trim().toLowerCase();var c=map[k]||(map[k]={c:x.c,t:x.t,e:x.e,o:x.o,v:[],f:[]});(x.d<t?c.v:c.f).push(x);if(x.o&&!c.o)c.o=x.o});
  return Object.keys(map).map(function(k){var c=map[k];c.v.sort(function(a,b){return a.d<b.d?1:-1});c.f.sort(function(a,b){return a.d<b.d?-1:1});
   var last=c.v[0],days_=last?(new Date()-new Date(last.d+'T12:00'))/864e5:0;c.st=c.v.length<=1&&!last?'Nova':(c.v.length<=1?'Nova':(days_>90&&!c.f.length?'Inativa':'Ativa'));return c}).sort(function(a,b){return a.c.localeCompare(b.c)})}
 function clientes(){var cs=clients();return '<h2><em>'+cs.length+'</em> clientes</h2><input class="search" id="q" placeholder="Procurar por nome ou telemóvel">'+
@@ -180,10 +181,12 @@ function ficha(name){var c=clients().find(function(x){return x.c===name});if(!c)
  var S=document.getElementById('sheet'),B=document.getElementById('sbox');
  B.innerHTML='<button class="x" aria-label="Fechar">✕</button><div class="fh"><div class="av">'+esc(String(c.c).trim()[0])+'</div><div><h3>'+esc(c.c)+'</h3><span class="st '+c.st+'">'+c.st+'</span></div></div>'+
  '<div class="acts"><a class="wa" target="_blank" href="https://wa.me/351'+n+'">WhatsApp</a><a class="tel" href="tel:+351'+n+'">Ligar</a></div>'+
- '<div class="kv"><div><small>Telemóvel</small>'+esc(c.t)+'</div><div><small>Visitas</small>'+c.v.length+'</div><div><small>1.ª visita</small>'+(first?fmt(first.d):'—')+'</div><div><small>Última</small>'+(last?fmt(last.d):'—')+'</div><div><small>Conheceu por</small>'+esc(c.o||'—')+'</div><div><small>Próxima</small>'+(c.f[0]?fmt(c.f[0].d)+' '+esc(c.f[0].h):'—')+'</div></div>'+
+ '<div class="kv"><div><small>Telemóvel</small>'+esc(c.t)+'</div><div><small>Visitas</small>'+c.v.length+'</div><div><small>1.ª visita</small>'+(first?fmt(first.d):'—')+'</div><div><small>Última</small>'+(last?fmt(last.d):'—')+'</div><div><small>Conheceu por</small>'+esc(c.o||'—')+'</div>'+((NOTES[c.c]||{}).b?'<div><small>Aniversário</small>'+esc(NOTES[c.c].b.slice(0,5))+'</div>':'')+'<div><small>Próxima</small>'+(c.f[0]?fmt(c.f[0].d)+' '+esc(c.f[0].h):'—')+'</div></div>'+
  '<label>Histórico</label><div class="hist">'+c.f.map(function(x){return '<div class="fut"><b>'+fmt(x.d)+' · '+esc(x.h)+'</b><span>'+esc(x.s)+' · '+esc(x.p)+'</span></div>'}).join('')+c.v.map(function(x){return '<div><b>'+fmt(x.d)+'</b><span>'+esc(x.s)+' · '+esc(x.p)+'</span></div>'}).join('')+'</div>'+
+ '<label>Notas</label><textarea id="nt" rows="3" placeholder="Ex.: pele sensível, prefere fim de tarde…">'+esc((NOTES[c.c]||{}).n||'')+'</textarea><button class="go2" id="svn">Guardar nota</button><div class="msg" id="nmsg"></div>'+
  '<button class="go" id="again">Marcar de novo</button>';
  S.classList.add('on');S.onclick=function(e){if(e.target===S||e.target.closest('.x'))S.classList.remove('on')};
+ document.getElementById('svn').onclick=function(){var b=this,m=document.getElementById('nmsg'),v=document.getElementById('nt').value;b.disabled=true;b.textContent='A guardar…';fetch(API,{method:'POST',body:JSON.stringify({acao:'nota',pin:pin,name:c.c,nota:v})}).then(function(r){return r.json()}).then(function(j){b.disabled=false;b.textContent='Guardar nota';if(j.ok){(NOTES[c.c]=NOTES[c.c]||{}).n=v;m.className='msg ok';m.textContent='✓ Nota guardada'}else{m.className='msg err';m.textContent='Não foi possível guardar.'}}).catch(function(){b.disabled=false;b.textContent='Guardar nota';m.className='msg err';m.textContent='Sem ligação. Tente de novo.'})};
  document.getElementById('again').onclick=function(){S.classList.remove('on');tab='nv';nf={svc:0,who:'x',day:null,slot:null,n:c.c,p:c.t,o:c.o};render();scrollTo(0,0)}}
 if(pin)load(render);else pinScreen();
 })();
