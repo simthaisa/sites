@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reservas · Casinhas do Minho · demonstração</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0F1A14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--night:#0F1A14;--night2:#16241c;--card:#1b2b22;--cream:#F4EFE4;--cream2:#EAE3D3;--mist:rgba(244,239,228,.72);--soft:rgba(244,239,228,.5);--hair:rgba(244,239,228,.16);
+--leaf:#B9CF8E;--rust:#C4472F;--ink:#16211b;--ink2:#5d6b61;--line:#ddd4c1;
+--display:'Inter Tight',ui-sans-serif,system-ui,sans-serif;--body:'Inter',ui-sans-serif,system-ui,sans-serif;--ease:cubic-bezier(.16,.84,.2,1)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--night);color:var(--cream);font-family:var(--body);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+
+/* topo */
+.intro{position:relative;overflow:hidden;isolation:isolate;padding:28px clamp(18px,5vw,64px) 40px}
+.intro .bg{position:absolute;inset:0;z-index:-2;background:url(img/topo.jpg) 50% 40%/cover}
+.intro:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,26,20,.55),rgba(15,26,20,.82) 55%,var(--night))}
+.mark{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.mark b{font-family:var(--display);font-weight:500;font-size:21px;letter-spacing:-.02em}.mark b i{font-style:normal;font-weight:200}
+.tag{font-size:10px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--night);background:var(--leaf);border-radius:99px;padding:5px 10px}
+.intro h1{font-family:var(--display);font-weight:200;font-size:clamp(40px,6vw,84px);line-height:.95;letter-spacing:-.05em;margin:46px 0 0;max-width:12em}
+.intro h1 strong{font-weight:600}.intro h1 .acc{color:var(--leaf)}
+.intro p{max-width:40em;color:var(--mist);font-size:clamp(15px,1.15vw,17px);line-height:1.6;margin:18px 0 0}
+
+/* troca de lado (celular) */
+.sw{position:sticky;top:0;z-index:20;display:none;gap:6px;padding:10px 14px;background:rgba(15,26,20,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--hair)}
+.sw button{flex:1;border:1px solid var(--hair);background:transparent;border-radius:99px;padding:11px 8px;font-size:13.5px;font-weight:500;color:var(--mist)}
+.sw button.on{background:var(--cream);color:var(--night);border-color:transparent;font-weight:600}
+.sw button small{display:block;font-size:10.5px;font-weight:400;opacity:.75}
+
+.stage{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,3vw,48px);padding:10px clamp(18px,5vw,64px) 40px;align-items:start}
+.lab{display:flex;align-items:center;gap:12px;font-size:11px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--mist);margin:0 0 14px}
+.lab:before{content:"";width:30px;height:1px;background:var(--leaf)}
+.lab b{color:var(--cream);font-weight:600}
+
+/* ========== LADO 1: SITE (hóspede) ========== */
+.site{background:var(--cream);color:var(--ink);border-radius:26px;overflow:hidden;box-shadow:0 40px 90px -40px rgba(0,0,0,.7)}
+.site .sh{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line)}
+.site .sh b{font-family:var(--display);font-weight:500;font-size:17px;letter-spacing:-.02em}.site .sh b i{font-style:normal;font-weight:200}
+.site .sh span{font-size:12px;color:var(--ink2)}
+.sb{padding:20px}
+.sb h2{font-family:var(--display);font-weight:300;font-size:28px;letter-spacing:-.04em;margin:0 0 4px}
+.sb h2 strong{font-weight:600}
+.sb .sub{color:var(--ink2);font-size:14px;margin:0 0 16px}
+.step{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#7c8a63;margin:20px 0 10px}
+.houses{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hc{border:1.5px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;text-align:left;padding:0;transition:border-color .2s,transform .2s}
+.hc img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.hc div{padding:10px 11px 12px}
+.hc b{display:block;font-family:var(--display);font-weight:600;font-size:14.5px;letter-spacing:-.01em}
+.hc small{display:block;color:var(--ink2);font-size:11.5px;margin-top:2px}
+.hc em{display:block;font-style:normal;font-size:12.5px;margin-top:6px}.hc em b{display:inline;font-size:14px}
+.hc.on{border-color:var(--ink);transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(0,0,0,.5)}
+.cal{border:1px solid var(--line);border-radius:18px;background:#fff;padding:12px;max-width:460px}
+.calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.calh b{font-family:var(--display);font-weight:600;font-size:15px;text-transform:capitalize}
+.calh button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:transparent}
+.calh button:disabled{opacity:.3}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.grid .dw{font-size:10.5px;color:var(--ink2);padding:4px 0;font-weight:500}
+.grid button{height:40px;border:0;border-radius:10px;background:transparent;font-size:13.5px;font-weight:500;position:relative}
+.grid button:disabled{color:#c3bba9;cursor:default}
+.grid button.oc{color:#c3bba9;text-decoration:line-through}
+.grid button.in,.grid button.out{background:var(--ink);color:var(--cream)}
+.grid button.mid{background:#E5ECD6;border-radius:4px}
+.grid button.today:after{content:"";position:absolute;left:50%;bottom:5px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--rust)}
+.leg{display:flex;gap:14px;font-size:11.5px;color:var(--ink2);margin-top:8px;flex-wrap:wrap}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fld label{display:block;font-size:12px;color:var(--ink2);margin-bottom:5px}
+.fld input,.fld .stp{width:100%;height:46px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 12px;font-size:15px}
+.stp{display:flex;align-items:center;justify-content:space-between;padding:0 6px!important}
+.stp button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--cream);font-size:18px;line-height:1}
+.sum{margin-top:16px;border-radius:18px;background:var(--night);color:var(--cream);padding:16px 18px}
+.sum .l{display:flex;justify-content:space-between;font-size:14px;color:var(--mist);margin:3px 0}
+.sum .t{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--hair);margin-top:10px;padding-top:10px}
+.sum .t b{font-family:var(--display);font-weight:600;font-size:26px;letter-spacing:-.02em}
+.go{width:100%;height:56px;border:0;border-radius:99px;background:var(--leaf);color:var(--night);font-weight:600;font-size:16px;margin-top:14px;transition:transform .2s}
+.go:disabled{opacity:.45;cursor:default}
+.go:not(:disabled):hover{transform:translateY(-1px)}
+.msg{font-size:13px;margin-top:10px;min-height:18px;color:var(--ink2)}
+.ok{border-radius:18px;background:#E5ECD6;padding:16px;margin-top:14px}
+.ok b{font-family:var(--display);font-size:18px}
+.ok p{margin:6px 0 0;font-size:14px;color:#3c4a33;line-height:1.5}
+
+/* ========== LADO 2: APP do dono ========== */
+.phone{position:sticky;top:20px;max-width:400px;justify-self:center;width:100%;border-radius:40px;padding:10px;background:#050806;box-shadow:0 50px 100px -40px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.06)}
+.scr{border-radius:32px;overflow:hidden;background:var(--night2);height:min(780px,82vh);display:flex;flex-direction:column;position:relative}
+.ah{padding:18px 18px 10px;display:flex;align-items:center;gap:12px}
+.ah .av{width:40px;height:40px;border-radius:12px;background:var(--leaf);color:var(--night);display:grid;place-items:center;font-family:var(--display);font-weight:600}
+.ah b{display:block;font-family:var(--display);font-weight:500;font-size:17px;letter-spacing:-.02em}
+.ah small{font-size:11.5px;color:var(--soft)}
+.abody{flex:1;overflow:auto;padding:4px 14px 90px}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 14px}
+.kp div{background:var(--card);border:1px solid var(--hair);border-radius:16px;padding:11px 10px}
+.kp b{display:block;font-family:var(--display);font-weight:500;font-size:21px;letter-spacing:-.02em}
+.kp span{font-size:10.5px;color:var(--soft)}
+.h3{font-family:var(--display);font-weight:300;font-size:21px;letter-spacing:-.03em;margin:14px 2px 8px}
+.h3 strong{font-weight:600}
+.it{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--hair);border-radius:16px;padding:11px 12px;margin-bottom:8px}
+.it .bar{width:4px;align-self:stretch;border-radius:4px}
+.it .tx{flex:1;min-width:0}
+.it .tx b{display:block;font-size:14px;font-weight:600}
+.it .tx span{display:block;font-size:12px;color:var(--soft);margin-top:2px}
+.pill{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border-radius:99px;padding:4px 8px;white-space:nowrap}
+.p-in{background:rgba(185,207,142,.18);color:var(--leaf)}.p-out{background:rgba(196,71,47,.18);color:#ef8b76}
+.wbtn{border:0;border-radius:99px;background:#25D366;color:#06210f;font-weight:600;font-size:12px;padding:8px 11px}
+.empty{color:var(--soft);font-size:13px;padding:10px 4px}
+.oc-grid{background:var(--card);border:1px solid var(--hair);border-radius:16px;padding:10px 8px 12px;overflow:hidden}
+.oc-days{display:grid;grid-template-columns:62px repeat(14,1fr);font-size:9.5px;color:var(--soft);text-align:center;margin-bottom:6px}
+.oc-days span.we{color:var(--leaf)}
+.oc-row{display:grid;grid-template-columns:62px repeat(14,1fr);align-items:center;height:34px;position:relative;border-top:1px solid var(--hair)}
+.oc-row>b{font-size:11px;font-weight:600;line-height:1.1;padding-right:4px}
+.oc-bar{height:22px;border-radius:7px;font-size:9.5px;font-weight:600;display:flex;align-items:center;padding:0 5px;overflow:hidden;white-space:nowrap;color:var(--night);margin:0 1px}
+.oc-bar.new{outline:2px solid #fff;animation:pulse 1.4s ease 3}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.nav{position:absolute;left:10px;right:10px;bottom:10px;display:grid;grid-template-columns:repeat(3,1fr);background:rgba(15,26,20,.94);border:1px solid var(--hair);border-radius:22px;padding:6px}
+.nav button{border:0;background:transparent;color:var(--soft);font-size:11px;font-weight:500;padding:6px 0;border-radius:16px}
+.nav button svg{display:block;margin:0 auto 3px;width:20px;height:20px}
+.nav button.on{color:var(--cream);background:rgba(244,239,228,.07)}
+.toast{position:absolute;left:12px;right:12px;top:12px;z-index:5;background:var(--cream);color:var(--night);border-radius:18px;padding:12px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 20px 40px -10px rgba(0,0,0,.6);transform:translateY(-140%);transition:transform .5s var(--ease)}
+.toast.on{transform:none}
+.toast .ic{width:34px;height:34px;border-radius:10px;background:var(--night);color:var(--leaf);display:grid;place-items:center;font-weight:700}
+.toast b{display:block;font-size:13px}.toast span{font-size:12px;color:var(--ink2)}
+.rv{background:var(--card);border:1px solid var(--hair);border-radius:16px;padding:12px;margin-bottom:8px}
+.rv .top{display:flex;justify-content:space-between;align-items:center}
+.rv .top b{font-size:14.5px}
+.rv .meta{font-size:12px;color:var(--soft);margin-top:4px;line-height:1.5}
+.rv .bot{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.rv .bot b{font-family:var(--display);font-size:17px;font-weight:600}
+.src{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);border:1px solid var(--hair);border-radius:99px;padding:3px 7px}
+.src.site{color:var(--leaf);border-color:rgba(185,207,142,.4)}
+
+/* aviso */
+.foot{padding:10px clamp(18px,5vw,64px) 50px;color:var(--soft);font-size:12.5px;line-height:1.6;max-width:70em}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0 clamp(18px,5vw,64px) 30px}
+.feats div{border:1px solid var(--hair);border-radius:20px;padding:18px}
+.feats b{display:block;font-family:var(--display);font-weight:500;font-size:17px;letter-spacing:-.02em;margin-bottom:6px}
+.feats span{color:var(--mist);font-size:14px;line-height:1.55}
+.ov{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+.ov>div{background:var(--night2);border:1px solid var(--hair);border-radius:22px;padding:18px;max-width:440px;width:100%}
+.ov .bub{background:#0f2e22;border-radius:14px;padding:12px 14px;margin:10px 0 12px;white-space:pre-wrap;font-size:14px;line-height:1.5}
+.ov p{color:var(--soft);font-size:13px;margin:0 0 12px}
+.ov button{width:100%;height:48px;border:0;border-radius:14px;background:var(--leaf);color:var(--night);font-weight:600}
+
+@media(max-width:900px){
+ .sw{display:flex}
+ .stage{grid-template-columns:1fr;padding-top:16px}
+ .stage[data-v="site"] .colApp,.stage[data-v="app"] .colSite{display:none}
+ .phone{position:relative;top:0}
+ .scr{height:min(740px,calc(100svh - 120px))}
+ .feats{grid-template-columns:1fr}
+ .houses{grid-template-columns:1fr}
+ .hc{display:grid;grid-template-columns:110px 1fr}
+ .hc img{aspect-ratio:auto;height:100%}
+ .intro h1{margin-top:30px}
+}
+</style>
+</head>
+<body>
+
+<header class="intro">
+  <div class="bg"></div>
+  <div class="mark"><b>Casinhas <i>do</i> Minho</b><span class="tag">Demonstração</span></div>
+  <h1>Reservas no <strong>site</strong>, ocupação no <strong class="acc">telemóvel.</strong></h1>
+  <p>Experimente dos dois lados: reserve uma das casas como se fosse um hóspede, e veja a reserva chegar na hora à app do Pedro e da Dina, com o calendário das três casas.</p>
+</header>
+
+<nav class="sw" id="sw">
+  <button data-v="site" class="on">No site<small>o hóspede reserva</small></button>
+  <button data-v="app">Na vossa app<small>Pedro e Dina</small></button>
+</nav>
+
+<main class="stage" id="stage" data-v="site">
+  <section class="colSite">
+    <p class="lab"><b>1</b> No vosso site · o hóspede</p>
+    <div class="site">
+      <div class="sh"><b>Casinhas <i>do</i> Minho</b><span>Reservar estadia</span></div>
+      <div class="sb" id="sb"></div>
+    </div>
+  </section>
+  <section class="colApp">
+    <p class="lab"><b>2</b> No vosso telemóvel · a app</p>
+    <div class="phone"><div class="scr" id="scr">
+      <div class="toast" id="toast"><div class="ic">✓</div><div><b>Nova reserva</b><span id="tst"></span></div></div>
+      <div class="ah"><div class="av">PD</div><div><b id="hello">Bom dia, Pedro e Dina</b><small>Casinhas do Minho · as vossas casas</small></div></div>
+      <div class="abody" id="ab"></div>
+      <div class="nav" id="nav">
+        <button data-t="ini" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg>Início</button>
+        <button data-t="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Calendário</button>
+        <button data-t="res"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 4h10v16l-5-3-5 3z"/></svg>Reservas</button>
+      </div>
+    </div></div>
+  </section>
+</main>
+
+<section class="feats">
+  <div><b>Sem comissões</b><span>As reservas feitas no vosso site são vossas, sem a comissão das plataformas.</span></div>
+  <div><b>Calendário sempre certo</b><span>Uma noite reservada fica ocupada na hora, para não haver duas reservas na mesma casa.</span></div>
+  <div><b>Tudo no telemóvel</b><span>Chegadas, saídas e contactos dos hóspedes à mão, com a mensagem de boas-vindas pronta para o WhatsApp.</span></div>
+</section>
+<p class="foot">Demonstração: os preços e as reservas são de exemplo, e nada é enviado. No vosso site, tudo fica com os vossos preços, as vossas regras e as reservas reais.</p>
+
+<script>
+(function(){
+var H=[{id:'t1',n:'Bungalow T1',d:'2 adultos · jacuzzi exterior',p:95,max:2,c:'#B9CF8E',img:'img/t1.jpg'},
+       {id:'t2',n:'Bungalow T2',d:'até 4 pessoas · famílias',p:120,max:4,c:'#E9C46A',img:'img/t2.jpg'},
+       {id:'cp',n:'Casa de Pedra',d:'até 6 pessoas · granito',p:170,max:6,c:'#E89A80',img:'img/pedra.jpg'}];
+var MON=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'],MS=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],DW=['D','S','T','Q','Q','S','S'],DWL=['dom','seg','ter','qua','qui','sex','sáb'];
+function D0(){var d=new Date();d.setHours(12,0,0,0);return d}
+function add(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
+function ks(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function kd(s){return new Date(s+'T12:00')}
+function nights(a,b){return Math.round((kd(b)-kd(a))/864e5)}
+function fmt(s){var d=kd(s);return d.getDate()+' '+MS[d.getMonth()]}
+function eur(n){return n.toLocaleString('pt-PT')+' €'}
+var T=D0();
+/* reservas de exemplo: [casa, início (dias a partir de hoje), noites, hóspede, pessoas, origem, telefone] */
+var R=[['t1',-1,3,'Ana e Rui Costa',2,'Site','351910000201'],['t2',0,2,'Família Martins',4,'Booking','351910000202'],['cp',2,4,'Grupo da Joana',6,'Site','351910000203'],
+ ['t1',4,2,'Inês Lopes',2,'Telefone','351910000204'],['t2',5,3,'Marco Silva',3,'Site','351910000205'],['t1',8,3,'Sofia e Tiago',2,'Site','351910000206'],
+ ['cp',9,2,'Família Ferreira',5,'Booking','351910000207'],['t2',11,2,'Carla Mendes',2,'Site','351910000208'],['t1',13,4,'Hugo Pereira',2,'Telefone','351910000209'],['cp',15,3,'Amigos do Porto',6,'Site','351910000210']]
+ .map(function(r){var a=add(T,r[1]);return {h:r[0],a:ks(a),b:ks(add(a,r[2])),g:r[3],p:r[4],o:r[5],t:r[6],novo:false}});
+function busy(h,s){return R.some(function(r){return r.h===h&&s>=r.a&&s<r.b})}
+function total(r){var c=H.find(function(x){return x.id===r.h});return c.p*nights(r.a,r.b)}
+function wa(t,msg){var o=document.createElement('div');o.className='ov';o.innerHTML='<div><b>Mensagem de WhatsApp</b><div class="bub"></div><p>Na versão real, este botão abre o WhatsApp do hóspede com a mensagem já escrita. Aqui é só uma demonstração, nada é enviado.</p><button>Entendi</button></div>';o.querySelector('.bub').textContent=msg;o.onclick=function(e){if(e.target===o||e.target.tagName==='BUTTON')o.remove()};document.body.appendChild(o)}
+
+/* ---------- SITE ---------- */
+var S={h:'t1',a:null,b:null,m:new Date(T.getFullYear(),T.getMonth()+(new Date(T.getFullYear(),T.getMonth()+1,0).getDate()-T.getDate()<10?1:0),1),p:2,n:'',t:'',done:null};
+var sb=document.getElementById('sb');
+function site(){var c=H.find(function(x){return x.id===S.h});
+ if(S.done){var r=S.done;sb.innerHTML='<h2>Reserva <strong>feita.</strong></h2><div class="ok"><b>'+c.n+' · '+fmt(r.a)+' a '+fmt(r.b)+'</b><p>'+nights(r.a,r.b)+' noites para '+r.p+' pessoa'+(r.p>1?'s':'')+', total '+eur(total(r))+'. O Pedro e a Dina já receberam a reserva na app e vão enviar as indicações de chegada.</p></div><button class="go" id="again">Fazer outra reserva</button><p class="msg">Veja ao lado (ou em «Na vossa app») a reserva a chegar.</p>';
+  document.getElementById('again').onclick=function(){S.done=null;S.a=S.b=null;S.n='';S.t='';site()};return}
+ var h='<h2>Reserve a sua <strong>estadia.</strong></h2><p class="sub">Escolha a casa e as datas. As noites ocupadas já aparecem riscadas.</p>';
+ h+='<p class="step">1 · A casa</p><div class="houses">'+H.map(function(x){return '<button class="hc'+(x.id===S.h?' on':'')+'" data-h="'+x.id+'"><img src="'+x.img+'" alt=""><div><b>'+x.n+'</b><small>'+x.d+'</small><em><b>'+eur(x.p)+'</b> / noite</em></div></button>'}).join('')+'</div>';
+ h+='<p class="step">2 · As datas</p>'+cal();
+ h+='<p class="step">3 · Os seus dados</p><div class="row2"><div class="fld"><label>Pessoas</label><div class="stp"><button data-s="-1">−</button><b id="np">'+S.p+'</b><button data-s="1">+</button></div></div><div class="fld"><label>Telemóvel</label><input id="ft" inputmode="tel" placeholder="9xx xxx xxx" value="'+S.t+'"></div></div><div class="fld" style="margin-top:10px"><label>Nome</label><input id="fn" placeholder="Nome e apelido" value="'+S.n+'"></div>';
+ var nn=S.a&&S.b?nights(S.a,S.b):0;
+ h+='<div class="sum"><div class="l"><span>'+c.n+'</span><span>'+eur(c.p)+' × '+(nn||'—')+' noite'+(nn===1?'':'s')+'</span></div><div class="l"><span>Entrada · saída</span><span>'+(S.a?fmt(S.a):'—')+' · '+(S.b?fmt(S.b):'—')+'</span></div><div class="t"><span>Total</span><b>'+(nn?eur(c.p*nn):'—')+'</b></div></div>';
+ h+='<button class="go" id="go"'+(nn?'':' disabled')+'>Reservar '+(nn?'· '+eur(c.p*nn):'')+'</button><p class="msg" id="sm">'+(nn?'':S.a?'Agora escolha o dia de saída.':'Toque no dia de entrada.')+'</p>';
+ sb.innerHTML=h;
+ sb.querySelectorAll('.hc').forEach(function(b){b.onclick=function(){S.h=b.dataset.h;S.a=S.b=null;var c2=H.find(function(x){return x.id===S.h});if(S.p>c2.max)S.p=c2.max;site()}});
+ sb.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){S.p=Math.max(1,Math.min(c.max,S.p+ +b.dataset.s));document.getElementById('np').textContent=S.p}});
+ sb.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){S.m=new Date(S.m.getFullYear(),S.m.getMonth()+ +b.dataset.m,1);site()}});
+ sb.querySelectorAll('.grid button[data-d]').forEach(function(b){b.onclick=function(){pick(b.dataset.d)}});
+ document.getElementById('fn').oninput=function(){S.n=this.value};document.getElementById('ft').oninput=function(){S.t=this.value};
+ var g=document.getElementById('go');if(g)g.onclick=reservar}
+function cal(){var y=S.m.getFullYear(),m=S.m.getMonth(),f=new Date(y,m,1,12),n=new Date(y,m+1,0).getDate(),st=f.getDay();
+ var h='<div class="cal"><div class="calh"><button data-m="-1"'+(y*12+m<=T.getFullYear()*12+T.getMonth()?' disabled':'')+'>‹</button><b>'+MON[m]+' '+y+'</b><button data-m="1">›</button></div><div class="grid">'+DW.map(function(x){return '<span class="dw">'+x+'</span>'}).join('');
+ for(var i=0;i<st;i++)h+='<span></span>';
+ for(var d=1;d<=n;d++){var dt=new Date(y,m,d,12),k=ks(dt),past=dt<T,oc=busy(S.h,k),cls=[];
+  if(k===ks(T))cls.push('today');
+  if(S.a===k)cls.push('in');else if(S.b===k)cls.push('out');else if(S.a&&S.b&&k>S.a&&k<S.b)cls.push('mid');
+  var dis=past||(oc&&!(S.a&&!S.b&&k>S.a&&canOut(k)));if(oc)cls.push('oc');
+  h+='<button data-d="'+k+'" class="'+cls.join(' ')+'"'+(dis?' disabled':'')+'>'+d+'</button>'}
+ return h+'</div><div class="leg"><span><i style="background:var(--ink)"></i>entrada / saída</span><span><i style="background:#E5ECD6"></i>a sua estadia</span><span><i style="background:#eee;border:1px solid #ccc"></i>ocupado</span></div></div>'}
+function canOut(k){if(!S.a||k<=S.a)return false;for(var d=kd(S.a);ks(d)<k;d=add(d,1)){if(busy(S.h,ks(d)))return false}return true}
+function pick(k){if(!S.a||S.b||k<=S.a){if(busy(S.h,k))return;S.a=k;S.b=null}else{if(!canOut(k)){if(!busy(S.h,k)){S.a=k;S.b=null}site();var m=document.getElementById('sm');if(m)m.textContent='Há noites ocupadas pelo meio. Escolha outras datas.';return}S.b=k}site()}
+function reservar(){var m=document.getElementById('sm');if(S.n.trim().length<3){m.textContent='Escreva o seu nome para reservar.';return}
+ var r={h:S.h,a:S.a,b:S.b,g:S.n.trim(),p:S.p,o:'Site',t:S.t.replace(/\D/g,'')||'351910000299',novo:true};R.forEach(function(x){x.novo=false});R.push(r);S.done=r;site();
+ var c=H.find(function(x){return x.id===r.h});var ts=document.getElementById('toast');document.getElementById('tst').textContent=r.g+' · '+c.n+' · '+fmt(r.a)+' a '+fmt(r.b)+' · '+eur(total(r));
+ tab='res';app();ts.classList.add('on');setTimeout(function(){ts.classList.remove('on')},4200);
+ if(matchMedia('(max-width:900px)').matches)setTimeout(function(){setV('app')},900)}
+
+/* ---------- APP ---------- */
+var tab='ini',ab=document.getElementById('ab');
+function hello(){var h=new Date().getHours();document.getElementById('hello').textContent=(h<13?'Bom dia':h<20?'Boa tarde':'Boa noite')+', Pedro e Dina'}
+function kpis(){var days=30,tot=0,occ=0;for(var i=0;i<days;i++){var k=ks(add(T,i));H.forEach(function(c){if(busy(c.id,k))occ++})}
+ R.forEach(function(r){if(r.b>ks(T))tot+=total(r)});var nx=R.filter(function(r){return r.a>ks(T)}).sort(function(a,b){return a.a<b.a?-1:1})[0];
+ return '<div class="kp"><div><b>'+Math.round(occ/(days*H.length)*100)+'%</b><span>ocupação 30 dias</span></div><div><b>'+eur(tot)+'</b><span>já reservado</span></div><div><b>'+(nx?fmt(nx.a):'—')+'</b><span>próx. chegada</span></div></div>'}
+function hc(id){return H.find(function(x){return x.id===id})}
+function msgIn(r){return 'Olá, '+r.g.split(' ')[0]+'! Está tudo pronto para a vossa chegada ao '+hc(r.h).n+' no dia '+fmt(r.a)+'. O check-in é a partir das 15h e o caminho é Caminho de Mozelos, 671. Qualquer dúvida, é só dizer. Até breve! Pedro e Dina'}
+function msgOut(r){return 'Olá, '+r.g.split(' ')[0]+'! Obrigado por terem ficado connosco no '+hc(r.h).n+'. Se gostaram, uma avaliação no Google ajuda-nos muito. Voltem sempre! Pedro e Dina'}
+function itemDay(r,kind){var c=hc(r.h);return '<div class="it"><i class="bar" style="background:'+c.c+'"></i><div class="tx"><b>'+r.g+'</b><span>'+c.n+' · '+r.p+' pess. · '+nights(r.a,r.b)+' noites</span></div><span class="pill '+(kind==='in'?'p-in':'p-out')+'">'+(kind==='in'?'Chega':'Sai')+'</span><button class="wbtn" data-w="'+R.indexOf(r)+'" data-k="'+kind+'">WhatsApp</button></div>'}
+function ini(){var h=kpis(),hoje=ks(T),am=ks(add(T,1));
+ [['Hoje',hoje],['Amanhã',am]].forEach(function(p){var ins=R.filter(function(r){return r.a===p[1]}),outs=R.filter(function(r){return r.b===p[1]});
+  h+='<p class="h3">'+p[0]+' · <strong>'+DWL[kd(p[1]).getDay()]+', '+fmt(p[1])+'</strong></p>'+(ins.length||outs.length?ins.map(function(r){return itemDay(r,'in')}).join('')+outs.map(function(r){return itemDay(r,'out')}).join(''):'<p class="empty">Sem chegadas nem saídas.</p>')});
+ h+='<p class="h3">Próximas <strong>chegadas</strong></p>'+R.filter(function(r){return r.a>am}).sort(function(a,b){return a.a<b.a?-1:1}).slice(0,4).map(function(r){return itemDay(r,'in')}).join('');
+ return h}
+function calv(){var h='<p class="h3">Ocupação · <strong>14 dias</strong></p><div class="oc-grid"><div class="oc-days"><span></span>';
+ for(var i=0;i<14;i++){var d=add(T,i);h+='<span class="'+(d.getDay()%6===0?'we':'')+'">'+DW[d.getDay()]+'<br>'+d.getDate()+'</span>'}h+='</div>';
+ H.forEach(function(c){h+='<div class="oc-row"><b>'+c.n.replace('Bungalow ','')+'</b>';var e0=ks(T),e1=ks(add(T,14));
+  R.filter(function(r){return r.h===c.id&&r.b>e0&&r.a<e1}).forEach(function(r){var s=Math.max(0,nights(e0,r.a)),e=Math.min(14,nights(e0,r.b));
+   h+='<div class="oc-bar'+(r.novo?' new':'')+'" style="grid-row:1;grid-column:'+(s+2)+' / '+(e+2)+';background:'+c.c+'">'+r.g.split(' ')[0]+'</div>'});
+  h+='</div>'});
+ h+='</div><p class="empty" style="margin-top:8px">Cada cor é uma casa. Toque numa reserva em «Reservas» para ver os detalhes.</p>';
+ h+='<p class="h3">Este mês por <strong>casa</strong></p>'+H.map(function(c){var n=0;for(var i=0;i<30;i++)if(busy(c.id,ks(add(T,i))))n++;return '<div class="it"><i class="bar" style="background:'+c.c+'"></i><div class="tx"><b>'+c.n+'</b><span>'+n+' de 30 noites ocupadas</span></div><span class="pill p-in">'+Math.round(n/30*100)+'%</span></div>'}).join('');
+ return h}
+function resv(){var L=R.filter(function(r){return r.b>ks(T)}).sort(function(a,b){return a.novo?-1:b.novo?1:a.a<b.a?-1:1});
+ return '<p class="h3"><strong>'+L.length+'</strong> reservas a chegar</p>'+L.map(function(r){var c=hc(r.h);return '<div class="rv"'+(r.novo?' style="border-color:var(--leaf)"':'')+'><div class="top"><b>'+r.g+'</b><span class="src'+(r.o==='Site'?' site':'')+'">'+(r.novo?'Nova · ':'')+r.o+'</span></div><div class="meta"><span style="color:'+c.c+'">●</span> '+c.n+' · '+fmt(r.a)+' a '+fmt(r.b)+' · '+nights(r.a,r.b)+' noites · '+r.p+' pess.</div><div class="bot"><b>'+eur(total(r))+'</b><button class="wbtn" data-w="'+R.indexOf(r)+'" data-k="in">WhatsApp</button></div></div>'}).join('')}
+function app(){hello();ab.innerHTML=tab==='ini'?ini():tab==='cal'?calv():resv();ab.scrollTop=0;
+ document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.t===tab)});
+ ab.querySelectorAll('[data-w]').forEach(function(b){b.onclick=function(){var r=R[+b.dataset.w];wa(r.t,b.dataset.k==='out'?msgOut(r):msgIn(r))}})}
+document.querySelectorAll('#nav button').forEach(function(b){b.onclick=function(){tab=b.dataset.t;app()}});
+
+/* troca de lado no celular */
+function setV(v){document.getElementById('stage').dataset.v=v;document.querySelectorAll('#sw button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});window.scrollTo({top:document.getElementById('sw').offsetTop,behavior:'smooth'})}
+document.querySelectorAll('#sw button').forEach(function(b){b.onclick=function(){setV(b.dataset.v)}});
+site();app();
+})();
+</script>
+</body>
+</html>
