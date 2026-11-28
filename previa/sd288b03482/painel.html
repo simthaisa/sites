@@ -103,7 +103,10 @@ nav.tb .mid svg{width:54px;height:54px;padding:14px;border-radius:50%;background
 .empty.sm{padding:16px 10px}
 select#fc{margin-bottom:2px}
 .appt{align-items:center}.appt .bar{align-self:stretch}.appt .wbtn.ab{margin-left:auto;background:#25d366;color:#08311a;font-weight:600;font-size:13px;padding:10px 14px;border-radius:99px;text-decoration:none;white-space:nowrap}
-.selx{margin:12px 0 0;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--card)}.selx small{display:block;color:var(--soft);font-size:12px;margin-bottom:8px}.selx span{display:inline-block;margin:0 6px 6px 0;padding:6px 10px;border-radius:99px;background:var(--gold2);color:#1a1208;font-size:13px;font-weight:600}.hint{color:var(--soft);font-size:12.5px;margin:10px 0 0}</style>
+.selx{margin:12px 0 0;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--card)}.selx small{display:block;color:var(--soft);font-size:12px;margin-bottom:8px}.selx span{display:inline-block;margin:0 6px 6px 0;padding:6px 10px;border-radius:99px;background:var(--gold2);color:#1a1208;font-size:13px;font-weight:600}.hint{color:var(--soft);font-size:12.5px;margin:10px 0 0}
+.appt .bar,.rem .bar{flex:none;width:4px;min-width:4px;border-radius:4px}
+.mens{display:inline-block;margin-left:8px;font-style:normal;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#1a1208;background:var(--gold2);padding:3px 7px;border-radius:99px;vertical-align:2px}
+.mbtn{width:100%;margin:4px 0 12px;padding:12px;border-radius:99px;border:1px dashed var(--line);background:transparent;color:var(--soft);font:600 14px Jost,sans-serif}.mbtn.on{border:1px solid var(--gold2);color:var(--gold2)}</style>
 </head>
 <body>
 <div id="root"></div>
@@ -123,6 +126,9 @@ function hm(m){return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function days(n){var r=[],d=new Date();d.setHours(12,0,0,0);for(var i=0;i<n;i++){var x=new Date(d);x.setDate(d.getDate()+i);r.push(x)}return r}
 function today(){return ds(new Date())}
+function isM(n){return String((NOTES[n]||{}).m||'').toLowerCase()==='sim'}
+function tagM(n){return isM(n)?'<em class="mens">Mensal</em>':''}
+function waC(x){var d=new Date(x.d+'T12:00'),t=new Date();t.setHours(12,0,0,0);var df=Math.round((d-t)/864e5);var q=df===0?'hoje':df===1?'amanhã':'na '+['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'][d.getDay()]+', dia '+String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');return 'https://wa.me/'+num(x.t)+'?text='+encodeURIComponent('Olá '+String(x.c).trim().split(' ')[0]+'! Confirma a sua marcação '+q+', às '+x.h+', para '+x.s+'? Até breve! Stela Cristina')}
 function nextWork(){var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+(d.getDay()===6?2:1));return d}
 function num(t){var n=String(t||'').replace(/\D/g,'');return n.length===9?'351'+n:n}
 function waL(x,d){var hoje1=ds(d)===ds(new Date(Date.now()+864e5));var quando=hoje1?'amanhã':'na '+['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'][d.getDay()]+', dia '+String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');return 'https://wa.me/'+num(x.t)+'?text='+encodeURIComponent('Olá '+String(x.c).trim().split(' ')[0]+'! Lembramos a sua marcação '+quando+', às '+x.h+', para '+x.s+'. Confirma a sua presença?')}
@@ -150,7 +156,7 @@ function agenda(){if(!selDay)selDay=today();var ds_=days(14),l=data.filter(funct
  '<div class="days">'+ds_.map(function(d){var k=ds(d),has=data.some(function(x){return x.d===k});return '<button class="day'+(k===selDay?' sel':'')+(has?' has':'')+'" data-d="'+k+'"><small>'+DOW[d.getDay()]+'</small><b>'+d.getDate()+'</b><i class="dot"></i></button>'}).join('')+'</div>'+
  '<h2>'+(selDay===t?'Hoje, ':'')+'<em>'+DOW[d0.getDay()]+', '+d0.getDate()+' de '+MON[d0.getMonth()]+'</em></h2>'+
  '<div class="legend"><span><i style="background:var(--s)"></i>Stela</span><span><i style="background:var(--l)"></i>Lurdes</span></div>'+
- (l.length?l.map(function(x,i){return '<div class="appt '+(x.p==='Lurdes'?'l':'')+'" data-c="'+esc(x.c)+'"><div class="hr">'+esc(x.h)+'</div><i class="bar"></i><div><b>'+esc(x.c)+'</b><span>'+esc(x.s)+' · '+esc(x.p)+(x.via?' · '+esc(x.via):'')+'</span></div><a class="wbtn ab" target="_blank" href="https://wa.me/'+num(x.t)+'">WhatsApp</a></div>'}).join(''):'<div class="empty">Sem marcações neste dia.</div>')+'<div class="sep"></div>'+avisos()}
+ (l.length?l.map(function(x,i){return '<div class="appt '+(x.p==='Lurdes'?'l':'')+'" data-c="'+esc(x.c)+'"><div class="hr">'+esc(x.h)+'</div><i class="bar"></i><div><b>'+esc(x.c)+tagM(x.c)+'</b><span>'+esc(x.s)+' · '+esc(x.p)+(x.via?' · '+esc(x.via):'')+'</span></div><a class="wbtn ab" target="_blank" href="'+waC(x)+'">Confirmar</a></div>'}).join(''):'<div class="empty">Sem marcações neste dia.</div>')+'<div class="sep"></div>'+avisos()}
 function bindAg(){R.querySelectorAll('.day').forEach(function(b){b.onclick=function(){selDay=b.dataset.d;render()}});R.querySelectorAll('.appt').forEach(function(a){a.onclick=function(e){if(e.target.closest('a'))return;ficha(a.dataset.c)}})}
 /* NOVA */
 function slots(){var s=SV[nf.svc],dur=s[2],who=nf.who==='x'?s[3].split(''):[nf.who],b=busy[ds(nf.day)]||[],out=[],now=new Date();
@@ -193,19 +199,21 @@ function clients(){var map={},t=today();data.forEach(function(x){if(String(x.c).
   var last=c.v[0],days_=last?(new Date()-new Date(last.d+'T12:00'))/864e5:0;c.st=c.v.length<=1&&!last?'Nova':(c.v.length<=1?'Nova':(days_>90&&!c.f.length?'Inativa':'Ativa'));return c}).sort(function(a,b){return a.c.localeCompare(b.c)})}
 function clientes(){var cs=clients();return '<h2><em>'+cs.length+'</em> clientes</h2><input class="search" id="q" placeholder="Procurar por nome ou telemóvel">'+
  '<div id="cl">'+cs.map(cliRow).join('')+'</div>'}
-function cliRow(c){var last=c.v[0];return '<div class="cli" data-c="'+esc(c.c)+'"><div class="av">'+esc(String(c.c).trim()[0]||'?')+'</div><div><b>'+esc(c.c)+'</b><span>'+c.v.length+' visita'+(c.v.length==1?'':'s')+(last?' · última '+fmt(last.d):'')+'</span></div><span class="st '+c.st+'">'+c.st+'</span></div>'}
+function cliRow(c){var last=c.v[0];return '<div class="cli" data-c="'+esc(c.c)+'"><div class="av">'+esc(String(c.c).trim()[0]||'?')+'</div><div><b>'+esc(c.c)+tagM(c.c)+'</b><span>'+c.v.length+' visita'+(c.v.length==1?'':'s')+(last?' · última '+fmt(last.d):'')+'</span></div><span class="st '+c.st+'">'+c.st+'</span></div>'}
 function fmt(d){var x=new Date(d+'T12:00');return x.getDate()+' '+MON[x.getMonth()]}
 function bindCl(){var q=document.getElementById('q');q.oninput=function(){var v=q.value.toLowerCase().replace(/\s/g,'');document.getElementById('cl').innerHTML=clients().filter(function(c){return (c.c+c.t).toLowerCase().replace(/\s/g,'').indexOf(v)>=0}).map(cliRow).join('');bindRows()};bindRows()}
 function bindRows(){R.querySelectorAll('.cli').forEach(function(a){a.onclick=function(){ficha(a.dataset.c)}})}
 function ficha(name){var c=clients().find(function(x){return x.c===name});if(!c)return;var n=String(c.t).replace(/\D/g,'').slice(-9),last=c.v[0],first=c.v[c.v.length-1];
  var S=document.getElementById('sheet'),B=document.getElementById('sbox');
  B.innerHTML='<button class="x" aria-label="Fechar">✕</button><div class="fh"><div class="av">'+esc(String(c.c).trim()[0])+'</div><div><h3>'+esc(c.c)+'</h3><span class="st '+c.st+'">'+c.st+'</span></div></div>'+
+ '<button class="mbtn'+(isM(c.c)?' on':'')+'" id="mtg">'+(isM(c.c)?'★ Cliente mensal':'☆ Marcar como cliente mensal')+'</button>'+
  '<div class="acts"><a class="wa" target="_blank" href="https://wa.me/351'+n+'">WhatsApp</a><a class="tel" href="tel:+351'+n+'">Ligar</a></div>'+
  '<div class="kv"><div><small>Telemóvel</small>'+esc(c.t)+'</div><div><small>Visitas</small>'+c.v.length+'</div><div><small>1.ª visita</small>'+(first?fmt(first.d):'—')+'</div><div><small>Última</small>'+(last?fmt(last.d):'—')+'</div><div><small>Conheceu por</small>'+esc(c.o||'—')+'</div>'+((NOTES[c.c]||{}).b?'<div><small>Aniversário</small>'+esc(NOTES[c.c].b.slice(0,5))+'</div>':'')+'<div><small>Próxima</small>'+(c.f[0]?fmt(c.f[0].d)+' '+esc(c.f[0].h):'—')+'</div></div>'+
  '<label>Histórico</label><div class="hist">'+c.f.map(function(x){return '<div class="fut"><b>'+fmt(x.d)+' · '+esc(x.h)+'</b><span>'+esc(x.s)+' · '+esc(x.p)+'</span></div>'}).join('')+c.v.map(function(x){return '<div><b>'+fmt(x.d)+'</b><span>'+esc(x.s)+' · '+esc(x.p)+'</span></div>'}).join('')+'</div>'+
  '<label>Notas</label><textarea id="nt" rows="3" placeholder="Ex.: pele sensível, prefere fim de tarde…">'+esc((NOTES[c.c]||{}).n||'')+'</textarea><button class="go2" id="svn">Guardar nota</button><div class="msg" id="nmsg"></div>'+
  '<button class="go" id="again">Marcar de novo</button>';
  S.classList.add('on');S.onclick=function(e){if(e.target===S||e.target.closest('.x'))S.classList.remove('on')};
+ document.getElementById('mtg').onclick=function(){var b=this,nv=isM(c.c)?'Não':'Sim';b.disabled=true;b.textContent='A guardar…';fetch(API,{method:'POST',body:JSON.stringify({acao:'nota',campo:'mensal',valor:nv,pin:pin,name:c.c})}).then(function(r){return r.json()}).then(function(j){b.disabled=false;if(j.ok){(NOTES[c.c]=NOTES[c.c]||{}).m=nv}b.className='mbtn'+(isM(c.c)?' on':'');b.textContent=isM(c.c)?'★ Cliente mensal':'☆ Marcar como cliente mensal'}).catch(function(){b.disabled=false;b.textContent='Sem ligação. Tente de novo.'})};
  document.getElementById('svn').onclick=function(){var b=this,m=document.getElementById('nmsg'),v=document.getElementById('nt').value;b.disabled=true;b.textContent='A guardar…';fetch(API,{method:'POST',body:JSON.stringify({acao:'nota',pin:pin,name:c.c,nota:v})}).then(function(r){return r.json()}).then(function(j){b.disabled=false;b.textContent='Guardar nota';if(j.ok){(NOTES[c.c]=NOTES[c.c]||{}).n=v;m.className='msg ok';m.textContent='✓ Nota guardada'}else{m.className='msg err';m.textContent='Não foi possível guardar.'}}).catch(function(){b.disabled=false;b.textContent='Guardar nota';m.className='msg err';m.textContent='Sem ligação. Tente de novo.'})};
  document.getElementById('again').onclick=function(){S.classList.remove('on');tab='nv';nf={svc:0,who:'x',day:null,slot:null,n:c.c,p:c.t,o:c.o};render();scrollTo(0,0)}}
 if(pin)load(render);else pinScreen();
