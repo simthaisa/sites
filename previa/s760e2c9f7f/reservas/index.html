@@ -98,7 +98,7 @@ a{color:inherit}
 .ah .av{width:40px;height:40px;border-radius:12px;background:var(--leaf);color:var(--night);display:grid;place-items:center;font-family:var(--display);font-weight:600}
 .ah b{display:block;font-family:var(--display);font-weight:500;font-size:17px;letter-spacing:-.02em}
 .ah small{font-size:11.5px;color:var(--soft)}
-.abody{flex:1;overflow:auto;padding:4px 14px 90px}
+.abody{flex:1;overflow:auto;padding:4px 14px 110px}
 .kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 14px}
 .kp div{background:var(--card);border:1px solid var(--hair);border-radius:16px;padding:11px 10px}
 .kp b{display:block;font-family:var(--display);font-weight:500;font-size:21px;letter-spacing:-.02em}
@@ -122,7 +122,20 @@ a{color:inherit}
 .oc-bar{height:22px;border-radius:7px;font-size:9.5px;font-weight:600;display:flex;align-items:center;padding:0 5px;overflow:hidden;white-space:nowrap;color:var(--night);margin:0 1px}
 .oc-bar.new{outline:2px solid #fff;animation:pulse 1.4s ease 3}
 @keyframes pulse{50%{transform:scale(1.06)}}
-.nav{position:absolute;left:10px;right:10px;bottom:10px;display:grid;grid-template-columns:repeat(3,1fr);background:rgba(15,26,20,.94);border:1px solid var(--hair);border-radius:22px;padding:6px}
+.nav .plus .pc{display:grid;place-items:center;width:30px;height:30px;margin:-2px auto 1px;border-radius:50%;background:var(--leaf);color:var(--night)}
+.nav .plus .pc svg{margin:0;width:18px;height:18px}
+.nav .plus.on{background:transparent}
+.af label{display:block;font-size:11.5px;color:var(--soft);margin:12px 2px 5px}
+.af input,.af select{width:100%;height:46px;border:1px solid var(--hair);border-radius:12px;background:var(--card);color:var(--cream);padding:0 12px;font-size:15px;color-scheme:dark}
+.af .r2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.af .seg{display:flex;flex-wrap:wrap;gap:6px}
+.af .seg button{border:1px solid var(--hair);background:transparent;color:var(--mist);border-radius:99px;padding:9px 12px;font-size:13px}
+.af .seg button.on{background:var(--cream);color:var(--night);border-color:transparent;font-weight:600}
+.af .tot{margin-top:14px;display:flex;justify-content:space-between;align-items:baseline;background:var(--card);border:1px solid var(--hair);border-radius:14px;padding:12px 14px;font-size:13px;color:var(--soft)}
+.af .tot b{font-family:var(--display);font-size:22px;color:var(--cream)}
+.af .save{width:100%;height:52px;border:0;border-radius:99px;background:var(--leaf);color:var(--night);font-weight:600;font-size:15px;margin-top:12px}
+.af .err{color:#ef8b76;font-size:13px;margin-top:8px;min-height:18px}
+.nav{position:absolute;left:10px;right:10px;bottom:10px;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(15,26,20,.94);border:1px solid var(--hair);border-radius:22px;padding:6px}
 .nav button{border:0;background:transparent;color:var(--soft);font-size:11px;font-weight:500;padding:6px 0;border-radius:16px}
 .nav button svg{display:block;margin:0 auto 3px;width:20px;height:20px}
 .nav button.on{color:var(--cream);background:rgba(244,239,228,.07)}
@@ -196,6 +209,7 @@ a{color:inherit}
       <div class="nav" id="nav">
         <button data-t="ini" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg>Início</button>
         <button data-t="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Calendário</button>
+        <button data-t="add" class="plus"><span class="pc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg></span>Reservar</button>
         <button data-t="res"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 4h10v16l-5-3-5 3z"/></svg>Reservas</button>
       </div>
     </div></div>
@@ -295,7 +309,31 @@ function calv(){var h='<p class="h3">Ocupação · <strong>14 dias</strong></p><
  return h}
 function resv(){var L=R.filter(function(r){return r.b>ks(T)}).sort(function(a,b){return a.novo?-1:b.novo?1:a.a<b.a?-1:1});
  return '<p class="h3"><strong>'+L.length+'</strong> reservas a chegar</p>'+L.map(function(r){var c=hc(r.h);return '<div class="rv"'+(r.novo?' style="border-color:var(--leaf)"':'')+'><div class="top"><b>'+r.g+'</b><span class="src'+(r.o==='Site'?' site':'')+'">'+(r.novo?'Nova · ':'')+r.o+'</span></div><div class="meta"><span style="color:'+c.c+'">●</span> '+c.n+' · '+fmt(r.a)+' a '+fmt(r.b)+' · '+nights(r.a,r.b)+' noites · '+r.p+' pess.</div><div class="bot"><b>'+eur(total(r))+'</b><button class="wbtn" data-w="'+R.indexOf(r)+'" data-k="in">WhatsApp</button></div></div>'}).join('')}
-function app(){hello();ab.innerHTML=tab==='ini'?ini():tab==='cal'?calv():resv();ab.scrollTop=0;
+/* reserva lançada pelo dono (pedido por WhatsApp, telefone, Booking...) */
+var F={h:'t1',a:ks(add(T,7)),b:ks(add(T,9)),g:'',t:'',p:2,o:'WhatsApp'};
+function addv(){var c=hc(F.h),n=F.a&&F.b?nights(F.a,F.b):0;
+ return '<p class="h3">Nova <strong>reserva</strong></p><p class="empty" style="padding-top:0">Para quem pediu por WhatsApp, telefone ou outra plataforma. As noites ficam logo ocupadas no site.</p><div class="af">'
+ +'<label>Pedido por</label><div class="seg" id="fo">'+['WhatsApp','Telefone','Booking','Airbnb'].map(function(o){return '<button data-o="'+o+'" class="'+(F.o===o?'on':'')+'">'+o+'</button>'}).join('')+'</div>'
+ +'<label>Casa</label><select id="fh">'+H.map(function(x){return '<option value="'+x.id+'"'+(x.id===F.h?' selected':'')+'>'+x.n+' · '+eur(x.p)+'/noite</option>'}).join('')+'</select>'
+ +'<div class="r2"><div><label>Entrada</label><input type="date" id="fa" value="'+F.a+'" min="'+ks(T)+'"></div><div><label>Saída</label><input type="date" id="fb" value="'+F.b+'" min="'+ks(add(T,1))+'"></div></div>'
+ +'<label>Nome do hóspede</label><input id="fg" placeholder="Nome e apelido" value="'+F.g.replace(/"/g,'&quot;')+'">'
+ +'<div class="r2"><div><label>Telemóvel</label><input id="ft2" inputmode="tel" placeholder="9xx xxx xxx" value="'+F.t+'"></div><div><label>Pessoas</label><select id="fp">'+[1,2,3,4,5,6].filter(function(k){return k<=c.max}).map(function(k){return '<option'+(k===F.p?' selected':'')+'>'+k+'</option>'}).join('')+'</select></div></div>'
+ +'<div class="tot"><span>'+(n>0?n+' noite'+(n>1?'s':'')+' × '+eur(c.p):'Escolha as datas')+'</span><b>'+(n>0?eur(n*c.p):'—')+'</b></div>'
+ +'<p class="err" id="fe"></p><button class="save" id="fs">Guardar reserva</button></div>'}
+function bindAdd(){var g=function(id){return document.getElementById(id)};
+ ab.querySelectorAll('#fo button').forEach(function(b){b.onclick=function(){F.o=b.dataset.o;app()}});
+ g('fh').onchange=function(){F.h=this.value;var m=hc(F.h).max;if(F.p>m)F.p=m;app()};
+ g('fa').onchange=function(){F.a=this.value;if(F.b<=F.a)F.b=ks(add(kd(F.a),1));app()};
+ g('fb').onchange=function(){F.b=this.value;app()};
+ g('fg').oninput=function(){F.g=this.value};g('ft2').oninput=function(){F.t=this.value};g('fp').onchange=function(){F.p=+this.value};
+ g('fs').onclick=function(){var e=g('fe');
+  if(!F.a||!F.b||F.b<=F.a){e.textContent='A saída tem de ser depois da entrada.';return}
+  if(F.g.trim().length<3){e.textContent='Escreva o nome do hóspede.';e.scrollIntoView({block:'center'});return}
+  for(var d=kd(F.a);ks(d)<F.b;d=add(d,1)){if(busy(F.h,ks(d))){e.textContent=hc(F.h).n+': a noite de '+fmt(ks(d))+' já está ocupada. Escolha outras datas ou outra casa.';return}}
+  var r={h:F.h,a:F.a,b:F.b,g:F.g.trim(),p:F.p,o:F.o,t:F.t.replace(/\D/g,'')||'351910000298',novo:true};R.forEach(function(x){x.novo=false});R.push(r);
+  F.g='';F.t='';tab='res';app();site();
+  var ts=document.getElementById('toast');document.getElementById('tst').textContent='Lançada por si · '+r.g+' · '+hc(r.h).n+' · '+fmt(r.a)+' a '+fmt(r.b);ts.classList.add('on');setTimeout(function(){ts.classList.remove('on')},3800)}}
+function app(){hello();ab.innerHTML=tab==='ini'?ini():tab==='cal'?calv():tab==='add'?addv():resv();ab.scrollTop=0;if(tab==='add')bindAdd();
  document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.t===tab)});
  ab.querySelectorAll('[data-w]').forEach(function(b){b.onclick=function(){var r=R[+b.dataset.w];wa(r.t,b.dataset.k==='out'?msgOut(r):msgIn(r))}})}
 document.querySelectorAll('#nav button').forEach(function(b){b.onclick=function(){tab=b.dataset.t;app()}});
