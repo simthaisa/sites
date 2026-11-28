@@ -135,6 +135,9 @@ a{color:inherit}
 .af .tot b{font-family:var(--display);font-size:22px;color:var(--cream)}
 .af .save{width:100%;height:52px;border:0;border-radius:99px;background:var(--leaf);color:var(--night);font-weight:600;font-size:15px;margin-top:12px}
 .af .err{color:#ef8b76;font-size:13px;margin-top:8px;min-height:18px}
+.oc-bar.blk{background:repeating-linear-gradient(135deg,#55605a,#55605a 5px,#4a544e 5px,#4a544e 10px);color:#e7e2d6}
+.blkbtn{width:100%;margin:12px 0 2px;padding:12px;border-radius:16px;border:1px dashed var(--hair);background:transparent;color:var(--mist);font-size:14px;font-weight:500}
+.unb{border:1px solid var(--hair);background:transparent;color:var(--mist);border-radius:99px;padding:8px 11px;font-size:12px;font-weight:600;white-space:nowrap}
 .nav{position:absolute;left:10px;right:10px;bottom:10px;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(15,26,20,.94);border:1px solid var(--hair);border-radius:22px;padding:6px}
 .nav button{border:0;background:transparent;color:var(--soft);font-size:11px;font-weight:500;padding:6px 0;border-radius:16px}
 .nav button svg{display:block;margin:0 auto 3px;width:20px;height:20px}
@@ -243,7 +246,9 @@ var R=[['t1',-1,3,'Ana e Rui Costa',2,'Site','351910000201'],['t2',0,2,'Família
  ['cp',9,2,'Família Ferreira',5,'Booking','351910000207'],['t2',11,2,'Carla Mendes',2,'Site','351910000208'],['t1',13,4,'Hugo Pereira',2,'Telefone','351910000209'],['cp',15,3,'Amigos do Porto',6,'Site','351910000210']]
  .map(function(r){var a=add(T,r[1]);return {h:r[0],a:ks(a),b:ks(add(a,r[2])),g:r[3],p:r[4],o:r[5],t:r[6],novo:false}});
 function busy(h,s){return R.some(function(r){return r.h===h&&s>=r.a&&s<r.b})}
-function total(r){var c=H.find(function(x){return x.id===r.h});return c.p*nights(r.a,r.b)}
+function total(r){if(r.blk)return 0;var c=H.find(function(x){return x.id===r.h});return c.p*nights(r.a,r.b)}
+function occ(h,s){return R.some(function(r){return !r.blk&&r.h===h&&s>=r.a&&s<r.b})}
+function rs(){return R.filter(function(r){return !r.blk})}
 function wa(t,msg,nota){var o=document.createElement('div');o.className='ov';o.innerHTML='<div><b>Mensagem de WhatsApp</b><div class="bub"></div><p></p><button>Entendi</button></div>';o.querySelector('.bub').textContent=msg;o.querySelector('p').textContent=(nota||'Na versão real, este botão abre o WhatsApp do hóspede com a mensagem já escrita.')+' Aqui é só uma demonstração, nada é enviado.';o.onclick=function(e){if(e.target===o||e.target.tagName==='BUTTON')o.remove()};document.body.appendChild(o)}
 
 /* ---------- SITE ---------- */
@@ -285,29 +290,53 @@ function reservar(){var m=document.getElementById('sm');if(S.n.trim().length<3){
 /* ---------- APP ---------- */
 var tab='ini',ab=document.getElementById('ab');
 function hello(){var h=new Date().getHours();document.getElementById('hello').textContent=(h<13?'Bom dia':h<20?'Boa tarde':'Boa noite')+', Pedro e Dina'}
-function kpis(){var days=30,tot=0,occ=0;for(var i=0;i<days;i++){var k=ks(add(T,i));H.forEach(function(c){if(busy(c.id,k))occ++})}
- R.forEach(function(r){if(r.b>ks(T))tot+=total(r)});var nx=R.filter(function(r){return r.a>ks(T)}).sort(function(a,b){return a.a<b.a?-1:1})[0];
- return '<div class="kp"><div><b>'+Math.round(occ/(days*H.length)*100)+'%</b><span>ocupação 30 dias</span></div><div><b>'+eur(tot)+'</b><span>já reservado</span></div><div><b>'+(nx?fmt(nx.a):'—')+'</b><span>próx. chegada</span></div></div>'}
+function kpis(){var days=30,tot=0,oc=0;for(var i=0;i<days;i++){var k=ks(add(T,i));H.forEach(function(c){if(occ(c.id,k))oc++})}
+ R.forEach(function(r){if(r.b>ks(T))tot+=total(r)});var nx=rs().filter(function(r){return r.a>ks(T)}).sort(function(a,b){return a.a<b.a?-1:1})[0];
+ return '<div class="kp"><div><b>'+Math.round(oc/(days*H.length)*100)+'%</b><span>ocupação 30 dias</span></div><div><b>'+eur(tot)+'</b><span>já reservado</span></div><div><b>'+(nx?fmt(nx.a):'—')+'</b><span>próx. chegada</span></div></div>'}
 function hc(id){return H.find(function(x){return x.id===id})}
 function msgIn(r){return 'Olá, '+r.g.split(' ')[0]+'! Está tudo pronto para a vossa chegada ao '+hc(r.h).n+' no dia '+fmt(r.a)+'. O check-in é a partir das 15h e o caminho é Caminho de Mozelos, 671. Qualquer dúvida, é só dizer. Até breve! Pedro e Dina'}
 function msgOut(r){return 'Olá, '+r.g.split(' ')[0]+'! Obrigado por terem ficado connosco no '+hc(r.h).n+'. Se gostaram, uma avaliação no Google ajuda-nos muito. Voltem sempre! Pedro e Dina'}
 function itemDay(r,kind){var c=hc(r.h);return '<div class="it"><i class="bar" style="background:'+c.c+'"></i><div class="tx"><b>'+r.g+'</b><span>'+c.n+' · '+r.p+' pess. · '+nights(r.a,r.b)+' noites</span></div><span class="pill '+(kind==='in'?'p-in':'p-out')+'">'+(kind==='in'?'Chega':'Sai')+'</span><button class="wbtn" data-w="'+R.indexOf(r)+'" data-k="'+kind+'">WhatsApp</button></div>'}
 function ini(){var h=kpis(),hoje=ks(T),am=ks(add(T,1));
- [['Hoje',hoje],['Amanhã',am]].forEach(function(p){var ins=R.filter(function(r){return r.a===p[1]}),outs=R.filter(function(r){return r.b===p[1]});
+ [['Hoje',hoje],['Amanhã',am]].forEach(function(p){var ins=rs().filter(function(r){return r.a===p[1]}),outs=rs().filter(function(r){return r.b===p[1]});
   h+='<p class="h3">'+p[0]+' · <strong>'+DWL[kd(p[1]).getDay()]+', '+fmt(p[1])+'</strong></p>'+(ins.length||outs.length?ins.map(function(r){return itemDay(r,'in')}).join('')+outs.map(function(r){return itemDay(r,'out')}).join(''):'<p class="empty">Sem chegadas nem saídas.</p>')});
- h+='<p class="h3">Próximas <strong>chegadas</strong></p>'+R.filter(function(r){return r.a>am}).sort(function(a,b){return a.a<b.a?-1:1}).slice(0,4).map(function(r){return itemDay(r,'in')}).join('');
+ h+='<p class="h3">Próximas <strong>chegadas</strong></p>'+rs().filter(function(r){return r.a>am}).sort(function(a,b){return a.a<b.a?-1:1}).slice(0,4).map(function(r){return itemDay(r,'in')}).join('');
  return h}
 function calv(){var h='<p class="h3">Ocupação · <strong>14 dias</strong></p><div class="oc-grid"><div class="oc-days"><span></span>';
  for(var i=0;i<14;i++){var d=add(T,i);h+='<span class="'+(d.getDay()%6===0?'we':'')+'">'+DW[d.getDay()]+'<br>'+d.getDate()+'</span>'}h+='</div>';
  H.forEach(function(c){h+='<div class="oc-row"><b>'+c.n.replace('Bungalow ','')+'</b>';var e0=ks(T),e1=ks(add(T,14));
   R.filter(function(r){return r.h===c.id&&r.b>e0&&r.a<e1}).forEach(function(r){var s=Math.max(0,nights(e0,r.a)),e=Math.min(14,nights(e0,r.b));
-   h+='<div class="oc-bar'+(r.novo?' new':'')+'" style="grid-row:1;grid-column:'+(s+2)+' / '+(e+2)+';background:'+c.c+'">'+r.g.split(' ')[0]+'</div>'});
+   h+='<div class="oc-bar'+(r.novo?' new':'')+(r.blk?' blk':'')+'" style="grid-row:1;grid-column:'+(s+2)+' / '+(e+2)+';'+(r.blk?'':'background:'+c.c)+'">'+(r.blk?'🔒 '+r.g:r.g.split(' ')[0])+'</div>'});
   h+='</div>'});
- h+='</div><p class="empty" style="margin-top:8px">Cada cor é uma casa. Toque numa reserva em «Reservas» para ver os detalhes.</p>';
- h+='<p class="h3">Este mês por <strong>casa</strong></p>'+H.map(function(c){var n=0;for(var i=0;i<30;i++)if(busy(c.id,ks(add(T,i))))n++;return '<div class="it"><i class="bar" style="background:'+c.c+'"></i><div class="tx"><b>'+c.n+'</b><span>'+n+' de 30 noites ocupadas</span></div><span class="pill p-in">'+Math.round(n/30*100)+'%</span></div>'}).join('');
+ h+='</div><p class="empty" style="margin-top:8px">Cada cor é uma casa; a cinzento, as datas bloqueadas.</p><button class="blkbtn" id="goblq">🔒 Bloquear datas</button>'+blqList();
+ h+='<p class="h3">Este mês por <strong>casa</strong></p>'+H.map(function(c){var n=0;for(var i=0;i<30;i++)if(occ(c.id,ks(add(T,i))))n++;return '<div class="it"><i class="bar" style="background:'+c.c+'"></i><div class="tx"><b>'+c.n+'</b><span>'+n+' de 30 noites ocupadas</span></div><span class="pill p-in">'+Math.round(n/30*100)+'%</span></div>'}).join('');
  return h}
-function resv(){var L=R.filter(function(r){return r.b>ks(T)}).sort(function(a,b){return a.novo?-1:b.novo?1:a.a<b.a?-1:1});
+function resv(){var L=rs().filter(function(r){return r.b>ks(T)}).sort(function(a,b){return a.novo?-1:b.novo?1:a.a<b.a?-1:1});
  return '<p class="h3"><strong>'+L.length+'</strong> reservas a chegar</p>'+L.map(function(r){var c=hc(r.h);return '<div class="rv"'+(r.novo?' style="border-color:var(--leaf)"':'')+'><div class="top"><b>'+r.g+'</b><span class="src'+(r.o==='Site'?' site':'')+'">'+(r.novo?'Nova · ':'')+r.o+'</span></div><div class="meta"><span style="color:'+c.c+'">●</span> '+c.n+' · '+fmt(r.a)+' a '+fmt(r.b)+' · '+nights(r.a,r.b)+' noites · '+r.p+' pess.</div><div class="bot"><b>'+eur(total(r))+'</b><button class="wbtn" data-w="'+R.indexOf(r)+'" data-k="in">WhatsApp</button></div></div>'}).join('')}
+
+/* bloquear datas (obras, limpeza, uso próprio) */
+var B={h:'t1',a:ks(add(T,3)),b:ks(add(T,5)),m:'Manutenção'};
+function blqList(){var L=R.filter(function(r){return r.blk&&r.b>ks(T)}).sort(function(a,b){return a.a<b.a?-1:1});
+ if(!L.length)return '';
+ return '<p class="h3">Datas <strong>bloqueadas</strong></p>'+L.map(function(r){return '<div class="it"><i class="bar" style="background:#6f7a71"></i><div class="tx"><b>🔒 '+r.g+'</b><span>'+hc(r.h).n+' · '+fmt(r.a)+' a '+fmt(r.b)+' · '+nights(r.a,r.b)+' noite'+(nights(r.a,r.b)>1?'s':'')+'</span></div><button class="unb" data-u="'+R.indexOf(r)+'">Desbloquear</button></div>'}).join('')}
+function blqv(){var n=B.a&&B.b?nights(B.a,B.b):0;
+ return '<p class="h3">Bloquear <strong>datas</strong></p><p class="empty" style="padding-top:0">Para obras, limpezas ou noites em que a casa é para vocês. Essas noites deixam de aparecer livres no site.</p><div class="af">'
+ +'<label>Casa</label><div class="seg" id="bc">'+H.map(function(x){return '<button data-c="'+x.id+'" class="'+(B.h===x.id?'on':'')+'">'+x.n.replace('Bungalow ','')+'</button>'}).join('')+'<button data-c="all" class="'+(B.h==='all'?'on':'')+'">As três</button></div>'
+ +'<div class="r2"><div><label>De</label><input type="date" id="ba" value="'+B.a+'" min="'+ks(T)+'"></div><div><label>Até</label><input type="date" id="bb" value="'+B.b+'" min="'+ks(add(T,1))+'"></div></div>'
+ +'<label>Motivo</label><div class="seg" id="bm">'+['Manutenção','Limpeza','Uso próprio','Outro'].map(function(m){return '<button data-m="'+m+'" class="'+(B.m===m?'on':'')+'">'+m+'</button>'}).join('')+'</div>'
+ +'<div class="tot"><span>Noites bloqueadas</span><b>'+(n>0?n:'—')+'</b></div>'
+ +'<p class="err" id="be"></p><button class="save" id="bs">Bloquear</button></div>'}
+function bindBlq(){var g=function(id){return document.getElementById(id)};
+ ab.querySelectorAll('#bc button').forEach(function(b){b.onclick=function(){B.h=b.dataset.c;app()}});
+ ab.querySelectorAll('#bm button').forEach(function(b){b.onclick=function(){B.m=b.dataset.m;app()}});
+ g('ba').onchange=function(){B.a=this.value;if(B.b<=B.a)B.b=ks(add(kd(B.a),1));app()};
+ g('bb').onchange=function(){B.b=this.value;app()};
+ g('bs').onclick=function(){var e=g('be');if(!B.a||!B.b||B.b<=B.a){e.textContent='O «Até» tem de ser depois do «De».';e.scrollIntoView({block:'center'});return}
+  var cs=B.h==='all'?H.map(function(x){return x.id}):[B.h];
+  for(var i=0;i<cs.length;i++){for(var d=kd(B.a);ks(d)<B.b;d=add(d,1)){var k=ks(d);if(R.some(function(r){return !r.blk&&r.h===cs[i]&&k>=r.a&&k<r.b})){e.textContent=hc(cs[i]).n+': já há uma reserva na noite de '+fmt(k)+'. Escolha outras datas.';e.scrollIntoView({block:'center'});return}}}
+  cs.forEach(function(c){R.push({h:c,a:B.a,b:B.b,g:B.m,p:0,o:'Bloqueio',t:'',novo:false,blk:true})});
+  tab='cal';app();site();
+  var ts=document.getElementById('toast');document.getElementById('tst').textContent='🔒 '+B.m+' · '+(B.h==='all'?'as três casas':hc(B.h).n)+' · '+fmt(B.a)+' a '+fmt(B.b);ts.querySelector('b').textContent='Datas bloqueadas';ts.classList.add('on');setTimeout(function(){ts.classList.remove('on');ts.querySelector('b').textContent='Nova reserva'},3800)}}
 /* reserva lançada pelo dono (pedido por WhatsApp, telefone, Booking...) */
 var F={h:'t1',a:ks(add(T,7)),b:ks(add(T,9)),g:'',t:'',p:2,o:'WhatsApp'};
 function addv(){var c=hc(F.h),n=F.a&&F.b?nights(F.a,F.b):0;
@@ -332,8 +361,8 @@ function bindAdd(){var g=function(id){return document.getElementById(id)};
   var r={h:F.h,a:F.a,b:F.b,g:F.g.trim(),p:F.p,o:F.o,t:F.t.replace(/\D/g,'')||'351910000298',novo:true};R.forEach(function(x){x.novo=false});R.push(r);
   F.g='';F.t='';tab='res';app();site();
   var ts=document.getElementById('toast');document.getElementById('tst').textContent='Lançada por si · '+r.g+' · '+hc(r.h).n+' · '+fmt(r.a)+' a '+fmt(r.b);ts.classList.add('on');setTimeout(function(){ts.classList.remove('on')},3800)}}
-function app(){hello();ab.innerHTML=tab==='ini'?ini():tab==='cal'?calv():tab==='add'?addv():resv();ab.scrollTop=0;if(tab==='add')bindAdd();
- document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.t===tab)});
+function app(){hello();ab.innerHTML=tab==='ini'?ini():tab==='cal'?calv():tab==='add'?addv():tab==='blq'?blqv():resv();ab.scrollTop=0;if(tab==='add')bindAdd();if(tab==='blq')bindBlq();var gb=document.getElementById('goblq');if(gb)gb.onclick=function(){tab='blq';app()};ab.querySelectorAll('[data-u]').forEach(function(b){b.onclick=function(){R.splice(+b.dataset.u,1);app();site()}});
+ document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.t===tab||(tab==='blq'&&b.dataset.t==='cal'))});
  ab.querySelectorAll('[data-w]').forEach(function(b){b.onclick=function(){var r=R[+b.dataset.w];wa(r.t,b.dataset.k==='out'?msgOut(r):msgIn(r))}})}
 document.querySelectorAll('#nav button').forEach(function(b){b.onclick=function(){tab=b.dataset.t;app()}});
 
