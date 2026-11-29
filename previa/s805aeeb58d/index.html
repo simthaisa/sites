@@ -154,6 +154,28 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
  .phone{position:relative;top:0}.scr{height:min(740px,calc(100svh - 120px))}
  .feats{grid-template-columns:1fr}.intro h1{margin-top:26px}
 }
+
+/* site da cliente: identidade rosa da Gaby */
+.site{background:#FCEFEC!important;color:var(--ink);border:1px solid rgba(201,160,74,.35)}
+.shero{position:relative;aspect-ratio:3/2;margin-bottom:-2px;background-color:#DE8A87;background:url(img/capa-logo.jpg) center/cover;display:flex;justify-content:space-between;align-items:flex-start;padding:14px}
+.shero:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:45%;background:linear-gradient(180deg,rgba(222,138,135,0),#DE8A87)}
+.shero .pill{position:relative;z-index:1;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,248,246,.85);color:var(--wine);border-radius:99px;padding:6px 11px}
+.sint{padding:0 20px 8px;text-align:center;position:relative;background:linear-gradient(180deg,#DE8A87 0,#EDB3AE 45%,#F8E0DC 80%,#FCEFEC 100%)}
+.sk{font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#7a3f3f;margin:2px 0 8px}
+.sint h3{font-family:var(--serif);font-weight:500;font-size:clamp(32px,3.6vw,44px);line-height:1;margin:0;color:#3A2326}
+.sint h3 em{display:block;color:#fff;font-style:italic;text-shadow:0 2px 14px rgba(150,70,70,.35)}
+.sl{color:#5b3336;font-size:14.5px;line-height:1.55;max-width:30em;margin:12px auto 16px}
+.cta{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 28px;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--gold2));color:var(--wine);font-weight:600;text-decoration:none;box-shadow:0 14px 30px -14px rgba(120,60,40,.55)}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0 6px}
+.strip figure{margin:0;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:3/4;box-shadow:0 10px 24px -14px rgba(90,40,40,.6)}
+.strip img{width:100%;height:100%;object-fit:cover;display:block}
+.strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:16px 6px 7px;font-size:11.5px;font-weight:600;color:#fff;background:linear-gradient(180deg,transparent,rgba(58,35,38,.75))}
+.sb{background:rgba(255,248,246,.7);margin:14px 12px 12px;border-radius:22px;border:1px solid rgba(201,160,74,.28)}
+.sv{background:#fff!important;border-color:#f0d3cf!important}
+.sv.on{border-color:var(--deep)!important;background:#fff4f2!important}
+.cats button{background:#fff}
+.day{background:#fff}
+@media(max-width:900px){.strip{grid-template-columns:repeat(2,1fr)}.sb{margin:14px 8px 8px}}
 </style>
 </head>
 <body>
@@ -171,7 +193,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 <main class="stage" id="stage" data-v="site">
   <section class="colSite">
     <p class="lab"><b>1</b> No seu site · a cliente</p>
-    <div class="site"><div class="sh"><img src="img/logo.jpg" alt=""><span>Marcar online</span></div><div class="sb" id="sb"></div></div>
+    <div class="site"><div class="shero"><span class="pill">Covilhã</span><span class="pill r">4,7 ★ · 75 avaliações</span></div><div class="sint"><p class="sk">Lash Design · Nail Designer · Micropigmentação</p><h3>O seu olhar e as suas mãos, <em>ainda mais bonitos.</em></h3><p class="sl">Cílios, unhas, sobrancelhas e micropigmentação, com o cuidado da Gaby em cada detalhe.</p><a class="cta" href="#sb">Marcar o meu momento</a><div class="strip"><figure><img src="img/cilios.jpg" alt=""><figcaption>Cílios</figcaption></figure><figure><img src="img/unhas.jpg" alt=""><figcaption>Unhas</figcaption></figure><figure><img src="img/sobrancelhas.jpg" alt=""><figcaption>Sobrancelhas</figcaption></figure><figure><img src="img/nailart.jpg" alt=""><figcaption>Nail art</figcaption></figure></div></div><div class="sb" id="sb"></div></div>
   </section>
   <section class="colApp">
     <p class="lab"><b>2</b> No seu telemóvel · a app</p>
@@ -219,11 +241,12 @@ function hours(d){return d.getDay()===6?[540,840]:[540,1140]}
 var T=D0();
 var CL=[['Marta Silva','351910000301'],['Inês Costa','351910000302'],['Beatriz Lopes','351910000303'],['Joana Ferreira','351910000304'],['Rita Almeida','351910000305'],['Catarina Sousa','351910000306'],['Daniela Rocha','351910000307'],['Sara Martins','351910000308'],['Filipa Gomes','351910000309'],['Mariana Pinto','351910000310']];
 var A=[];
-(function(){var plan=[[540,'Extensão de cílios · Brasileiro'],[690,'Manicure com gelinho'],[840,'Design de sobrancelha com henna'],[960,'Banho de gel com nail art']],n=0;
- for(var k=-3;k<12;k++){var d=add(T,k);if(!open(d))continue;var q=2+(n%3),hh=hours(d);
-  for(var j=0;j<q;j++){var p=plan[(n+j)%plan.length],s=SV.find(function(x){return x.n===p[1]});if(p[0]+s.d>hh[1])continue;var c=CL[(n*3+j)%CL.length];
+(function(){var plan=[[540,'Extensão de cílios · Brasileiro'],[690,'Manicure com gelinho'],[840,'Design de sobrancelha com henna'],[960,'Banho de gel com nail art']],sab=[[540,'Lash Lifting'],[630,'Design de sobrancelha feminino'],[720,'Manicure com gelinho']],n=0;
+ for(var k=-3;k<12;k++){var d=add(T,k);if(!open(d))continue;var pl=d.getDay()===6?sab:plan,q=d.getDay()===6?3:3+(n%2),hh=hours(d);
+  for(var j=0;j<q;j++){var p=pl[j%pl.length],s=SV.find(function(x){return x.n===p[1]});if(p[0]+s.d>hh[1])continue;var c=CL[(n*3+j)%CL.length];
    A.push({d:ks(d),t:p[0],s:s.n,du:s.d,p:s.p,c:c[0],ph:c[1],o:j%2?'WhatsApp':'Site',novo:false})}n++}})();
-var NOTES={'Marta Silva':{n:'Prefere fim de tarde. Pele sensível à cola dos cílios.',h:true},'Inês Costa':{n:'Gosta de unhas em tom nude.',h:true},'Beatriz Lopes':{n:'',h:false}};
+var BD=('0'+T.getDate()).slice(-2)+'/'+('0'+(T.getMonth()+1)).slice(-2);
+var NOTES={'Marta Silva':{n:'Prefere fim de tarde. Pele sensível à cola dos cílios.',h:true,b:'14/03'},'Inês Costa':{n:'Gosta de unhas em tom nude.',h:true,b:'02/09'},'Beatriz Lopes':{n:'',h:false,b:'21/06'},'Sara Martins':{n:'Vem sempre com a irmã.',h:false,b:BD}};
 function busy(d,a,b){return A.some(function(x){return x.d===d&&a<x.t+x.du&&b>x.t})}
 function slots(day,du){var d=kd(day),hh=hours(d),out=[];if(!open(d))return out;var now=new Date();
  for(var t=hh[0];t+du<=hh[1];t+=30){if(day===ks(T)&&t<=now.getHours()*60+now.getMinutes())continue;if(!busy(day,t,t+du))out.push(t)}return out}
@@ -235,7 +258,8 @@ var S={c:'ci',s:null,d:null,t:null,n:'',ph:'',done:null},sb=document.getElementB
 function nextOpen(){for(var i=0;i<14;i++){var d=add(T,i);if(open(d)&&slots(ks(d),60).length)return ks(d)}return ks(add(T,1))}
 function site(){
  if(S.done){var r=S.done,txt='Olá, Gaby! Acabei de marcar no seu site:\n\n'+r.s+'\n'+DWL[kd(r.d).getDay()]+', '+fmt(r.d)+' às '+hm(r.t)+'\nValor: '+eur(r.p)+'\n\nNome: '+r.c+(r.ph?'\nTelemóvel: '+r.ph:'')+'\n\nObrigada!';
-  sb.innerHTML='<h2>Falta só <em>um passo.</em></h2><p class="sub">Envie o resumo pelo WhatsApp para a Gaby confirmar a sua marcação.</p><div class="ok"><b>'+r.s+'</b><p>'+txt.replace(/</g,'&lt;')+'</p></div><button class="go" id="wasend" style="background:#25D366;color:#06210f">Enviar a marcação pelo WhatsApp</button><button class="go" id="again" style="background:#fff;border:1px solid var(--line);color:var(--ink)">Fazer outra marcação</button><p class="msg">O horário já ficou reservado. Veja ao lado (ou em «Na sua app») a marcação a chegar.</p>';
+  sb.innerHTML='<h2>Falta só <em>um passo.</em></h2><p class="sub">Envie o resumo pelo WhatsApp para a Gaby confirmar a sua marcação.</p><div class="ok"><b>'+r.s+'</b><p>'+txt.replace(/</g,'&lt;')+'</p></div><button class="go" id="wasend" style="background:#25D366;color:#06210f">Enviar a marcação pelo WhatsApp</button><a class="go" id="gcal" target="_blank" rel="noopener" style="display:grid;place-items:center;text-decoration:none;background:#fff;border:1px solid var(--line);color:var(--ink)">Adicionar à minha agenda</a><button class="go" id="again" style="background:#fff;border:1px solid var(--line);color:var(--ink)">Fazer outra marcação</button><p class="msg">O horário já ficou reservado. Veja ao lado (ou em «Na sua app») a marcação a chegar.</p>';
+  var z=function(t){return r.d.replace(/-/g,'')+'T'+('0'+Math.floor(t/60)).slice(-2)+('0'+t%60).slice(-2)+'00'};document.getElementById('gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(r.s+' · Espaço Gaby Barros')+'&dates='+z(r.t)+'/'+z(r.t+r.du)+'&ctz=Europe/Lisbon&location='+encodeURIComponent('R. Marquês de Ávila e Bolama 185, Covilhã');
   document.getElementById('wasend').onclick=function(){wa(txt,'Na versão real, este botão abre o WhatsApp do Espaço Gaby Barros com o resumo já escrito: a cliente só carrega em enviar.')};
   document.getElementById('again').onclick=function(){S.done=null;S.s=null;S.t=null;S.n='';S.ph='';site()};return}
  var cat=CAT.find(function(c){return c.id===S.c}),sv=S.s!=null?SV[S.s]:null;if(!S.d)S.d=nextOpen();
@@ -263,39 +287,50 @@ function site(){
 var tab='hoje',selDay=ks(T),ab=document.getElementById('ab'),fic=null;
 function hello(){var h=new Date().getHours();document.getElementById('hello').textContent=(h<13?'Bom dia':h<20?'Boa tarde':'Boa noite')+', Gaby'}
 function apps(day){return A.filter(function(x){return x.d===day}).sort(function(a,b){return a.t-b.t})}
-function msgL(x){return 'Olá, '+x.c.split(' ')[0]+'! Só para lembrar: '+(x.d===ks(T)?'hoje':'amanhã')+' às '+hm(x.t)+' tem '+x.s+' no Espaço Gaby Barros. Até já!'}
+function nextOpenDay(){for(var i=1;i<8;i++){if(open(add(T,i)))return ks(add(T,i))}}
+function quando(d){return d===ks(add(T,1))?'amanhã':'na '+DWL[kd(d).getDay()]+'-feira'.replace('sábado-feira','sábado')}
+function msgL(x){return 'Olá, '+x.c.split(' ')[0]+'! Só para lembrar: hoje às '+hm(x.t)+' tem '+x.s+' no Espaço Gaby Barros. Até já! Gaby'}
+function msgC(x){var q=x.d===ks(add(T,1))?'amanhã':'na '+DWL[kd(x.d).getDay()]+(kd(x.d).getDay()===6?'':'-feira');return 'Olá, '+x.c.split(' ')[0]+'! A sua marcação de '+x.s+' é '+q+', dia '+fmt(x.d)+', às '+hm(x.t)+'. Confirma a sua presença? Obrigada, Gaby'}
+function msgP(n){return 'Olá, '+n.split(' ')[0]+'! Muitos parabéns pelo seu aniversário! Por ser um dia especial, preparei uma surpresa para si: 10% de desconto em qualquer serviço, se marcar hoje. Um beijinho, Gaby'}
+function btn(x){if(x.d<ks(T))return '';return x.d===ks(T)?'<button class="wbtn" data-w="'+A.indexOf(x)+'" data-k="l">Lembrete</button>':'<button class="wbtn" data-w="'+A.indexOf(x)+'" data-k="c">Confirmar</button>'}
 function row(x){if(x.blk)return '<div class="it blk"><div class="hr">'+hm(x.t)+'</div><div class="tx"><b>🔒 Bloqueado</b><span>'+x.s+' · até às '+hm(x.t+x.du)+'</span></div><button class="unb" data-u="'+A.indexOf(x)+'">Desbloquear</button></div>';
- return '<div class="it'+(x.novo?' new':'')+'"><div class="hr">'+hm(x.t)+'</div><i class="bar"></i><div class="tx"><b>'+x.c+(NOTES[x.c]&&NOTES[x.c].h?'<span class="hab">Habitual</span>':'')+'</b><span>'+x.s+' · '+dur(x.du)+' · '+(x.novo?'Nova · ':'')+x.o+'</span></div><button class="wbtn" data-w="'+A.indexOf(x)+'">Lembrete</button></div>'}
-function hoje(){var hj=apps(ks(T)).filter(function(x){return !x.blk}),am=apps(ks(add(T,1))).filter(function(x){return !x.blk}),sem=0,fat=0;
+ return '<div class="it'+(x.novo?' new':'')+'"><div class="hr">'+hm(x.t)+'</div><i class="bar"></i><div class="tx"><b>'+x.c+(NOTES[x.c]&&NOTES[x.c].h?'<span class="hab">Habitual</span>':'')+'</b><span>'+x.s+' · '+dur(x.du)+' · '+(x.novo?'Nova · ':'')+x.o+'</span></div>'+btn(x)+'</div>'}
+function hoje(){var hj=apps(ks(T)).filter(function(x){return !x.blk}),nd=nextOpenDay(),am=apps(nd).filter(function(x){return !x.blk}),sem=0,fat=0;
  for(var i=0;i<7;i++)apps(ks(add(T,i))).forEach(function(x){if(!x.blk){sem++;fat+=x.p}});
  var h='<div class="kp"><div><b>'+hj.length+'</b><span>hoje</span></div><div><b>'+sem+'</b><span>próx. 7 dias</span></div><div><b>'+fat+' €</b><span>a faturar</span></div></div>';
- h+='<p class="h3">Hoje · <em>'+DWL[T.getDay()]+', '+fmt(ks(T))+'</em></p>'+(hj.length?apps(ks(T)).map(row).join(''):'<p class="empty">Sem marcações hoje.</p>');
- h+='<p class="h3">Amanhã · <em>lembretes</em></p>'+(am.length?am.map(row).join(''):'<p class="empty">Sem marcações amanhã.</p>');return h}
+ h+='<p class="h3">Hoje · <em>lembretes</em></p>'+(hj.length?apps(ks(T)).map(row).join(''):'<p class="empty">Sem marcações hoje.</p>');
+ h+='<p class="h3">Confirmar · <em>'+(nd===ks(add(T,1))?'amanhã':DWL[kd(nd).getDay()])+', '+fmt(nd)+'</em></p>'+(am.length?am.map(row).join(''):'<p class="empty">Sem marcações.</p>');
+ var bd=Object.keys(NOTES).filter(function(n){return NOTES[n].b===BD});
+ if(bd.length)h+='<p class="h3">Aniversários · <em>hoje</em></p>'+bd.map(function(n){return '<div class="it"><div class="hr" style="font-size:24px">🎂</div><div class="tx"><b>'+n+'</b><span>Faz anos hoje</span></div><button class="wbtn" data-pn="'+n+'">Parabéns</button></div>'}).join('');
+ return h}
 function ag(){var h='<div class="ad">';for(var i=0;i<14;i++){var d=add(T,i),k=ks(d);h+='<button data-d="'+k+'" class="'+(k===selDay?'on':'')+'"'+(open(d)?'':' style="opacity:.35"')+'><small>'+DOW[d.getDay()]+'</small><b>'+d.getDate()+'</b></button>'}h+='</div>';
  var L=apps(selDay);h+='<p class="h3">'+(selDay===ks(T)?'Hoje':DWL[kd(selDay).getDay()])+' · <em>'+fmt(selDay)+'</em></p>';
  h+=open(kd(selDay))?'<button class="blkbtn" id="goblk">🔒 Bloquear horário neste dia</button>':'';
  h+=(L.length?L.map(row).join(''):'<p class="empty">'+(open(kd(selDay))?'Sem marcações neste dia.':'Fechado ao domingo.')+'</p>');return h}
-var F={s:0,d:(function(){for(var i=1;i<8;i++){if(open(add(T,i)))return ks(add(T,i))}})(),t:600,c:'',ph:'',o:'WhatsApp'};
+var F={sel:[],s:0,d:(function(){for(var i=1;i<8;i++){if(open(add(T,i)))return ks(add(T,i))}})(),t:600,c:'',ph:'',o:'WhatsApp'};
 function addv(){var sv=SV[F.s],sl=slots(F.d,sv.d);if(sl.indexOf(F.t)<0)F.t=sl[0];
  var h='<p class="h3">Nova <em>marcação</em></p><p class="empty" style="padding-top:0">Para quem marcou por WhatsApp, telefone ou ao balcão. O horário fica logo ocupado no site.</p><div class="af">';
  h+='<label>Pedido por</label><div class="seg" id="fo">'+['WhatsApp','Telefone','Balcão','Instagram'].map(function(o){return '<button data-o="'+o+'" class="'+(F.o===o?'on':'')+'">'+o+'</button>'}).join('')+'</div>';
  h+='<label>Cliente</label><input id="fc" list="cls" placeholder="Nome e apelido" value="'+F.c+'"><datalist id="cls">'+CL.map(function(c){return '<option value="'+c[0]+'">'}).join('')+'</datalist>';
  h+='<label>Serviço</label><select id="fs">'+SV.map(function(x,i){return '<option value="'+i+'"'+(i===F.s?' selected':'')+'>'+x.n+' · '+eur(x.p)+'</option>'}).join('')+'</select>';
- h+='<div class="r2"><div><label>Dia</label><input type="date" id="fd" value="'+F.d+'" min="'+ks(T)+'"></div><div><label>Hora</label><select id="ft">'+(sl.length?sl.map(function(t){return '<option value="'+t+'"'+(t===F.t?' selected':'')+'>'+hm(t)+'</option>'}).join(''):'<option>Sem horários</option>')+'</select></div></div>';
- h+='<p class="err" id="fe"></p><button class="save" id="fsv">Guardar marcação</button></div>';return h}
+ h+='<label>Dia</label><input type="date" id="fd" value="'+F.d+'" min="'+ks(T)+'">';
+ h+='<label>Hora · pode escolher vários, também noutros dias</label><div class="seg" id="fts">'+(sl.length?sl.map(function(t){var on=F.sel.some(function(z){return z.d===F.d&&z.t===t});return '<button data-t="'+t+'" class="'+(on?'on':'')+'">'+hm(t)+'</button>'}).join(''):'<span class="empty">Sem horários livres neste dia.</span>')+'</div>';
+ if(F.sel.length)h+='<div class="tot"><span>Escolhidos: '+F.sel.map(function(z){return DOW[kd(z.d).getDay()]+' '+fmt(z.d)+' '+hm(z.t)}).join(' · ')+'</span><b>'+F.sel.length+'</b></div>';
+ h+='<p class="err" id="fe"></p><button class="save" id="fsv">'+(F.sel.length>1?'Marcar '+F.sel.length+' horários':'Guardar marcação')+'</button></div>';return h}
 var BK={a:780,b:840};
 function blkv(){var hh=hours(kd(selDay)),o='';for(var t=hh[0];t<hh[1];t+=30)o+='<option value="'+t+'"'+(t===BK.a?' selected':'')+'>'+hm(t)+'</option>';var o2='';for(var u=BK.a+30;u<=hh[1];u+=30)o2+='<option value="'+u+'"'+(u===BK.b?' selected':'')+'>'+hm(u)+'</option>';
  return '<p class="h3">Bloquear <em>horário</em></p><p class="empty" style="padding-top:0">'+DWL[kd(selDay).getDay()]+', '+fmt(selDay)+'. Para pausas, consultas ou folgas: o site deixa de mostrar estes horários.</p><div class="af"><div class="r2"><div><label>Das</label><select id="ba">'+o+'</select></div><div><label>Até às</label><select id="bb">'+o2+'</select></div></div><p class="err" id="be"></p><button class="save" id="bs">Bloquear</button><button class="save" id="bx" style="background:transparent;border:1px solid var(--hair);color:var(--mist)">Voltar</button></div>'}
 function clients(){var m={};A.forEach(function(x){if(x.blk)return;(m[x.c]=m[x.c]||{c:x.c,ph:x.ph,v:[]}).v.push(x)});return Object.keys(m).sort().map(function(k){return m[k]})}
 function cl(){if(fic){var c=clients().find(function(x){return x.c===fic}),N=NOTES[fic]=NOTES[fic]||{n:'',h:false},past=c.v.filter(function(x){return x.d<ks(T)}),fut=c.v.filter(function(x){return x.d>=ks(T)}).sort(function(a,b){return a.d<b.d?-1:1});
   return '<button class="unb" id="back" style="margin:6px 0">← Clientes</button><div class="fx"><div style="display:flex;gap:10px;align-items:center"><div class="cli" style="margin:0;padding:0;border:0;background:none;width:auto"><div class="av">'+c.c[0]+'</div></div><div><b style="font-size:17px">'+c.c+(N.h?'<span class="hab">Habitual</span>':'')+'</b><br><span style="font-size:12px;color:var(--mist)">+'+c.ph+'</span></div></div>'
-  +'<div class="kv"><div><small>Visitas</small>'+past.length+'</div><div><small>Próxima</small>'+(fut[0]?fmt(fut[0].d)+' '+hm(fut[0].t):'—')+'</div><div><small>Último serviço</small>'+(past.length?past[past.length-1].s:'—')+'</div><div><small>Gasto total</small>'+past.reduce(function(a,x){return a+x.p},0)+' €</div></div>'
+  +'<div class="kv"><div><small>Visitas</small>'+past.length+'</div><div><small>Próxima</small>'+(fut[0]?fmt(fut[0].d)+' '+hm(fut[0].t):'—')+'</div><div><small>Último serviço</small>'+(past.length?past[past.length-1].s:'—')+'</div><div><small>Gasto total</small>'+past.reduce(function(a,x){return a+x.p},0)+' €</div><div><small>Aniversário</small>'+(N.b||'—')+'</div><div><small>Conheceu por</small>'+(c.v[0]&&c.v[0].o==='Site'?'Site':'WhatsApp')+'</div></div>'
   +'<button class="unb" id="hab" style="width:100%;margin-bottom:10px">'+(N.h?'★ Cliente habitual':'☆ Marcar como habitual')+'</button>'
   +'<label style="font-size:11.5px;color:var(--mist)">Notas</label><textarea id="nt" placeholder="Ex.: alergias, preferências, tom das unhas…">'+N.n+'</textarea><button class="save af" id="sn" style="width:100%;height:46px;border:0;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--gold2));color:var(--wine);font-weight:600;margin-top:8px">Guardar nota</button></div>'}
  var cs=clients();return '<p class="h3"><em>'+cs.length+'</em> clientes</p>'+cs.map(function(c){var N=NOTES[c.c];return '<button class="cli" data-c="'+c.c+'"><div class="av">'+c.c[0]+'</div><div><b>'+c.c+(N&&N.h?'<span class="hab">Habitual</span>':'')+'</b><span>'+c.v.length+' marcaç'+(c.v.length>1?'ões':'ão')+'</span></div></button>'}).join('')}
 function app(){hello();ab.innerHTML=tab==='hoje'?hoje():tab==='ag'?ag():tab==='add'?addv():tab==='blk'?blkv():cl();ab.scrollTop=0;
  document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.t===tab||(tab==='blk'&&b.dataset.t==='ag'))});
- ab.querySelectorAll('[data-w]').forEach(function(b){b.onclick=function(){wa(msgL(A[+b.dataset.w]))}});
+ ab.querySelectorAll('[data-w]').forEach(function(b){b.onclick=function(){var x=A[+b.dataset.w];wa(b.dataset.k==='c'?msgC(x):msgL(x))}});
+ ab.querySelectorAll('[data-pn]').forEach(function(b){b.onclick=function(){wa(msgP(b.dataset.pn))}});
  ab.querySelectorAll('[data-u]').forEach(function(b){b.onclick=function(){A.splice(+b.dataset.u,1);app();site()}});
  ab.querySelectorAll('.ad button').forEach(function(b){b.onclick=function(){selDay=b.dataset.d;app()}});
  var g=function(id){return document.getElementById(id)};
@@ -303,11 +338,13 @@ function app(){hello();ab.innerHTML=tab==='hoje'?hoje():tab==='ag'?ag():tab==='a
  if(tab==='blk'){g('ba').onchange=function(){BK.a=+this.value;if(BK.b<=BK.a)BK.b=BK.a+30;app()};g('bb').onchange=function(){BK.b=+this.value};g('bx').onclick=function(){tab='ag';app()};
   g('bs').onclick=function(){if(busy(selDay,BK.a,BK.b)){g('be').textContent='Já há marcações nesse intervalo.';return}A.push({d:selDay,t:BK.a,du:BK.b-BK.a,s:hm(BK.a)+'–'+hm(BK.b),p:0,c:'',ph:'',o:'',blk:true});tab='ag';app();site();toast('Horário bloqueado',DWL[kd(selDay).getDay()]+', '+fmt(selDay)+' · '+hm(BK.a)+'–'+hm(BK.b))}}
  if(tab==='add'){ab.querySelectorAll('#fo button').forEach(function(b){b.onclick=function(){F.o=b.dataset.o;app()}});
-  g('fc').oninput=function(){F.c=this.value};g('fs').onchange=function(){F.s=+this.value;app()};g('fd').onchange=function(){F.d=this.value;app()};g('ft').onchange=function(){F.t=+this.value};
+  g('fc').oninput=function(){F.c=this.value};g('fs').onchange=function(){F.s=+this.value;F.sel=[];app()};g('fd').onchange=function(){F.d=this.value;app()};
+  ab.querySelectorAll('#fts button').forEach(function(b){b.onclick=function(){var t=+b.dataset.t,i=F.sel.findIndex(function(z){return z.d===F.d&&z.t===t});if(i>=0)F.sel.splice(i,1);else F.sel.push({d:F.d,t:t});app()}});
   g('fsv').onclick=function(){var e=g('fe'),sv=SV[F.s];if(F.c.trim().length<3){e.textContent='Escreva o nome da cliente.';e.scrollIntoView({block:'center'});return}
-   if(!open(kd(F.d))){e.textContent='Fechado ao domingo.';return}if(F.t==null||busy(F.d,F.t,F.t+sv.d)){e.textContent='Esse horário já está ocupado.';return}
-   var known=CL.find(function(c){return c[0]===F.c.trim()});A.forEach(function(x){x.novo=false});
-   A.push({d:F.d,t:F.t,s:sv.n,du:sv.d,p:sv.p,c:F.c.trim(),ph:known?known[1]:'351910000399',o:F.o,novo:true});selDay=F.d;F.c='';tab='ag';app();site();toast('Marcação guardada',sv.n+' · '+fmt(selDay)+' às '+hm(F.t))}}
+   if(!F.sel.length){e.textContent='Escolha pelo menos um horário.';e.scrollIntoView({block:'center'});return}
+   var known=CL.find(function(c){return c[0]===F.c.trim()});A.forEach(function(x){x.novo=false});var n=F.sel.length,first=F.sel.slice().sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:a.t-b.t})[0];
+   F.sel.forEach(function(z){if(!busy(z.d,z.t,z.t+sv.d))A.push({d:z.d,t:z.t,s:sv.n,du:sv.d,p:sv.p,c:F.c.trim(),ph:known?known[1]:'351910000399',o:F.o,novo:true})});
+   selDay=first.d;var nm=F.c.trim();F.c='';F.sel=[];tab='ag';app();site();toast(n>1?n+' marcações guardadas':'Marcação guardada',nm+' · '+sv.n+' · '+fmt(first.d)+' às '+hm(first.t)+(n>1?' e mais '+(n-1):''))}}
  if(tab==='cl'){ab.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){fic=b.dataset.c;app()}});
   if(g('back'))g('back').onclick=function(){fic=null;app()};
   if(g('hab'))g('hab').onclick=function(){NOTES[fic].h=!NOTES[fic].h;app()};
