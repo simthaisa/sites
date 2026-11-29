@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marcações · Studio Golden Hair · demonstração</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#16130F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;1,6..96,500&family=Manrope:wght@300;400;500;600;700&display=swap">
+<style>
+:root{--rose:#F5EFE5;--rose2:#ECE2D2;--blush:#D8BD8A;--deep:#9C7535;--wine:#16130F;--wine2:#221E18;--card:#2C2720;--gold:#B8914A;--gold2:#E3C88C;
+--ink:#16130F;--soft:#6e665a;--line:#E4D9C6;--cream:#FFFCF6;--mist:rgba(255,252,246,.72);--hair:rgba(255,252,246,.14);
+--serif:'Bodoni Moda',Georgia,serif;--sans:'Manrope',ui-sans-serif,system-ui,sans-serif;--ease:cubic-bezier(.16,.84,.2,1)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--rose);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+
+.intro{padding:24px clamp(18px,5vw,64px) 30px;background:radial-gradient(80% 120% at 85% 0%,#E8D6B4 0%,var(--rose) 60%)}
+.top{display:flex;align-items:center;gap:14px}
+.top img{height:46px;border-radius:10px}
+.tag{font-size:10px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:#fff;background:var(--deep);border-radius:99px;padding:5px 10px}
+.intro h1{font-family:var(--serif);font-weight:500;font-size:clamp(42px,6vw,84px);line-height:.98;letter-spacing:-.01em;margin:34px 0 0;max-width:13em}
+.intro h1 em{color:var(--deep)}
+.intro p{max-width:40em;color:var(--soft);font-size:clamp(15px,1.15vw,17px);line-height:1.6;margin:16px 0 0}
+
+.sw{position:sticky;top:0;z-index:20;display:none;gap:6px;padding:10px 14px;background:rgba(245,239,229,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.sw button{flex:1;border:1px solid var(--line);background:#fff;border-radius:99px;padding:10px 8px;font-size:13.5px;font-weight:500;color:var(--soft)}
+.sw button.on{background:var(--wine);color:#fff;border-color:transparent;font-weight:600}
+.sw button small{display:block;font-size:10.5px;font-weight:400;opacity:.8}
+
+.stage>section{min-width:0}
+.stage{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,3vw,48px);padding:10px clamp(18px,5vw,64px) 40px;align-items:start}
+.lab{display:flex;align-items:center;gap:12px;font-size:11px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--soft);margin:0 0 14px}
+.lab:before{content:"";width:30px;height:1px;background:var(--gold)}
+.lab b{color:var(--deep);font-weight:600}
+
+/* SITE */
+.site{background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 40px 90px -40px rgba(22,19,15,.45)}
+.sh{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}
+.sh img{height:34px}
+.sh span{font-size:12px;color:var(--soft)}
+.sb{padding:18px 20px 22px}
+.sb h2{font-family:var(--serif);font-weight:500;font-size:34px;margin:0 0 4px;line-height:1}
+.sb h2 em{color:var(--deep)}
+.sub{color:var(--soft);font-size:14px;margin:6px 0 14px}
+.step{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:20px 0 10px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.cats button{flex:0 0 auto;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--cream);border-radius:99px;padding:5px 14px 5px 5px;font-size:13.5px;font-weight:500}
+.cats button img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.cats button.on{background:var(--wine);color:#fff;border-color:transparent}
+.svcs{display:grid;gap:8px;margin-top:10px}
+.sv{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1.5px solid var(--line);border-radius:16px;background:#fff;padding:12px 14px;text-align:left}
+.sv b{display:block;font-weight:500;font-size:14.5px}
+.sv small{color:var(--soft);font-size:12px}
+.sv em{font-style:normal;font-weight:600;font-size:15px;white-space:nowrap}
+.sv.on{border-color:var(--deep);background:#FBF4E6}
+.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.day{flex:0 0 58px;border:1px solid var(--line);background:#fff;border-radius:16px;padding:8px 0;text-align:center}
+.day small{display:block;font-size:10.5px;color:var(--soft);text-transform:uppercase;letter-spacing:.08em}
+.day b{font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.1}
+.day.on{background:var(--wine);color:#fff;border-color:transparent}.day.on small{color:var(--gold2)}
+.day:disabled{opacity:.35}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.slot{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 0;font-weight:500;font-size:14px}
+.slot.on{background:var(--deep);color:#fff;border-color:transparent}
+.none{color:var(--soft);font-size:13.5px;padding:8px 2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fld label{display:block;font-size:12px;color:var(--soft);margin-bottom:5px}
+.fld input{width:100%;height:46px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 12px;font-size:15px}
+.sum{margin-top:16px;border-radius:18px;background:var(--wine);color:#fff;padding:16px 18px}
+.sum .l{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mist);margin:3px 0}
+.sum .t{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--hair);margin-top:10px;padding-top:10px}
+.sum .t b{font-family:var(--serif);font-weight:600;font-size:30px}
+.go{width:100%;height:56px;border:0;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--gold2));color:var(--wine);font-weight:600;font-size:16px;margin-top:14px}
+.go:disabled{opacity:.45;cursor:default}
+.msg{font-size:13px;margin-top:10px;min-height:18px;color:var(--soft)}
+.ok{border-radius:18px;background:#FBF4E6;border:1px solid var(--line);padding:16px;margin-top:12px}
+.ok b{font-family:var(--serif);font-size:22px}
+.ok p{margin:8px 0 0;font-size:14px;line-height:1.55;white-space:pre-wrap}
+
+/* APP */
+.phone{position:sticky;top:20px;max-width:400px;justify-self:center;width:100%;border-radius:40px;padding:10px;background:#0A0907;box-shadow:0 50px 100px -40px rgba(22,19,15,.7)}
+.scr{border-radius:32px;overflow:hidden;background:var(--wine);color:var(--cream);height:min(780px,82vh);display:flex;flex-direction:column;position:relative}
+.ah{padding:18px 18px 8px;display:flex;align-items:center;gap:12px}
+.ah .av{width:42px;height:42px;border-radius:12px;background:var(--blush);color:var(--wine);display:grid;place-items:center;font-family:var(--serif);font-weight:600;font-size:20px}
+.ah b{display:block;font-family:var(--serif);font-weight:600;font-size:21px}
+.ah small{font-size:11.5px;color:var(--mist)}
+.abody{flex:1;overflow:auto;padding:4px 14px 110px}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 12px}
+.kp div{background:var(--wine2);border:1px solid var(--hair);border-radius:16px;padding:11px 10px}
+.kp b{display:block;font-family:var(--serif);font-weight:600;font-size:24px}
+.kp span{font-size:10.5px;color:var(--mist)}
+.h3{font-family:var(--serif);font-weight:500;font-size:23px;margin:14px 2px 8px}
+.h3 em{color:var(--gold2)}
+.it{display:flex;align-items:center;gap:10px;background:var(--wine2);border:1px solid var(--hair);border-radius:16px;padding:11px 12px;margin-bottom:8px}
+.it .hr{font-family:var(--serif);font-size:20px;font-weight:600;min-width:50px}
+.it .bar{width:3px;align-self:stretch;border-radius:3px;background:var(--gold)}
+.it .tx{flex:1;min-width:0}
+.it .tx b{display:block;font-size:14px;font-weight:600}
+.it .tx span{display:block;font-size:12px;color:var(--mist);margin-top:2px}
+.it.blk{background:repeating-linear-gradient(135deg,#2a251e,#2a251e 8px,#25201a 8px,#25201a 16px);border-style:dashed}
+.it.new{border-color:var(--gold2)}
+.wbtn{border:0;border-radius:99px;background:#25D366;color:#06210f;font-weight:600;font-size:12px;padding:8px 11px;white-space:nowrap}
+.unb{border:1px solid var(--hair);background:transparent;color:var(--mist);border-radius:99px;padding:8px 11px;font-size:12px;font-weight:600;white-space:nowrap}
+.empty{color:var(--mist);font-size:13px;padding:8px 4px}
+.ad{display:flex;gap:6px;overflow-x:auto;margin:6px 0 4px;scrollbar-width:none}
+.ad button{flex:0 0 52px;border:1px solid var(--hair);background:transparent;border-radius:14px;padding:6px 0;color:var(--cream)}
+.ad button small{display:block;font-size:9.5px;color:var(--mist);text-transform:uppercase}
+.ad button b{font-family:var(--serif);font-size:20px}
+.ad button.on{background:var(--gold2);color:var(--wine);border-color:transparent}.ad button.on small{color:var(--wine)}
+.blkbtn{width:100%;margin:8px 0;padding:11px;border-radius:16px;border:1px dashed var(--hair);background:transparent;color:var(--mist);font-size:14px;font-weight:500}
+.af label{display:block;font-size:11.5px;color:var(--mist);margin:12px 2px 5px}
+.af input,.af select{width:100%;height:46px;border:1px solid var(--hair);border-radius:12px;background:var(--wine2);color:var(--cream);padding:0 12px;font-size:15px;color-scheme:dark}
+.af .r2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.af .seg{display:flex;flex-wrap:wrap;gap:6px}
+.af .seg button{border:1px solid var(--hair);background:transparent;color:var(--mist);border-radius:99px;padding:9px 12px;font-size:13px}
+.af .seg button.on{background:var(--cream);color:var(--wine);border-color:transparent;font-weight:600}
+.af .save{width:100%;height:52px;border:0;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--gold2));color:var(--wine);font-weight:600;font-size:15px;margin-top:12px}
+.af .err{color:#ffb0a6;font-size:13px;margin-top:8px;min-height:18px}
+.cli{display:flex;align-items:center;gap:10px;background:var(--wine2);border:1px solid var(--hair);border-radius:16px;padding:10px 12px;margin-bottom:8px;text-align:left;width:100%;color:var(--cream)}
+.cli .av{width:38px;height:38px;border-radius:50%;background:var(--blush);color:var(--wine);display:grid;place-items:center;font-family:var(--serif);font-weight:600;font-size:18px;flex:0 0 auto}
+.cli b{display:block;font-size:14px}.cli span{font-size:12px;color:var(--mist)}
+.it .tx span.hab,.cli span.hab,.hab{display:inline-block;margin-top:0;font-size:9.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:var(--gold2);color:var(--wine);border-radius:99px;padding:3px 7px;margin-left:6px;vertical-align:2px}
+.fx{background:var(--wine2);border:1px solid var(--hair);border-radius:18px;padding:14px;margin-top:6px}
+.fx .kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.fx .kv div{background:rgba(255,255,255,.04);border-radius:12px;padding:8px 10px}
+.fx .kv small{display:block;font-size:10.5px;color:var(--mist)}
+.fx textarea{width:100%;min-height:70px;border:1px solid var(--hair);border-radius:12px;background:transparent;color:var(--cream);padding:10px;font:inherit;font-size:14px}
+.nav{position:absolute;left:10px;right:10px;bottom:10px;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(22,19,15,.96);border:1px solid var(--hair);border-radius:22px;padding:6px}
+.nav button{border:0;background:transparent;color:var(--mist);font-size:11px;font-weight:500;padding:6px 0;border-radius:16px}
+.nav button svg{display:block;margin:0 auto 3px;width:20px;height:20px}
+.nav button.on{color:#fff;background:rgba(255,255,255,.08)}
+.nav .plus .pc{display:grid;place-items:center;width:30px;height:30px;margin:-2px auto 1px;border-radius:50%;background:var(--gold2);color:var(--wine)}
+.nav .plus .pc svg{margin:0;width:18px;height:18px}.nav .plus.on{background:transparent}
+.toast{position:absolute;left:12px;right:12px;top:12px;z-index:5;background:var(--cream);color:var(--wine);border-radius:18px;padding:12px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 20px 40px -10px rgba(0,0,0,.5);transform:translateY(-140%);transition:transform .5s var(--ease)}
+.toast.on{transform:none}
+.toast .ic{width:34px;height:34px;border-radius:10px;background:var(--wine);color:var(--gold2);display:grid;place-items:center;font-weight:700}
+.toast b{display:block;font-size:13px}.toast span{font-size:12px;color:var(--soft)}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0 clamp(18px,5vw,64px) 30px}
+.feats div{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px}
+.feats b{display:block;font-family:var(--serif);font-weight:600;font-size:22px;margin-bottom:6px}
+.feats span{color:var(--soft);font-size:14px;line-height:1.55}
+.foot{padding:4px clamp(18px,5vw,64px) 50px;color:var(--soft);font-size:12.5px;line-height:1.6;max-width:70em}
+.ov{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+.ov>div{background:var(--wine);color:var(--cream);border-radius:22px;padding:18px;max-width:440px;width:100%}
+.ov .bub{background:#0f2e22;border-radius:14px;padding:12px 14px;margin:10px 0 12px;white-space:pre-wrap;font-size:14px;line-height:1.5}
+.ov p{color:var(--mist);font-size:13px;margin:0 0 12px}
+.ov button{width:100%;height:48px;border:0;border-radius:14px;background:var(--gold2);color:var(--wine);font-weight:600}
+@media(max-width:900px){
+ .sw{display:flex}.stage{grid-template-columns:minmax(0,1fr);padding-top:16px}
+ .stage[data-v="site"] .colApp,.stage[data-v="app"] .colSite{display:none}
+ .phone{position:relative;top:0}.scr{height:min(740px,calc(100svh - 120px))}
+ .feats{grid-template-columns:1fr}.intro h1{margin-top:26px}
+}
+
+/* site da cliente: identidade preto e dourado do Studio Golden Hair */
+.site{background:#FBF7F0!important;color:var(--ink);border:1px solid rgba(184,145,74,.35)}
+.shero{position:relative;aspect-ratio:3/2;margin-bottom:-2px;background-color:#16130F;background:url(img/capa.jpg) center 30%/cover;display:flex;justify-content:space-between;align-items:flex-start;padding:14px}
+.shero:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:45%;background:linear-gradient(180deg,rgba(22,19,15,0),#16130F)}
+.shero .pill{position:relative;z-index:1;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,248,246,.85);color:var(--wine);border-radius:99px;padding:6px 11px}
+.sint{padding:0 20px 8px;text-align:center;position:relative;background:linear-gradient(180deg,#16130F 0,#16130F 80%,#FBF7F0 80%)}
+.sk{font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#E3C88C;margin:2px 0 8px}
+.sint h3{font-family:var(--serif);font-weight:500;font-size:clamp(32px,3.6vw,44px);line-height:1;margin:0;color:#FFFCF6}
+.sint h3 em{display:block;color:#E3C88C;font-style:italic}
+.sl{color:rgba(255,252,246,.74);font-size:14.5px;line-height:1.55;max-width:30em;margin:12px auto 16px}
+.cta{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 28px;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--gold2));color:var(--wine);font-weight:600;text-decoration:none;box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0 6px}
+.strip figure{margin:0;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:3/4;box-shadow:0 10px 24px -14px rgba(0,0,0,.6)}
+.strip img{width:100%;height:100%;object-fit:cover;display:block}
+.strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:16px 6px 7px;font-size:11.5px;font-weight:600;color:#fff;background:linear-gradient(180deg,transparent,rgba(22,19,15,.75))}
+.sb{background:rgba(255,248,246,.7);margin:14px 12px 12px;border-radius:22px;border:1px solid rgba(184,145,74,.28)}
+.sv{background:#fff!important;border-color:#E9DECB!important}
+.sv.on{border-color:var(--deep)!important;background:#FBF4E6!important}
+.cats button{background:#fff}
+.day{background:#fff}
+@media(max-width:900px){.strip{grid-template-columns:repeat(2,1fr)}.sb{margin:14px 8px 8px}}
+.lg{display:inline-flex;align-items:center;gap:10px;color:var(--ink)}
+.lg b{font-family:var(--serif);font-weight:600;font-size:34px;line-height:1;letter-spacing:-.04em;background:linear-gradient(160deg,#E3C88C,#9C7535);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lg i{font-style:normal;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;line-height:1.25}
+.lg small{display:block;font-weight:500;font-size:10px;letter-spacing:.2em;color:var(--deep)}
+.shero .pill{white-space:nowrap;letter-spacing:.08em}@media(max-width:600px){.shero .pill{font-size:9.5px;padding:5px 9px}}
+.lg.sm b{font-size:26px}.lg.sm i{font-size:10.5px}.lg.sm small{font-size:8.5px}
+</style>
+</head>
+<body>
+<header class="intro">
+  <div class="top"><span class="lg"><b>BY</b><i>Brendon Yank<small>Studio Golden Hair</small></i></span><span class="tag">Demonstração</span></div>
+  <h1>Marcações no <em>site</em>, agenda no seu <em>telemóvel.</em></h1>
+  <p>Experimente dos dois lados: marque um serviço como se fosse uma cliente, e veja a marcação chegar na hora à sua app, com a agenda do dia e as fichas das clientes.</p>
+</header>
+
+<nav class="sw" id="sw">
+  <button data-v="site" class="on">No site<small>a cliente marca</small></button>
+  <button data-v="app">Na sua app<small>a sua agenda</small></button>
+</nav>
+
+<main class="stage" id="stage" data-v="site">
+  <section class="colSite">
+    <p class="lab"><b>1</b> No seu site · a cliente</p>
+    <div class="site"><div class="shero"><span class="pill">Viana do Castelo</span><span class="pill r">4,9 ★ · 165 avaliações</span></div><div class="sint"><p class="sk">Madeixas · Extensões · Visagismo</p><h3>O cabelo dos seus sonhos, <em>do corte à cor.</em></h3><p class="sl">Madeixas, moreno iluminado, extensões de cabelo humano e corte visagista, com o cuidado do Brendon e da equipa em cada detalhe.</p><a class="cta" href="#sb">Marcar o meu momento</a><div class="strip"><figure><img src="img/madeixas.jpg" alt=""><figcaption>Madeixas</figcaption></figure><figure><img src="img/moreno.jpg" alt=""><figcaption>Moreno iluminado</figcaption></figure><figure><img src="img/extensoes.jpg" alt=""><figcaption>Extensões</figcaption></figure><figure><img src="img/corte.jpg" alt=""><figcaption>Visagismo</figcaption></figure></div></div><div class="sb" id="sb"></div></div>
+  </section>
+  <section class="colApp">
+    <p class="lab"><b>2</b> No seu telemóvel · a app</p>
+    <div class="phone"><div class="scr">
+      <div class="toast" id="toast"><div class="ic">✓</div><div><b id="tsb">Nova marcação</b><span id="tst"></span></div></div>
+      <div class="ah"><div class="av">BY</div><div><b id="hello">Bom dia, Brendon</b><small>Studio Golden Hair · a sua agenda</small></div></div>
+      <div class="abody" id="ab"></div>
+      <div class="nav" id="nav">
+        <button data-t="hoje" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg>Hoje</button>
+        <button data-t="ag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Agenda</button>
+        <button data-t="add" class="plus"><span class="pc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg></span>Marcar</button>
+        <button data-t="cl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.5 3.5 0 0 1 0 7M21 20c0-2.6-1.6-4.8-4-5.6"/></svg>Clientes</button>
+      </div>
+    </div></div>
+  </section>
+</main>
+
+<section class="feats">
+  <div><b>Marcam sozinhas</b><span>As clientes escolhem o serviço e o horário a qualquer hora, até de madrugada. Acabam os «tem vaga amanhã?».</span></div>
+  <div><b>Agenda sempre certa</b><span>Marcações do site e do WhatsApp no mesmo sítio, sem horários repetidos. E pode bloquear pausas e folgas.</span></div>
+  <div><b>Clientes à mão</b><span>Ficha de cada cliente com notas e histórico, lembretes e mensagens prontas para o WhatsApp.</span></div>
+</section>
+<p class="foot">Demonstração: as marcações, as clientes e os horários são de exemplo, e nada é enviado. Os serviços e preços são os da sua página atual. No seu site, tudo fica com a sua agenda real.</p>
+
+<script>
+(function(){
+var CAT=[
+ {id:'ma',n:'Madeixas',img:'img/madeixas.jpg',s:[['Madeixas loiro dos sonhos',110,240],['Moreno iluminado com tratamento spa',110,240],['Coloração de cabelo (tinta)',50,90]]},
+ {id:'co',n:'Corte',img:'img/corte.jpg',s:[['Corte feminino visagista',35,90],['Lavar e secar simples',16,60],['Lavar e secar com máscara',25,60],['Penteado simples solto ou semi preso',45,60]]},
+ {id:'ex',n:'Extensões',img:'img/extensoes.jpg',s:[['Colocação de extensões · tela',120,90],['Colocação de extensões · fita adesiva',120,60],['Retirada de extensões',30,60]]},
+ {id:'al',n:'Alisamento',img:'img/alisamento.jpg',s:[['Alisamento brasileiro sem formol',110,150],['Redutor zero frizz',50,90],['Botox capilar',50,120],['Alisamento masculino',50,90]]},
+ {id:'tr',n:'Tratamentos',img:'img/tratamento.jpg',s:[['Tratamento celebration',50,90],['Plano 1 · 4 lavagens com máscara',55,60],['Plano 2 · 4 hidratações e 1 corte',75,60]]}];
+var SV=[];CAT.forEach(function(c){c.s.forEach(function(x){SV.push({c:c.id,n:x[0],p:x[1],d:x[2]})})});
+var DOW=['dom','seg','ter','qua','qui','sex','sáb'],DWL=['domingo','segunda','terça','quarta','quinta','sexta','sábado'],MS=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+function D0(){var d=new Date();d.setHours(12,0,0,0);return d}
+function add(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
+function ks(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function kd(s){return new Date(s+'T12:00')}
+function hm(m){return ('0'+Math.floor(m/60)).slice(-2)+':'+('0'+m%60).slice(-2)}
+function fmt(s){var d=kd(s);return d.getDate()+' '+MS[d.getMonth()]}
+function eur(n){return n+' €'}
+function dur(n){return n>=60?Math.floor(n/60)+'h'+(n%60?('0'+n%60).slice(-2):''):n+' min'}
+function open(d){return d.getDay()!==0&&d.getDay()!==1}
+function hours(d){return [600,1080]}
+var T=D0();
+var CL=[['Marta Silva','351910000301'],['Inês Costa','351910000302'],['Beatriz Lopes','351910000303'],['Joana Ferreira','351910000304'],['Rita Almeida','351910000305'],['Catarina Sousa','351910000306'],['Daniela Rocha','351910000307'],['Sara Martins','351910000308'],['Filipa Gomes','351910000309'],['Mariana Pinto','351910000310']];
+var A=[];
+(function(){var plan=[[600,'Corte feminino visagista'],[720,'Madeixas loiro dos sonhos'],[990,'Lavar e secar com máscara'],[870,'Botox capilar']],sab=[[600,'Lavar e secar simples'],[690,'Corte feminino visagista'],[810,'Coloração de cabelo (tinta)']],n=0;
+ for(var k=-3;k<12;k++){var d=add(T,k);if(!open(d))continue;var pl=d.getDay()===6?sab:plan,q=d.getDay()===6?3:3+(n%2),hh=hours(d);
+  for(var j=0;j<q;j++){var p=pl[j%pl.length],s=SV.find(function(x){return x.n===p[1]});if(p[0]+s.d>hh[1])continue;var c=CL[(n*3+j)%CL.length];
+   A.push({d:ks(d),t:p[0],s:s.n,du:s.d,p:s.p,c:c[0],ph:c[1],o:j%2?'WhatsApp':'Site',novo:false})}n++}})();
+var BD=('0'+T.getDate()).slice(-2)+'/'+('0'+(T.getMonth()+1)).slice(-2);
+var NOTES={'Marta Silva':{n:'Loiro frio: tonalizar a cada 6 semanas. Prefere fim de tarde.',h:true,b:'14/03'},'Inês Costa':{n:'Couro cabeludo sensível: usar a linha sem sulfatos.',h:true,b:'02/09'},'Beatriz Lopes':{n:'',h:false,b:'21/06'},'Sara Martins':{n:'Vem sempre com a irmã.',h:false,b:BD}};
+function busy(d,a,b){return A.some(function(x){return x.d===d&&a<x.t+x.du&&b>x.t})}
+function slots(day,du){var d=kd(day),hh=hours(d),out=[];if(!open(d))return out;var now=new Date();
+ for(var t=hh[0];t+du<=hh[1];t+=30){if(day===ks(T)&&t<=now.getHours()*60+now.getMinutes())continue;if(!busy(day,t,t+du))out.push(t)}return out}
+function wa(msg,nota){var o=document.createElement('div');o.className='ov';o.innerHTML='<div><b>Mensagem de WhatsApp</b><div class="bub"></div><p></p><button>Entendi</button></div>';o.querySelector('.bub').textContent=msg;o.querySelector('p').textContent=(nota||'Na versão real, este botão abre o WhatsApp da cliente com a mensagem já escrita.')+' Aqui é só uma demonstração, nada é enviado.';o.onclick=function(e){if(e.target===o||e.target.tagName==='BUTTON')o.remove()};document.body.appendChild(o)}
+function toast(t,s){var ts=document.getElementById('toast');document.getElementById('tsb').textContent=t;document.getElementById('tst').textContent=s;ts.classList.add('on');setTimeout(function(){ts.classList.remove('on')},4000)}
+
+/* ===== SITE ===== */
+var S={c:'ma',s:null,d:null,t:null,n:'',ph:'',done:null},sb=document.getElementById('sb');
+function nextOpen(){for(var i=0;i<14;i++){var d=add(T,i);if(open(d)&&slots(ks(d),60).length)return ks(d)}return ks(add(T,1))}
+function site(){
+ if(S.done){var r=S.done,txt='Olá, Brendon! Acabei de marcar no seu site:\n\n'+r.s+'\n'+DWL[kd(r.d).getDay()]+', '+fmt(r.d)+' às '+hm(r.t)+'\nValor: '+eur(r.p)+'\n\nNome: '+r.c+(r.ph?'\nTelemóvel: '+r.ph:'')+'\n\nObrigada!';
+  sb.innerHTML='<h2>Falta só <em>um passo.</em></h2><p class="sub">Envie o resumo pelo WhatsApp para o Brendon confirmar a sua marcação.</p><div class="ok"><b>'+r.s+'</b><p>'+txt.replace(/</g,'&lt;')+'</p></div><button class="go" id="wasend" style="background:#25D366;color:#06210f">Enviar a marcação pelo WhatsApp</button><a class="go" id="gcal" target="_blank" rel="noopener" style="display:grid;place-items:center;text-decoration:none;background:#fff;border:1px solid var(--line);color:var(--ink)">Adicionar à minha agenda</a><button class="go" id="again" style="background:#fff;border:1px solid var(--line);color:var(--ink)">Fazer outra marcação</button><p class="msg">O horário já ficou reservado. Veja ao lado (ou em «Na sua app») a marcação a chegar.</p>';
+  var z=function(t){return r.d.replace(/-/g,'')+'T'+('0'+Math.floor(t/60)).slice(-2)+('0'+t%60).slice(-2)+'00'};document.getElementById('gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(r.s+' · Studio Golden Hair')+'&dates='+z(r.t)+'/'+z(r.t+r.du)+'&ctz=Europe/Lisbon&location='+encodeURIComponent('Rua Aurora do Lima 110, R/C, Viana do Castelo');
+  document.getElementById('wasend').onclick=function(){wa(txt,'Na versão real, este botão abre o WhatsApp do Studio Golden Hair com o resumo já escrito: a cliente só carrega em enviar.')};
+  document.getElementById('again').onclick=function(){S.done=null;S.s=null;S.t=null;S.n='';S.ph='';site()};return}
+ var cat=CAT.find(function(c){return c.id===S.c}),sv=S.s!=null?SV[S.s]:null;if(!S.d)S.d=nextOpen();
+ var h='<h2>Marque o seu <em>momento.</em></h2><p class="sub">Escolha o serviço, o dia e a hora. Só aparecem os horários livres.</p>';
+ h+='<p class="step">1 · O serviço</p><div class="cats">'+CAT.map(function(c){return '<button data-c="'+c.id+'" class="'+(c.id===S.c?'on':'')+'"><img src="'+c.img+'" alt="">'+c.n+'</button>'}).join('')+'</div>';
+ h+='<div class="svcs">'+SV.map(function(x,i){return x.c!==S.c?'':'<button class="sv'+(i===S.s?' on':'')+'" data-s="'+i+'"><div><b>'+x.n+'</b><small>'+dur(x.d)+'</small></div><em>'+eur(x.p)+'</em></button>'}).join('')+'</div>';
+ h+='<p class="step">2 · O dia e a hora</p><div class="days">';for(var i=0;i<14;i++){var d=add(T,i),k=ks(d);h+='<button class="day'+(k===S.d?' on':'')+'" data-d="'+k+'"'+(open(d)?'':' disabled')+'><small>'+DOW[d.getDay()]+'</small><b>'+d.getDate()+'</b></button>'}h+='</div>';
+ if(sv){var sl=slots(S.d,sv.d);h+=sl.length?'<div class="slots">'+sl.map(function(t){return '<button class="slot'+(t===S.t?' on':'')+'" data-t="'+t+'">'+hm(t)+'</button>'}).join('')+'</div>':'<p class="none">Sem horários livres neste dia. Experimente outro dia.</p>'}
+ else h+='<p class="none">Escolha primeiro o serviço.</p>';
+ h+='<p class="step">3 · Os seus dados</p><div class="row2"><div class="fld"><label>Nome</label><input id="fn" placeholder="Nome e apelido" value="'+S.n+'"></div><div class="fld"><label>Telemóvel</label><input id="fp" inputmode="tel" placeholder="9xx xxx xxx" value="'+S.ph+'"></div></div>';
+ var ok=sv&&S.t!=null;
+ h+='<div class="sum"><div class="l"><span>'+(sv?sv.n:'Serviço')+'</span><span>'+(sv?dur(sv.d):'—')+'</span></div><div class="l"><span>Dia e hora</span><span>'+(ok?DOW[kd(S.d).getDay()]+', '+fmt(S.d)+' às '+hm(S.t):'—')+'</span></div><div class="t"><span>Valor</span><b>'+(sv?eur(sv.p):'—')+'</b></div></div>';
+ h+='<button class="go" id="go"'+(ok?'':' disabled')+'>Marcar</button><p class="msg" id="sm"></p>';
+ sb.innerHTML=h;
+ sb.querySelectorAll('.cats button').forEach(function(b){b.onclick=function(){S.c=b.dataset.c;S.s=null;S.t=null;site()}});
+ sb.querySelectorAll('.sv').forEach(function(b){b.onclick=function(){S.s=+b.dataset.s;S.t=null;site()}});
+ sb.querySelectorAll('.day').forEach(function(b){b.onclick=function(){S.d=b.dataset.d;S.t=null;site()}});
+ sb.querySelectorAll('.slot').forEach(function(b){b.onclick=function(){S.t=+b.dataset.t;site()}});
+ document.getElementById('fn').oninput=function(){S.n=this.value};document.getElementById('fp').oninput=function(){S.ph=this.value};
+ document.getElementById('go').onclick=function(){var m=document.getElementById('sm');if(S.n.trim().length<3){m.textContent='Escreva o seu nome para marcar.';return}
+  var r={d:S.d,t:S.t,s:sv.n,du:sv.d,p:sv.p,c:S.n.trim(),ph:S.ph.replace(/\D/g,''),o:'Site',novo:true};A.forEach(function(x){x.novo=false});A.push(r);S.done=r;site();
+  tab='hoje';selDay=r.d;tab='ag';app();toast('Nova marcação',r.c+' · '+r.s+' · '+DOW[kd(r.d).getDay()]+', '+fmt(r.d)+' às '+hm(r.t))}}
+
+/* ===== APP ===== */
+var tab='hoje',selDay=ks(T),ab=document.getElementById('ab'),fic=null;
+function hello(){var h=new Date().getHours();document.getElementById('hello').textContent=(h<13?'Bom dia':h<20?'Boa tarde':'Boa noite')+', Brendon'}
+function apps(day){return A.filter(function(x){return x.d===day}).sort(function(a,b){return a.t-b.t})}
+function nextOpenDay(){for(var i=1;i<8;i++){if(open(add(T,i)))return ks(add(T,i))}}
+function quando(d){return d===ks(add(T,1))?'amanhã':'na '+DWL[kd(d).getDay()]+'-feira'.replace('sábado-feira','sábado')}
+function msgL(x){return 'Olá, '+x.c.split(' ')[0]+'! Só para lembrar: hoje às '+hm(x.t)+' tem '+x.s+' no Studio Golden Hair. Até já! Brendon'}
+function msgC(x){var q=x.d===ks(add(T,1))?'amanhã':'na '+DWL[kd(x.d).getDay()]+(kd(x.d).getDay()===6?'':'-feira');return 'Olá, '+x.c.split(' ')[0]+'! A sua marcação de '+x.s+' é '+q+', dia '+fmt(x.d)+', às '+hm(x.t)+'. Confirma a sua presença? Obrigado, Brendon'}
+function msgP(n){return 'Olá, '+n.split(' ')[0]+'! Muitos parabéns pelo seu aniversário! Por ser um dia especial, preparei uma surpresa para si: 10% de desconto em qualquer serviço, se marcar hoje. Um abraço, Brendon'}
+function btn(x){if(x.d<ks(T))return '';return x.d===ks(T)?'<button class="wbtn" data-w="'+A.indexOf(x)+'" data-k="l">Lembrete</button>':'<button class="wbtn" data-w="'+A.indexOf(x)+'" data-k="c">Confirmar</button>'}
+function row(x){if(x.blk)return '<div class="it blk"><div class="hr">'+hm(x.t)+'</div><div class="tx"><b>🔒 Bloqueado</b><span>'+x.s+' · até às '+hm(x.t+x.du)+'</span></div><button class="unb" data-u="'+A.indexOf(x)+'">Desbloquear</button></div>';
+ return '<div class="it'+(x.novo?' new':'')+'"><div class="hr">'+hm(x.t)+'</div><i class="bar"></i><div class="tx"><b>'+x.c+(NOTES[x.c]&&NOTES[x.c].h?'<span class="hab">Habitual</span>':'')+'</b><span>'+x.s+' · '+dur(x.du)+' · '+(x.novo?'Nova · ':'')+x.o+'</span></div>'+btn(x)+'</div>'}
+function hoje(){var hj=apps(ks(T)).filter(function(x){return !x.blk}),nd=nextOpenDay(),am=apps(nd).filter(function(x){return !x.blk}),sem=0,fat=0;
+ for(var i=0;i<7;i++)apps(ks(add(T,i))).forEach(function(x){if(!x.blk){sem++;fat+=x.p}});
+ var h='<div class="kp"><div><b>'+hj.length+'</b><span>hoje</span></div><div><b>'+sem+'</b><span>próx. 7 dias</span></div><div><b>'+fat+' €</b><span>a faturar</span></div></div>';
+ h+='<p class="h3">Hoje · <em>lembretes</em></p>'+(hj.length?apps(ks(T)).map(row).join(''):'<p class="empty">Sem marcações hoje.</p>');
+ h+='<p class="h3">Confirmar · <em>'+(nd===ks(add(T,1))?'amanhã':DWL[kd(nd).getDay()])+', '+fmt(nd)+'</em></p>'+(am.length?am.map(row).join(''):'<p class="empty">Sem marcações.</p>');
+ var bd=Object.keys(NOTES).filter(function(n){return NOTES[n].b===BD});
+ if(bd.length)h+='<p class="h3">Aniversários · <em>hoje</em></p>'+bd.map(function(n){return '<div class="it"><div class="hr" style="font-size:24px">🎂</div><div class="tx"><b>'+n+'</b><span>Faz anos hoje</span></div><button class="wbtn" data-pn="'+n+'">Parabéns</button></div>'}).join('');
+ return h}
+function ag(){var h='<div class="ad">';for(var i=0;i<14;i++){var d=add(T,i),k=ks(d);h+='<button data-d="'+k+'" class="'+(k===selDay?'on':'')+'"'+(open(d)?'':' style="opacity:.35"')+'><small>'+DOW[d.getDay()]+'</small><b>'+d.getDate()+'</b></button>'}h+='</div>';
+ var L=apps(selDay);h+='<p class="h3">'+(selDay===ks(T)?'Hoje':DWL[kd(selDay).getDay()])+' · <em>'+fmt(selDay)+'</em></p>';
+ h+=open(kd(selDay))?'<button class="blkbtn" id="goblk">🔒 Bloquear horário neste dia</button>':'';
+ h+=(L.length?L.map(row).join(''):'<p class="empty">'+(open(kd(selDay))?'Sem marcações neste dia.':'Fechado ao domingo.')+'</p>');return h}
+var F={sel:[],s:0,d:(function(){for(var i=1;i<8;i++){if(open(add(T,i)))return ks(add(T,i))}})(),t:600,c:'',ph:'',o:'WhatsApp'};
+function addv(){var sv=SV[F.s],sl=slots(F.d,sv.d);if(sl.indexOf(F.t)<0)F.t=sl[0];
+ var h='<p class="h3">Nova <em>marcação</em></p><p class="empty" style="padding-top:0">Para quem marcou por WhatsApp, telefone ou ao balcão. O horário fica logo ocupado no site.</p><div class="af">';
+ h+='<label>Pedido por</label><div class="seg" id="fo">'+['WhatsApp','Telefone','Balcão','Instagram'].map(function(o){return '<button data-o="'+o+'" class="'+(F.o===o?'on':'')+'">'+o+'</button>'}).join('')+'</div>';
+ h+='<label>Cliente</label><input id="fc" list="cls" placeholder="Nome e apelido" value="'+F.c+'"><datalist id="cls">'+CL.map(function(c){return '<option value="'+c[0]+'">'}).join('')+'</datalist>';
+ h+='<label>Serviço</label><select id="fs">'+SV.map(function(x,i){return '<option value="'+i+'"'+(i===F.s?' selected':'')+'>'+x.n+' · '+eur(x.p)+'</option>'}).join('')+'</select>';
+ h+='<label>Dia</label><input type="date" id="fd" value="'+F.d+'" min="'+ks(T)+'">';
+ h+='<label>Hora · pode escolher vários, também noutros dias</label><div class="seg" id="fts">'+(sl.length?sl.map(function(t){var on=F.sel.some(function(z){return z.d===F.d&&z.t===t});return '<button data-t="'+t+'" class="'+(on?'on':'')+'">'+hm(t)+'</button>'}).join(''):'<span class="empty">Sem horários livres neste dia.</span>')+'</div>';
+ if(F.sel.length)h+='<div class="tot"><span>Escolhidos: '+F.sel.map(function(z){return DOW[kd(z.d).getDay()]+' '+fmt(z.d)+' '+hm(z.t)}).join(' · ')+'</span><b>'+F.sel.length+'</b></div>';
+ h+='<p class="err" id="fe"></p><button class="save" id="fsv">'+(F.sel.length>1?'Marcar '+F.sel.length+' horários':'Guardar marcação')+'</button></div>';return h}
+var BK={a:780,b:840};
+function blkv(){var hh=hours(kd(selDay)),o='';for(var t=hh[0];t<hh[1];t+=30)o+='<option value="'+t+'"'+(t===BK.a?' selected':'')+'>'+hm(t)+'</option>';var o2='';for(var u=BK.a+30;u<=hh[1];u+=30)o2+='<option value="'+u+'"'+(u===BK.b?' selected':'')+'>'+hm(u)+'</option>';
+ return '<p class="h3">Bloquear <em>horário</em></p><p class="empty" style="padding-top:0">'+DWL[kd(selDay).getDay()]+', '+fmt(selDay)+'. Para pausas, consultas ou folgas: o site deixa de mostrar estes horários.</p><div class="af"><div class="r2"><div><label>Das</label><select id="ba">'+o+'</select></div><div><label>Até às</label><select id="bb">'+o2+'</select></div></div><p class="err" id="be"></p><button class="save" id="bs">Bloquear</button><button class="save" id="bx" style="background:transparent;border:1px solid var(--hair);color:var(--mist)">Voltar</button></div>'}
+function clients(){var m={};A.forEach(function(x){if(x.blk)return;(m[x.c]=m[x.c]||{c:x.c,ph:x.ph,v:[]}).v.push(x)});return Object.keys(m).sort().map(function(k){return m[k]})}
+function cl(){if(fic){var c=clients().find(function(x){return x.c===fic}),N=NOTES[fic]=NOTES[fic]||{n:'',h:false},past=c.v.filter(function(x){return x.d<ks(T)}),fut=c.v.filter(function(x){return x.d>=ks(T)}).sort(function(a,b){return a.d<b.d?-1:1});
+  return '<button class="unb" id="back" style="margin:6px 0">← Clientes</button><div class="fx"><div style="display:flex;gap:10px;align-items:center"><div class="cli" style="margin:0;padding:0;border:0;background:none;width:auto"><div class="av">'+c.c[0]+'</div></div><div><b style="font-size:17px">'+c.c+(N.h?'<span class="hab">Habitual</span>':'')+'</b><br><span style="font-size:12px;color:var(--mist)">+'+c.ph+'</span></div></div>'
+  +'<div class="kv"><div><small>Visitas</small>'+past.length+'</div><div><small>Próxima</small>'+(fut[0]?fmt(fut[0].d)+' '+hm(fut[0].t):'—')+'</div><div><small>Último serviço</small>'+(past.length?past[past.length-1].s:'—')+'</div><div><small>Gasto total</small>'+past.reduce(function(a,x){return a+x.p},0)+' €</div><div><small>Aniversário</small>'+(N.b||'—')+'</div><div><small>Conheceu por</small>'+(c.v[0]&&c.v[0].o==='Site'?'Site':'WhatsApp')+'</div></div>'
+  +'<button class="unb" id="hab" style="width:100%;margin-bottom:10px">'+(N.h?'★ Cliente habitual':'☆ Marcar como habitual')+'</button>'
+  +'<label style="font-size:11.5px;color:var(--mist)">Notas</label><textarea id="nt" placeholder="Ex.: alergias, preferências, tom do loiro…">'+N.n+'</textarea><button class="save af" id="sn" style="width:100%;height:46px;border:0;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--gold2));color:var(--wine);font-weight:600;margin-top:8px">Guardar nota</button></div>'}
+ var cs=clients();return '<p class="h3"><em>'+cs.length+'</em> clientes</p>'+cs.map(function(c){var N=NOTES[c.c];return '<button class="cli" data-c="'+c.c+'"><div class="av">'+c.c[0]+'</div><div><b>'+c.c+(N&&N.h?'<span class="hab">Habitual</span>':'')+'</b><span>'+c.v.length+' marcaç'+(c.v.length>1?'ões':'ão')+'</span></div></button>'}).join('')}
+function app(){hello();ab.innerHTML=tab==='hoje'?hoje():tab==='ag'?ag():tab==='add'?addv():tab==='blk'?blkv():cl();ab.scrollTop=0;
+ document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.t===tab||(tab==='blk'&&b.dataset.t==='ag'))});
+ ab.querySelectorAll('[data-w]').forEach(function(b){b.onclick=function(){var x=A[+b.dataset.w];wa(b.dataset.k==='c'?msgC(x):msgL(x))}});
+ ab.querySelectorAll('[data-pn]').forEach(function(b){b.onclick=function(){wa(msgP(b.dataset.pn))}});
+ ab.querySelectorAll('[data-u]').forEach(function(b){b.onclick=function(){A.splice(+b.dataset.u,1);app();site()}});
+ ab.querySelectorAll('.ad button').forEach(function(b){b.onclick=function(){selDay=b.dataset.d;app()}});
+ var g=function(id){return document.getElementById(id)};
+ if(g('goblk'))g('goblk').onclick=function(){tab='blk';app()};
+ if(tab==='blk'){g('ba').onchange=function(){BK.a=+this.value;if(BK.b<=BK.a)BK.b=BK.a+30;app()};g('bb').onchange=function(){BK.b=+this.value};g('bx').onclick=function(){tab='ag';app()};
+  g('bs').onclick=function(){if(busy(selDay,BK.a,BK.b)){g('be').textContent='Já há marcações nesse intervalo.';return}A.push({d:selDay,t:BK.a,du:BK.b-BK.a,s:hm(BK.a)+'–'+hm(BK.b),p:0,c:'',ph:'',o:'',blk:true});tab='ag';app();site();toast('Horário bloqueado',DWL[kd(selDay).getDay()]+', '+fmt(selDay)+' · '+hm(BK.a)+'–'+hm(BK.b))}}
+ if(tab==='add'){ab.querySelectorAll('#fo button').forEach(function(b){b.onclick=function(){F.o=b.dataset.o;app()}});
+  g('fc').oninput=function(){F.c=this.value};g('fs').onchange=function(){F.s=+this.value;F.sel=[];app()};g('fd').onchange=function(){F.d=this.value;app()};
+  ab.querySelectorAll('#fts button').forEach(function(b){b.onclick=function(){var t=+b.dataset.t,i=F.sel.findIndex(function(z){return z.d===F.d&&z.t===t});if(i>=0)F.sel.splice(i,1);else F.sel.push({d:F.d,t:t});app()}});
+  g('fsv').onclick=function(){var e=g('fe'),sv=SV[F.s];if(F.c.trim().length<3){e.textContent='Escreva o nome da cliente.';e.scrollIntoView({block:'center'});return}
+   if(!F.sel.length){e.textContent='Escolha pelo menos um horário.';e.scrollIntoView({block:'center'});return}
+   var known=CL.find(function(c){return c[0]===F.c.trim()});A.forEach(function(x){x.novo=false});var n=F.sel.length,first=F.sel.slice().sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:a.t-b.t})[0];
+   F.sel.forEach(function(z){if(!busy(z.d,z.t,z.t+sv.d))A.push({d:z.d,t:z.t,s:sv.n,du:sv.d,p:sv.p,c:F.c.trim(),ph:known?known[1]:'351910000399',o:F.o,novo:true})});
+   selDay=first.d;var nm=F.c.trim();F.c='';F.sel=[];tab='ag';app();site();toast(n>1?n+' marcações guardadas':'Marcação guardada',nm+' · '+sv.n+' · '+fmt(first.d)+' às '+hm(first.t)+(n>1?' e mais '+(n-1):''))}}
+ if(tab==='cl'){ab.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){fic=b.dataset.c;app()}});
+  if(g('back'))g('back').onclick=function(){fic=null;app()};
+  if(g('hab'))g('hab').onclick=function(){NOTES[fic].h=!NOTES[fic].h;app()};
+  if(g('sn'))g('sn').onclick=function(){NOTES[fic].n=g('nt').value;this.textContent='✓ Nota guardada'}}}
+document.querySelectorAll('#nav button').forEach(function(b){b.onclick=function(){tab=b.dataset.t;fic=null;app()}});
+function setV(v){document.getElementById('stage').dataset.v=v;document.querySelectorAll('#sw button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});window.scrollTo({top:document.getElementById('sw').offsetTop,behavior:'smooth'})}
+document.querySelectorAll('#sw button').forEach(function(b){b.onclick=function(){setV(b.dataset.v)}});
+site();app();
+})();
+</script>
+</body>
+</html>
