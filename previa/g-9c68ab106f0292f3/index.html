@@ -1,0 +1,19 @@
+<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>Pré-visualização · a.estrategista</title>
+<style>html,body{margin:0;height:100%;background:#0b0f0f;color:#cfd8d7;font:15px/1.5 system-ui,sans-serif}.m{height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}</style></head>
+<body oncontextmenu="return false"><div class="m" id="m" data-validade="2026-12-07T23:59:59.000Z">A carregar a pré-visualização…</div>
+<noscript><div class="m">Abra este link no navegador do telemóvel para ver a pré-visualização.</div></noscript>
+<script>
+(async function(){var m=document.getElementById('m');
+ function fim(t){m.textContent=t}
+ if(Date.now()>Date.parse(m.dataset.validade))return fim('Esta pré-visualização expirou. Fale com a Thaisa para uma nova.');
+ var k=(location.hash.match(/k=([A-Za-z0-9_-]+)/)||[])[1];if(!k)return fim('Link incompleto. Peça à Thaisa o link completo.');
+ try{var b=k.replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';var raw=Uint8Array.from(atob(b),function(c){return c.charCodeAt(0)});
+  var key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+  var buf=new Uint8Array(await (await fetch('p.bin',{cache:'no-store'})).arrayBuffer());
+  var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12));
+  var d=JSON.parse(new TextDecoder().decode(pt));if(Date.now()>Date.parse(d.exp))return fim('Esta pré-visualização expirou. Fale com a Thaisa para uma nova.');
+  document.open();document.write(d.html);document.close();
+ }catch(e){fim('Não foi possível abrir a pré-visualização. Peça à Thaisa um novo link.')}
+})();
+</script></body></html>
