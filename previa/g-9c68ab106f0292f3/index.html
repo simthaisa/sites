@@ -10,7 +10,7 @@
  var k=(location.hash.match(/k=([A-Za-z0-9_-]+)/)||[])[1];if(!k)return fim('Link incompleto. Peça à Thaisa o link completo.');
  try{var b=k.replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';var raw=Uint8Array.from(atob(b),function(c){return c.charCodeAt(0)});
   var key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
-  var r=await fetch('p.bin',{cache:'no-store'}),tot=+(r.headers.get('content-length')||0)||3042271,got=0,parts=[],rd=r.body.getReader(),bar=document.getElementById('b');
+  var r=await fetch('p.bin',{cache:'no-store'}),tot=+(r.headers.get('content-length')||0)||3042815,got=0,parts=[],rd=r.body.getReader(),bar=document.getElementById('b');
   for(;;){var x=await rd.read();if(x.done)break;parts.push(x.value);got+=x.value.length;bar.style.width=Math.min(100,Math.round(got*100/tot))+'%'}
   var buf=new Uint8Array(got),o=0;parts.forEach(function(p){buf.set(p,o);o+=p.length});m.firstChild.textContent='A abrir…';
   var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12));
