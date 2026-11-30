@@ -578,9 +578,13 @@ footer .bt.big{font-size:26px}footer .bt.big .bscript{font-size:46px}
 .hero.lumi .lf-mini{left:68%!important;top:17%!important;rotate:6deg;z-index:3}
 @media(max-width:900px){
  .hero.lumi .lf{width:32%!important;height:70%!important;border-radius:999px 999px 20px 20px!important;box-shadow:0 24px 40px -20px rgba(0,0,0,.9),0 0 0 4px rgba(13,18,17,.55)!important}
- .hero.lumi .lf{width:30%!important}
- .hero.lumi .lf-arco{left:4%!important;top:22%!important;rotate:-4deg}.hero.lumi .lf-ret{left:24%!important;top:12%!important;rotate:-1.5deg}
- .hero.lumi .lf-circulo{left:44%!important;top:10%!important;rotate:1.5deg}.hero.lumi .lf-mini{left:64%!important;top:19%!important;rotate:4deg}
+ /* no celular os arcos são maiores e podem vazar pelas bordas do ecrã (pedido da Thaisa) */
+ .hero.lumi .stage,.hero.lumi{overflow:hidden}
+ .hero.lumi .lum{left:0!important;right:0!important}
+ .hero.lumi .lf{width:40%!important;height:76%!important}
+ .hero.lumi .lf-arco{left:-10%!important;top:20%!important;rotate:-5deg}.hero.lumi .lf-ret{left:16%!important;top:10%!important;rotate:-2deg}
+ .hero.lumi .lf-circulo{left:44%!important;top:8%!important;rotate:2deg}.hero.lumi .lf-mini{left:70%!important;top:18%!important;rotate:5deg}
+ .hero.lumi .lc1{left:14px!important}.hero.lumi .lc2{right:14px!important}
 }
 </style>
 <style>
