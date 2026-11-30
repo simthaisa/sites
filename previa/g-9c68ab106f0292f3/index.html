@@ -1,7 +1,7 @@
 <!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>Pré-visualização · a.estrategista</title>
-<style>html,body{margin:0;height:100%;background:#0b0f0f;color:#cfd8d7;font:15px/1.5 system-ui,sans-serif}.m{height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}</style></head>
-<body oncontextmenu="return false"><div class="m" id="m" data-validade="2026-12-07T23:59:59.000Z">A carregar a pré-visualização…</div>
+<style>html,body{margin:0;height:100%;background:#0b0f0f;color:#cfd8d7;font:15px/1.5 system-ui,sans-serif}.m{height:100%;display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center;text-align:center;padding:24px}.pb{width:220px;height:6px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}.pb i{display:block;height:100%;width:3%;border-radius:99px;background:linear-gradient(90deg,#71C2BA,#A7E6DF);transition:width .2s}</style></head>
+<body oncontextmenu="return false"><div class="m" id="m" data-validade="2026-12-07T23:59:59.000Z">A carregar a pré-visualização…<div class="pb"><i id="b"></i></div></div>
 <noscript><div class="m">Abra este link no navegador do telemóvel para ver a pré-visualização.</div></noscript>
 <script>
 (async function(){var m=document.getElementById('m');
@@ -10,7 +10,9 @@
  var k=(location.hash.match(/k=([A-Za-z0-9_-]+)/)||[])[1];if(!k)return fim('Link incompleto. Peça à Thaisa o link completo.');
  try{var b=k.replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';var raw=Uint8Array.from(atob(b),function(c){return c.charCodeAt(0)});
   var key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
-  var buf=new Uint8Array(await (await fetch('p.bin',{cache:'no-store'})).arrayBuffer());
+  var r=await fetch('p.bin',{cache:'no-store'}),tot=+(r.headers.get('content-length')||0)||3042243,got=0,parts=[],rd=r.body.getReader(),bar=document.getElementById('b');
+  for(;;){var x=await rd.read();if(x.done)break;parts.push(x.value);got+=x.value.length;bar.style.width=Math.min(100,Math.round(got*100/tot))+'%'}
+  var buf=new Uint8Array(got),o=0;parts.forEach(function(p){buf.set(p,o);o+=p.length});m.firstChild.textContent='A abrir…';
   var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12));
   var d=JSON.parse(new TextDecoder().decode(pt));if(Date.now()>Date.parse(d.exp))return fim('Esta pré-visualização expirou. Fale com a Thaisa para uma nova.');
   document.open();document.write(d.html);document.close();
