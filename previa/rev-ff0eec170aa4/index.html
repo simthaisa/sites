@@ -498,6 +498,8 @@ body[data-pg=home] .book .ctas{margin-top:0!important}
 body[data-pg=home] section.meta{padding-bottom:20px!important}
 #stela{mix-blend-mode:lighten;filter:none!important}
 
+.bio-btn{display:inline-flex;align-items:center;gap:10px;margin:6px 0 4px;padding:13px 22px;border-radius:99px;border:1px solid rgba(71,147,140,.45);background:none;color:#47938C;font:500 15px Jost,sans-serif;cursor:pointer}.bio-btn svg{transition:transform .35s}.bio-btn[aria-expanded=true] svg{transform:rotate(180deg)}.bio-mais{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s ease}.bio-mais>div{overflow:hidden}.bio-mais.on{grid-template-rows:1fr}.bio-mais.on>div{padding-top:14px}
+.bio-lnk{color:#47938C;font-weight:500;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}#historia:not(.aberta) .bio-pt{display:none}#historia.aberta .bio-el{display:none}#historia.aberta .bio-mais{grid-template-rows:1fr}#historia.aberta .bio-mais>div{padding-top:0}.bio-fecha{background:none;border:0;padding:0;margin-top:14px;color:#47938C;font:500 14px Jost,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 /* biografia (página Sobre) */
 body:not([data-pg=sobre]) #historia{display:none!important}
 .bio{background:var(--cream);color:var(--dark);padding:110px 0 40px}
@@ -565,6 +567,18 @@ footer .bt.big{font-size:26px}footer .bt.big .bscript{font-size:46px}
  .hero.lumi .lc2{right:0!important;left:auto!important;bottom:0!important;top:auto!important;padding:10px 14px!important;max-width:62%!important}
  .hero.lumi .lc2 b{font-size:13.5px}.hero.lumi .lc2 span{font-size:11.5px}
  .hero.lumi .hcopy{padding-top:26px}
+}
+</style>
+<style>
+@media(max-width:900px){
+ .tabbar{top:calc(10px + env(safe-area-inset-top))!important;bottom:auto!important;align-items:center!important;padding:6px 6px!important}
+ .tabbar .tb-cta{margin-top:0!important}
+ .tabbar .tb-cta svg{width:40px!important;height:40px!important;padding:10px!important;box-shadow:none!important}
+ body{padding-bottom:0!important}
+ .hero .stage,.hero{scroll-margin-top:90px}
+ .hero{padding-top:84px!important}
+ .pill{bottom:16px!important}
+ #bk.on~.tabbar{display:none!important}
 }
 </style>
 </head>
