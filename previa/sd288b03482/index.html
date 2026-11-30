@@ -640,7 +640,7 @@ body[data-pg=sobre] nav,body[data-pg=trat] nav{background:rgba(13,11,10,.94)!imp
   <div class="info2 rv">
   <div class="ic-map"><iframe src="https://www.google.com/maps?q=Rua+Armando+Antunes+da+Silva+13,+7005-145+%C3%89vora,+Portugal&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa: Stela Cristina, Évora"></iframe>
    <a class="ibtn" href="https://www.google.com/maps/search/?api=1&query=Stela+Cristina+T%C3%A9cnica+de+Est%C3%A9tica+Avan%C3%A7ada+%C3%89vora" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Como chegar</a>
-   <small>R. Armando Antunes da Silva, 13 · 7005-145 Évora · Portugal</small><small class="hrs"><b>Horário</b> · 9h às 13h e 15h às 19h</small></div>
+   <small>R. Armando Antunes da Silva, 13 · 7005-145 Évora · Portugal</small><small class="hrs"><b>Segunda a sexta</b> · 9h às 13h e 15h às 19h</small></div>
   <div class="ic-btns">
    <div><a class="ibtn wa" href="https://wa.me/351964670263?text=Ol%C3%A1!%20Vim%20do%20site%20%F0%9F%98%8A" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 12a8 8 0 0 1-11.7 7.1L4 20l1-4.1A8 8 0 1 1 20 12z"/></svg>WhatsApp</a><small>+351 964 670 263</small></div>
    <div><a class="ibtn ig" href="https://www.instagram.com/stela_cristina_1981/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></svg>Instagram</a><small>@stela_cristina_1981</small></div>
@@ -858,7 +858,7 @@ var CATS=[
   {n:'Avaliação HIFU',x:'Rosto ou corpo',p:'Gratuita',d:30,who:['s']}]}];
 var SVC=[];CATS.forEach(function(c){c.i.forEach(function(s){s.c=c.k;if(!s.pk)SVC.push(s)})});
 var CARD=[function(s){return s.c=='laser'},function(s){return s.c=='hifu'},function(s){return /pressoterapia|Drenagem/.test(s.n)},function(s){return /Lipocavita/.test(s.n)},function(s){return s.c=='rosto'},function(s){return s.c=='massagem'}];
-var OPEN=540,CLOSE=1140,STEP=30,LUNCH=[780,900]; // 9:00–13:00 e 15:00–19:00
+var OPEN=540,CLOSE=1140,STEP=30,LUNCH=[780,900]; // 9:00–19:00; de segunda a sexta fechado das 13:00 às 15:00
 var DOW=['dom','seg','ter','qua','qui','sex','sáb'],MON=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 var book={}; // key: date -> [{st,a,b,svc,client}]
 function key(d){return d.toISOString().slice(0,10)}
@@ -867,7 +867,7 @@ function seed(d){var k=key(d);if(book[k])return book[k];if(live)return book[k]=[
  return book[k]=l}
 function free(st,day,a,b){return seed(day).every(function(x){return x.st!==st||b<=x.a||a>=x.b})}
 function hm(m){return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
-function slots(svc,day){var out=[],now=new Date();for(var t=OPEN;t+svc.d<=CLOSE;t+=STEP){if(t<LUNCH[1]&&t+svc.d>LUNCH[0])continue;if(key(day)===key(now)&&t<=now.getHours()*60+now.getMinutes()+60)continue;var av=svc.who.filter(function(s){return free(s,day,t,t+svc.d)});if(av.length)out.push({t:t,av:av})}return out}
+function slots(svc,day){var out=[],now=new Date();for(var t=OPEN;t+svc.d<=CLOSE;t+=STEP){var wd=day.getDay();if(wd>=1&&wd<=5&&t<LUNCH[1]&&t+svc.d>LUNCH[0])continue;if(key(day)===key(now)&&t<=now.getHours()*60+now.getMinutes()+60)continue;var av=svc.who.filter(function(s){return free(s,day,t,t+svc.d)});if(av.length)out.push({t:t,av:av})}return out}
 var st={},C=document.getElementById('bkc'),M=document.getElementById('bk');
 function days(){var r=[],d=new Date();d.setHours(12,0,0,0);for(var i=0;i<14;i++){var x=new Date(d);x.setDate(d.getDate()+i);r.push(x)}return r}
 function load(cb){if(!API||live)return cb();C.innerHTML=head('A carregar horários…','Marcação online')+'<div class="bkb"><p class="empty">Um momento…</p></div>';
