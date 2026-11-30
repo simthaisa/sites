@@ -873,7 +873,7 @@ function free(st,day,a,b){return seed(day).every(function(x){return x.st!==st||b
 function hm(m){return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
 function slots(svc,day){var out=[],now=new Date();for(var t=OPEN;t+svc.d<=CLOSE;t+=STEP){if(t<LUNCH[1]&&t+svc.d>LUNCH[0])continue;if(key(day)===key(now)&&t<=now.getHours()*60+now.getMinutes()+60)continue;var av=svc.who.filter(function(s){return free(s,day,t,t+svc.d)});if(av.length)out.push({t:t,av:av})}return out}
 var st={},C=document.getElementById('bkc'),M=document.getElementById('bk');
-function days(){var r=[],d=new Date();d.setHours(12,0,0,0);for(var i=0;i<14;i++){var x=new Date(d);x.setDate(d.getDate()+i);r.push(x)}return r}
+function days(){var r=[],d=new Date();d.setHours(12,0,0,0);for(var i=0;i<7;i++){var x=new Date(d);x.setDate(d.getDate()+i);r.push(x)}return r}
 function load(cb){if(!API||live)return cb();C.innerHTML=head('A carregar horários…','Marcação online')+'<div class="bkb"><p class="empty">Um momento…</p></div>';
  if(!loading){var t=new Date();t.setHours(12,0,0,0);loading=fetch(API+'?from='+ds_(t)+'&days=14').then(function(r){return r.json()}).then(function(j){if(j.ok){book={};days().forEach(function(d){book[key(d)]=(j.busy[ds_(d)]||[])});live=true}}).catch(function(){})}
  loading.then(cb)}
