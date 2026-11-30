@@ -528,6 +528,7 @@ body:not([data-pg=sobre]) #historia{display:none!important}
 .bio-ass small{font:500 12px Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#7a6a58}
 @media(max-width:900px){.bio{padding:70px 0 20px}.bio-g{grid-template-columns:1fr;gap:26px}.bio-h{position:static}.bio-t p{font-size:16px;line-height:1.48;margin-bottom:10px}.bio-t p:first-child{font-size:22px}}
 body[data-pg=sobre] #equipa{padding-top:70px!important}
+.bkb.ok .lemb{margin-top:14px;text-align:left;border:1px solid rgba(201,164,106,.3);border-radius:16px;padding:12px 14px;font-size:13px;line-height:1.45;color:#d8cfc4}.bkb.ok .lemb b{display:block;color:#EBD3A2;margin-bottom:6px;font-weight:600}.bkb.ok .lemb li{list-style:none;margin:0 0 5px;padding-left:20px;position:relative}.bkb.ok .lemb li:before{content:"✔";position:absolute;left:0;color:#C9A46A}.bkb.ok .lemb ul{margin:0;padding:0}
 </style>
 </head>
 <body data-pg="sobre">
@@ -952,6 +953,7 @@ function form(){C.innerHTML=head('Quase pronto','Os seus dados')+'<div class="bk
   }).catch(function(){go.disabled=false;go.textContent='Confirmar marcação';alert('Não foi possível marcar agora. Tente de novo ou fale connosco pelo WhatsApp.')});return}
   var av=st.slot.av,cnt=function(s){return seed(st.day).filter(function(x){return x.st===s}).length};var who=av.slice().sort(function(a,b){return cnt(a)-cnt(b)})[0];
   seed(st.day).push({st:who,a:st.slot.t,b:st.slot.t+st.svc.d,svc:st.svc.n,c:fn.value.trim(),nw:1});done(who,fn.value.trim())};fn.focus()}
+var LEMB={lamina:'Passa a lâmina 1-2 dias antes, da tua sessão. (Depilação a Laser)',sol:'Evita a exposição solar 1 dia, após a tua sessão.( Tratamentos Rosto/Depilação a Laser)',med:'Informa-nos se estiveres a tomar medicação/ tiveres tomado uma vacina nos últimos 15 dias',pele:'Traz a tua pele sem cremes, desodorizantes, maquilhagem..',tempo:'Chega a tempo. Atrasar a tua sessão pode interferir com o tempo disponível para o tratamento.'};function lembList(n){n=String(n||'');if(/depila|laser|Pack (mulher|homem)/i.test(n))return[LEMB.lamina,LEMB.sol,LEMB.med,LEMB.pele,LEMB.tempo];if(/limpeza de pele|radiofrequ[eê]ncia facial|hydra|l[aá]bios|HIFU rosto/i.test(n))return[LEMB.sol,LEMB.pele,LEMB.tempo];return[LEMB.pele,LEMB.tempo]}function lembTxt(n){return '\n\nLembro-te:\n'+lembList(n).map(function(x){return '✔ '+x}).join('\n')}
 function done(who,name){
  var d=new Date(st.day);d.setHours(0,0,0,0);var t0=st.slot.t,t1=t0+st.svc.d,pad=function(n){return(n<10?'0':'')+n};
  var ymd=d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate()),hms=function(m){return pad(Math.floor(m/60))+pad(m%60)+'00'};
@@ -962,7 +964,7 @@ function done(who,name){
  var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Stela Cristina//PT','BEGIN:VEVENT','UID:'+Date.now()+'@stelacristina','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;TZID=Europe/Lisbon:'+ymd+'T'+hms(t0),'DTEND;TZID=Europe/Lisbon:'+ymd+'T'+hms(t1),'SUMMARY:'+ttl,'LOCATION:'+loc.replace(/,/g,'\\,'),'BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:Lembrete','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
  var icsUrl='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
  C.innerHTML=head('Marcação feita','Obrigada, '+name.split(' ')[0])+'<div class="bkb ok"><div class="ic">✓</div><h4>Até breve!</h4><div class="card2"><b>'+st.svc.n+'</b> · '+st.svc.p+'<br>'+when()+'<br>R. Armando Antunes da Silva, 13 · Évora</div>'+
- '<a class="go wa" href="'+wa+'" target="_blank" rel="noopener">Confirmar a minha sessão pelo WhatsApp</a>'+
+ '<div class="lemb"><b>Lembro-te:</b><ul>'+lembList(st.svc.c==='laser'?'laser':st.svc.c==='rosto'?'lábios':st.svc.n).map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'+'<a class="go wa" href="'+wa+'" target="_blank" rel="noopener">Confirmar a minha sessão pelo WhatsApp</a>'+
  '<div class="cal"><span>Adicionar à minha agenda</span><a href="'+gc+'" target="_blank" rel="noopener">Google Agenda</a><a href="'+icsUrl+'" download="marcacao-stela-cristina.ics">iPhone / Outlook</a></div>'+
  '<button class="back fechar">Fechar</button></div>';C.querySelector('.fechar').onclick=close}
 function team(){if(!st.day){var d=new Date();d.setHours(12);st.day=d}
