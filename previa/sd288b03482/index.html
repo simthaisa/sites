@@ -510,6 +510,22 @@ body[data-pg=sobre] #equipa{padding-top:150px}
 body[data-pg=sobre] nav,body[data-pg=trat] nav{background:rgba(13,11,10,.94)!important}
 .links a.on{color:var(--gold2,#E7CC97)}
 .links a.on:after{transform:scaleX(1)}
+
+/* biografia (página Sobre) */
+body:not([data-pg=sobre]) #historia{display:none!important}
+.bio{background:var(--cream);color:var(--dark);padding:110px 0 40px}
+.bio-g{display:grid;grid-template-columns:minmax(260px,.8fr) 1.2fr;gap:clamp(30px,6vw,90px);align-items:start}
+.bio-h{position:sticky;top:110px}.bio .kicker{color:#9A7740}
+.bio h2{font:500 clamp(36px,4.6vw,58px)/1.04 "Cormorant Garamond",serif;margin:16px 0 18px;color:var(--dark)}.bio h2 em{color:#9A7740}
+.bio-sub{font:italic 500 21px/1.4 "Cormorant Garamond",serif;color:#7a6a58;max-width:340px}
+.bio-t p{font:400 17px/1.75 Jost,sans-serif;color:#4a443e;margin:0 0 18px;max-width:640px}
+.bio-t p:first-child{font:500 24px/1.45 "Cormorant Garamond",serif;color:var(--dark)}
+.bio-ass{margin-top:30px;padding-top:24px;border-top:1px solid rgba(154,119,64,.3)}
+.bio-ass span{display:block;font:400 15px Jost,sans-serif;color:#7a6a58}
+.bio-ass b{display:block;font:400 46px/1.1 Allura,cursive;color:#9A7740;margin:6px 0 4px}
+.bio-ass small{font:500 12px Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#7a6a58}
+@media(max-width:900px){.bio{padding:70px 0 20px}.bio-g{grid-template-columns:1fr;gap:26px}.bio-h{position:static}.bio-t p{font-size:16px}.bio-t p:first-child{font-size:22px}}
+body[data-pg=sobre] #equipa{padding-top:70px!important}
 </style>
 </head>
 <body data-pg="home">
@@ -604,6 +620,13 @@ body[data-pg=sobre] nav,body[data-pg=trat] nav{background:rgba(13,11,10,.94)!imp
  <div class="mt mt1" data-shape="7"></div><div class="mt mt2" data-shape="8"></div>
 </section>
 
+
+<section class="bio" id="historia">
+ <div class="wrap bio-g">
+  <div class="bio-h rv"><div class="kicker">A nossa história</div><h2>A mulher por detrás da <em>Stela Cristina</em></h2><p class="bio-sub">Uma história de coragem, fé, gratidão e recomeços.</p></div>
+  <div class="bio-t rv"><p>Nem todos os sonhos começam com um plano. Alguns nascem nos momentos mais inesperados da vida.</p><p>Em 2024, depois de enfrentar uma cirurgia devido a um cancro da mama e de viver uma fase profissional difícil, na qual também perdi o meu emprego, vi-me perante a necessidade de recomeçar.</p><p>Mas acredito que Deus sabe sempre o que faz e que, por vezes, fecha uma porta para nos mostrar um caminho que nunca imaginámos percorrer.</p><p>Em maio de 2024, durante uma conversa casual enquanto fazia uma pedicure, surgiu uma oportunidade: havia um pequeno espaço disponível. Fiquei radiante! Talvez fosse aquele o sinal de que precisava para começar algo meu.</p><p>Quero deixar um agradecimento muito especial à minha colega Olga Mendes, que me deu a oportunidade de dar os primeiros passos e de iniciar este projeto. Foi através daquela conversa e da sua generosidade que nasceu a possibilidade de transformar uma fase difícil da minha vida num novo começo.</p><p>Depois de pensar, organizar e preparar tudo, em junho de 2024 nasceu a Stela Cristina.</p><p>Comecei numa sala pequenina, partilhando o espaço com a Olga, que continua até hoje a fazer parte desta caminhada. Nunca esquecerei onde tudo começou nem quem me abriu a primeira porta.</p><p>Com dedicação, muito trabalho e vontade de crescer, fui construindo o meu sonho. O espaço foi renovado, ganhou uma nova imagem e cresceu. Hoje, tenho também uma funcionária na minha equipa, que contribui diariamente para este projeto.</p><p>Continuamos no mesmo espaço onde tudo começou, mas com uma história muito maior para contar.</p><p>Hoje, a Stela Cristina é um espaço dedicado à estética avançada, onde junto a paixão pelo que faço à formação, à inovação e à vontade constante de oferecer o melhor a cada cliente.</p><p>Acredito que a beleza vai muito além da aparência. Está na confiança, no bem-estar e na forma como nos sentimos connosco próprios.</p><p>Continuo a investir, a aprender e a evoluir, porque acredito que cada cliente merece um atendimento personalizado, honesto e cuidado.</p><p>O que começou numa pequena sala transformou-se num sonho construído com coragem, fé, gratidão e muito trabalho.</p><p>A todas as pessoas que confiaram em mim desde o primeiro dia, às que continuam a escolher a Stela Cristina e a todos os que fazem parte desta caminhada, o meu mais sincero obrigada.</p><p>Esta história ainda está a ser escrita e tenho muitos sonhos por concretizar.</p><div class="bio-ass"><span>Com carinho,</span><b>Stela Cristina</b><small>A beleza de cuidar de si começa aqui.</small></div></div>
+ </div>
+</section>
 
 <section class="eqp" id="equipa" data-shape="5">
  <div class="wrap">
