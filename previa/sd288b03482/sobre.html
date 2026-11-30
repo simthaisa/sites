@@ -783,6 +783,8 @@ requestAnimationFrame(loop);
 .day b{display:block;font:500 22px 'Cormorant Garamond',serif;margin-top:2px}
 .day.sel{background:#EBD3A2;color:#1a1208;border-color:#EBD3A2}.day.sel small{color:#5b4a2c}
 .day:disabled{opacity:.3;cursor:default}
+.day.dmes{border-color:#C9A46A;color:#EBD3A2}.day.dmes b{display:grid;place-items:center;height:30px}
+#bk .mhd{display:flex;align-items:center;justify-content:space-between;margin:4px 0 14px}#bk .mhd b{font:500 24px 'Cormorant Garamond',serif;color:#F4ECE2;text-transform:capitalize}#bk .mnav{width:40px;height:40px;border-radius:50%;border:1px solid rgba(201,164,106,.35);background:none;color:#EBD3A2;font-size:22px;cursor:pointer}#bk .mnav:disabled{opacity:.25;cursor:default}#bk .mgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}#bk .mgrid small{text-align:center;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8f8377}#bk .md{aspect-ratio:1;border-radius:12px;border:1px solid rgba(201,164,106,.25);background:none;color:#F4ECE2;font:500 18px 'Cormorant Garamond',serif;cursor:pointer}#bk .md:disabled{opacity:.22;cursor:default}#bk .md.sel{background:#EBD3A2;color:#1a1208;border-color:#EBD3A2}
 .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .slot{padding:12px 0;border-radius:12px;border:1px solid rgba(201,164,106,.25);background:none;color:#F4ECE2;font:500 15px Jost;cursor:pointer;transition:background .2s}
 .slot:hover{background:rgba(201,164,106,.12)}
@@ -886,13 +888,29 @@ function chooseSvc(){var html='';CATS.forEach(function(c){var it=c.i.filter(func
  C.innerHTML=head('Que tratamento quer marcar?','Marcação online')+'<div class="bkb">'+html+'</div>';
  C.querySelectorAll('details.bcat').forEach(function(d){d.addEventListener('toggle',function(){if(d.open)C.querySelectorAll('details.bcat').forEach(function(x){if(x!==d)x.open=false})})});
  C.querySelectorAll('.svcs button').forEach(function(b){b.onclick=function(){st.svc=SVC.find(function(x){return x.n==b.dataset.n});pick()}})}
+var MAXM=3,LOADED={},MONL=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+function lim(){var d=new Date();d.setHours(12,0,0,0);d.setMonth(d.getMonth()+MAXM);return d}
+function hoje12(){var d=new Date();d.setHours(12,0,0,0);return d}
+function loadMonth(y,m,cb){var k=y+'-'+m;if(!API||LOADED[k])return cb();var a=new Date(y,m,1,12),h=hoje12();if(a<h)a=h;var dm=new Date(y,m+1,0,12),n=Math.round((dm-a)/864e5)+1;if(n<1)return cb();
+ C.innerHTML=head('A carregar horários…','Marcação online')+'<div class="bkb"><p class="empty">Um momento…</p></div>';
+ fetch(API+'?from='+ds_(a)+'&days='+n).then(function(r){return r.json()}).then(function(j){if(j.ok){for(var i=0;i<n;i++){var d=new Date(a);d.setDate(a.getDate()+i);book[key(d)]=(j.busy[ds_(d)]||[])}LOADED[k]=1}cb()}).catch(cb)}
+function calMes(){var p=st.cal.split('-'),y=+p[0],m=+p[1],h=hoje12(),L=lim(),dm=new Date(y,m+1,0).getDate(),off=(new Date(y,m,1,12).getDay()+6)%7;
+ var podeAnt=(y>h.getFullYear()||m>h.getMonth()),podeSeg=new Date(y,m+1,1,12)<=L;
+ var g='<div class="mhd"><button class="mnav" data-m="-1"'+(podeAnt?'':' disabled')+' aria-label="Mês anterior">‹</button><b>'+MONL[m]+' '+y+'</b><button class="mnav" data-m="1"'+(podeSeg?'':' disabled')+' aria-label="Mês seguinte">›</button></div><div class="mgrid">'+['seg','ter','qua','qui','sex','sáb','dom'].map(function(x){return '<small>'+x+'</small>'}).join('');
+ for(var i=0;i<off;i++)g+='<span></span>';
+ for(var n=1;n<=dm;n++){var d=new Date(y,m,n,12),ok=d>=h&&d<=L&&aberto(d)&&slots(st.svc,d).length>0;g+='<button class="md'+(st.day&&key(d)===key(st.day)?' sel':'')+'" data-d="'+n+'"'+(ok?'':' disabled')+'>'+n+'</button>'}
+ C.innerHTML=head(st.svc.n,'Escolha o dia')+'<div class="bkb">'+g+'</div><p class="empty" style="margin-top:10px">Dias apagados: fechado ou sem horários livres. Pode marcar até '+MAXM+' meses à frente.</p><button class="back">← Voltar aos próximos dias</button></div>';
+ C.querySelectorAll('.mnav').forEach(function(b){b.onclick=function(){var d=new Date(y,m+(+b.dataset.m),1,12);st.cal=d.getFullYear()+'-'+d.getMonth();loadMonth(d.getFullYear(),d.getMonth(),calMes)}});
+ C.querySelectorAll('.md').forEach(function(b){b.onclick=function(){st.day=new Date(y,m,+b.dataset.d,12);st.slot=null;st.cal=null;pick()}});
+ C.querySelector('.back').onclick=function(){st.cal=null;pick()}}
+function abrirMes(){var b=st.day||hoje12();st.cal=b.getFullYear()+'-'+b.getMonth();loadMonth(b.getFullYear(),b.getMonth(),calMes)}
 function pick(){var ds=days();if(!st.day){st.day=ds.find(function(d){return aberto(d)&&slots(st.svc,d).length})}
- var sl=st.day?slots(st.svc,st.day):[];
+ if(st.day&&!ds.some(function(d){return key(d)===key(st.day)}))ds=[st.day].concat(ds);var sl=st.day?slots(st.svc,st.day):[];
  C.innerHTML=head(st.svc.n,'Escolha o dia e a hora')+'<div class="bkb">'+(st.svc.x?'<p class="bkx">'+st.svc.x+'</p>':'')+'<div class="meta"><span><b>'+st.svc.d+' min</b></span><span>'+st.svc.p+'</span></div>'+
- '<div class="lbl">Dia</div><div class="days">'+ds.map(function(d,i){var closed=!aberto(d);return '<button class="day'+(st.day&&key(d)===key(st.day)?' sel':'')+'" data-i="'+i+'"'+(closed?' disabled':'')+'><small>'+DOW[d.getDay()]+'</small><b>'+d.getDate()+'</b><small>'+MON[d.getMonth()]+'</small></button>'}).join('')+'</div>'+
+ '<div class="lbl">Dia</div><div class="days">'+ds.map(function(d,i){var closed=!aberto(d);return '<button class="day'+(st.day&&key(d)===key(st.day)?' sel':'')+'" data-i="'+i+'"'+(closed?' disabled':'')+'><small>'+DOW[d.getDay()]+'</small><b>'+d.getDate()+'</b><small>'+MON[d.getMonth()]+'</small></button>'}).join('')+'<button class="day dmes" id="bmes"><small>mês</small><b><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></b><small>ver</small></button></div>'+
  '<div class="lbl">Horários livres</div>'+(sl.length?'<div class="slots">'+sl.map(function(s){return '<button class="slot'+(st.slot&&st.slot.t===s.t?' sel':'')+'" data-t="'+s.t+'">'+hm(s.t)+'</button>'}).join('')+'</div>':'<p class="empty">Sem horários livres neste dia. Escolha outro dia.</p>')+
  '<button class="go" '+(st.slot?'':'disabled')+'>Continuar</button>'+(st.fromList?'<button class="back">← Outro tratamento</button>':'')+'</div>';
- C.querySelectorAll('.day').forEach(function(b){b.onclick=function(){st.day=ds[+b.dataset.i];st.slot=null;pick()}});
+ C.querySelectorAll('.day:not(.dmes)').forEach(function(b){b.onclick=function(){st.day=ds[+b.dataset.i];st.slot=null;pick()}});C.querySelector('#bmes').onclick=abrirMes;
  C.querySelectorAll('.slot').forEach(function(b){b.onclick=function(){st.slot=sl.find(function(s){return s.t===+b.dataset.t});pick()}});
  C.querySelector('.go').onclick=function(){if(st.slot)form()};
  var bk=C.querySelector('.back');if(bk)bk.onclick=chooseSvc;
