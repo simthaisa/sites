@@ -544,6 +544,7 @@ footer .bt.big{font-size:26px}footer .bt.big .bscript{font-size:46px}
 @media(max-width:900px){.card.c1{top:19%!important;bottom:auto!important;left:14px!important;right:auto!important;max-width:46%!important}
  .card.c2{top:auto!important;bottom:7%!important;right:12px!important;left:auto!important;max-width:56%!important}}
 </style>
+<style>.faixa-painel{position:fixed;top:0;left:0;right:0;z-index:95;display:flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;background:#D7263D;color:#fff!important;font:600 13px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;letter-spacing:.02em;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.faixa-painel:hover{background:#B81E33}body{padding-top:36px}nav#nav{top:36px!important}.tabbar{grid-template-columns:repeat(5,1fr)!important}</style>
 <style>
 #bk .slot.blk{cursor:not-allowed;opacity:.75;text-decoration:line-through;border-style:dashed;border-color:rgba(255,255,255,.28);color:rgba(255,255,255,.6);
  background:repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 6px,transparent 6px 12px)}
@@ -551,14 +552,14 @@ footer .bt.big{font-size:26px}footer .bt.big .bscript{font-size:46px}
 #bk .gcn b{color:#fff;font-weight:600}
 </style>
 </head>
-<body>
+<body><a class="faixa-painel" href="painel.html">🔒 Aceder ao painel exclusivo de marcações →</a>
 <canvas id="gl"></canvas>
 <div class="wm" aria-hidden="true" id="wm"></div>
 <div class="pill">Pré-visualização · <b>a.estrategista</b></div>
 
 <nav id="nav">
  <a class="brand" href="#top" aria-label="Pérola Hair &amp; Beauty"><span class="bt"><i class="bscript">Pérola</i>Hair &amp; Beauty</span></a>
- <div class="links"><a href="#trat">Serviços</a><a href="#res">Trabalhos</a><a href="#rev">Avaliações</a><a href="#esp">O espaço</a><a href="#book">Contactos</a><a class="lpnl" href="painel.html">Painel</a></div>
+ <div class="links"><a href="#trat">Serviços</a><a href="#res">Trabalhos</a><a href="#rev">Avaliações</a><a href="#esp">O espaço</a><a href="#book">Contactos</a></div>
  <a class="navcta" href="#book">Marcar online</a>
  <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i></button>
 </nav>
@@ -989,7 +990,6 @@ m.querySelector('.mcta').addEventListener('click',function(e){e.preventDefault()
 <nav class="tabbar" aria-label="Menu">
  <a class="tb-home" href="#top" data-p="home" aria-label="Início"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 11 12 4l8 7v9H4z"/></svg><span>Início</span></a>
  <a href="#rev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>Avaliações</span></a>
- <a class="tb-pnl" href="painel.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M3.5 9.5h17M7.5 13.5h3M7.5 16.5h6"/></svg><span>Painel</span></a>
  <a class="tb-cta" href="#book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Marcar</span></a>
  <a href="https://www.instagram.com/perolahairbeauty/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></svg><span>Instagram</span></a>
  <a href="https://wa.me/351932620219?text=Ol%C3%A1!%20Vim%20do%20site%20%F0%9F%98%8A" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 12a8 8 0 0 1-11.7 7.1L4 20l1-4.1A8 8 0 1 1 20 12z"/></svg><span>WhatsApp</span></a>
