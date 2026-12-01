@@ -489,7 +489,7 @@ body[data-pg=home] .book{padding-top:0!important;padding-bottom:70px!important;b
 body[data-pg=home] .book .ctas{margin-top:0!important}
 body[data-pg=home] section.meta{padding-bottom:20px!important}
 .card.c2 b{display:block;font:500 20px/1.1 "Cormorant Garamond",serif;color:#E7CC97;margin-bottom:4px}.c2s{display:block;font-size:12.5px;line-height:1.35}
-.card.c2{right:clamp(60px,6vw,110px);top:75%}.cm{right:clamp(16px,3vw,50px);top:40%;bottom:auto;animation-delay:2.5s,2.5s}.card.cm b{display:block;font:500 30px/1 "Cormorant Garamond",serif;color:#E7CC97;margin-bottom:4px}@media(max-width:900px){.card.cm{right:auto;left:12px;top:52%;bottom:auto;padding:10px 14px!important;border-radius:16px;max-width:46%}.card.cm b{font-size:24px}.hero .card.c1{left:auto!important;right:10px!important;top:auto!important;bottom:11%!important}.hero .card.c2{right:auto!important;left:calc(50% - 165px)!important;top:auto!important;bottom:2%!important}}
+.card.c2{right:clamp(60px,6vw,110px);top:75%}.cm{right:57vw;top:12%;bottom:auto;animation-delay:2.5s,2.5s}.card.cm b{display:block;font:500 30px/1 "Cormorant Garamond",serif;color:#E7CC97;margin-bottom:4px}@media(max-width:900px){.card.cm{right:auto;left:12px;top:33%;bottom:auto;padding:10px 14px!important;border-radius:16px;max-width:46%}.card.cm b{font-size:24px}.hero .card.c1{left:auto!important;right:10px!important;top:auto!important;bottom:11%!important}.hero .card.c2{right:auto!important;left:calc(50% - 165px)!important;top:auto!important;bottom:2%!important}}
 @media(max-width:900px){.card.c1,.card.c2{padding:10px 14px!important;border-radius:16px}.card.c2{bottom:5%!important;max-width:58%}.card.c1{bottom:5%!important;max-width:40%}.card.c1 .n{font-size:26px}.card.c1 .g{gap:8px}.card.c2 b{font-size:17px}.c2s{font-size:11.5px}}
 
 /* fim da pagina inicial como continuacao */
@@ -755,8 +755,8 @@ var tc=document.createElement('canvas');tc.width=tc.height=64;var tx=tc.getConte
 var mat=new THREE.PointsMaterial({size:mob?.011:.016,map:new THREE.CanvasTexture(tc),vertexColors:true,transparent:true,depthWrite:false,opacity:0});
 var pts=new THREE.Points(g,mat),grp=new THREE.Group();grp.add(pts);sc.add(grp);
 /* config por secção: [forma, fx, fy, escala(fração da altura), opacidade, bater asas] */
-var D=[[0,.37,.15,.24,.95,1],[0,.83,.36,.4,1,1],[0,.82,.2,.3,.9,1],[3,.5,.5,1.25,.35,0],[0,.86,.22,.26,.8,1],[5,.5,.5,1.25,.3,0],[0,.5,.5,.85,.4,1],[4,.5,.33,.6,1,0],[4,.5,.33,.6,1,0]];
-var M=[[0,.14,.25,.11,.8,1],[0,.86,.12,.24,.75,1],[0,.8,.08,.2,.8,1],[3,.5,.5,1.3,.25,0],[0,.85,.08,.14,.7,1],[5,.5,.5,1.3,.22,0],[0,.5,.3,.6,.35,1],[4,.5,.33,.8,1,0],[4,.5,.33,.8,1,0]];
+var D=[[0,.37,.15,.075,.95,1],[0,.83,.36,.4,1,1],[0,.82,.2,.3,.9,1],[3,.5,.5,1.25,.35,0],[0,.86,.22,.26,.8,1],[5,.5,.5,1.25,.3,0],[0,.5,.5,.85,.4,1],[4,.5,.33,.6,1,0],[4,.5,.33,.6,1,0]];
+var M=[[0,.14,.25,.06,.8,1],[0,.86,.12,.24,.75,1],[0,.8,.08,.2,.8,1],[3,.5,.5,1.3,.25,0],[0,.85,.08,.14,.7,1],[5,.5,.5,1.3,.22,0],[0,.5,.3,.6,.35,1],[4,.5,.33,.8,1,0],[4,.5,.33,.8,1,0]];
 var CF=mob?M:D,secs=[].slice.call(document.querySelectorAll('[data-shape]')),cur=CF[0],gx=0,gy=0,gs=1,op=0,flap=1,mx=0,my=0;
 addEventListener('mousemove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
 function pick(){var best=0,bd=1e9;secs.forEach(function(s,i){var r=s.getBoundingClientRect(),d=Math.abs(r.top+Math.min(r.height,innerHeight)/2-innerHeight/2);if(r.top<innerHeight*.6&&r.bottom>innerHeight*.4)d-=1e6;if(d<bd){bd=d;best=+s.dataset.shape}});return CF[best];}
@@ -766,6 +766,7 @@ function loop(n){requestAnimationFrame(loop);var t=(n-t0)/1000,f=lastN?Math.min(
  var vh=2*cam.position.z*Math.tan(THREE.MathUtils.degToRad(cam.fov/2)),vw=vh*cam.aspect;
  var tgx=(cur[1]-.5)*vw,tgy=(.5-cur[2])*vh,tgs=cur[3]*vh/2;
  var ph=(mob&&inM)?document.getElementById('metaph'):null,phr=ph&&ph.getBoundingClientRect();
+ if(cur===CF[0]){tgx+=Math.sin(t*.21)*vw*.3+Math.sin(t*.53)*vw*.06;tgy+=Math.cos(t*.17)*vh*.22+Math.sin(t*.41)*vh*.05;}
  if(cur[0]===3||cur[0]===5){tgx=0;tgy=0;tgs=vw/2.2;}
  else if(phr&&phr.height){tgx=0;tgs=Math.min(phr.height*.56/innerHeight*vh,vw*.47);tgy=(.5-(phr.top+phr.height/2)/innerHeight)*vh;}
  else{var mg=.04*vh,hx=tgs*1.05,hy=tgs*1.05;if(hx>vw/2-mg)hx=vw/2-mg;if(hy>vh/2-mg)hy=vh/2-mg;var lim=Math.min(1,(vw/2-mg)/(tgs*1.05),(vh/2-mg-.06*vh)/(tgs*1.05));if(lim<1)tgs*=lim;hx=tgs*1.05;hy=tgs*1.05;tgx=Math.max(-vw/2+mg+hx,Math.min(vw/2-mg-hx,tgx));tgy=Math.max(-vh/2+mg+hy,Math.min(vh/2-mg-hy-.06*vh,tgy));}
