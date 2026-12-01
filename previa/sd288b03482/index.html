@@ -882,8 +882,8 @@ var CATS=[
  {k:'massagem',t:'Massagem',i:[
   {n:'Massagem terapêutica · costas',x:'Contraturas',p:'35 €',d:45,who:['s']}]},
  {k:'aval',t:'Avaliações gratuitas',i:[
-  {n:'Consulta de avaliação',p:'Gratuita',d:30,who:['s','l']},
-  {n:'Avaliação HIFU',x:'Rosto ou corpo',p:'Gratuita',d:30,who:['s']}]}];
+  {n:'Consulta de avaliação',p:'Gratuita',d:15,who:['s','l']},
+  {n:'Avaliação HIFU',x:'Rosto ou corpo',p:'Gratuita',d:15,who:['s']}]}];
 var SVC=[];CATS.forEach(function(c){c.i.forEach(function(s){s.c=c.k;if(!s.pk)SVC.push(s)})});
 var CARD=[function(s){return s.c=='laser'},function(s){return s.c=='hifu'},function(s){return /pressoterapia|Drenagem/.test(s.n)},function(s){return /Lipocavita/.test(s.n)},function(s){return s.c=='rosto'},function(s){return s.c=='massagem'}];
 var OPEN=540,CLOSE=1140,STEP=30,LUNCH=[780,900]; // 9:00–13:00 e 15:00–19:00; sábados de 2027: só o 1.º e o último de cada mês (janeiro: 9 e 30)
