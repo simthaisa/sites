@@ -912,7 +912,9 @@ function hm(m){return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).
 function slots(svc,day){var out=[],now=new Date();for(var t=OPEN;t+svc.d<=CLOSE;t+=STEP){if(t<LUNCH[1]&&t+svc.d>LUNCH[0])continue;if(key(day)===key(now)&&t<=now.getHours()*60+now.getMinutes()+60)continue;var av=svc.who.filter(function(s){return free(s,day,t,t+svc.d)});if(av.length)out.push({t:t,av:av})}return out}
 var st={},C=document.getElementById('bkc'),M=document.getElementById('bk');
 function days(){var r=[],d=new Date();d.setHours(12,0,0,0);for(var i=0;i<7;i++){var x=new Date(d);x.setDate(d.getDate()+i);r.push(x)}return r}
-function pref(){if(!API||live||loading)return;var t=new Date();t.setHours(12,0,0,0);loading=fetch(API+'?from='+ds_(t)+'&days=14').then(function(r){return r.json()}).then(function(j){if(j.ok){book={};days().forEach(function(d){book[key(d)]=(j.busy[ds_(d)]||[])});live=true}else loading=null}).catch(function(){loading=null})}
+/* pedido de horários: se o Google não responder em 3 s, faz outro pedido em paralelo (até 4, de 3 em 3 s) e usa o primeiro que chegar; desiste aos 25 s */
+function getJ(url){return new Promise(function(res,rej){var done=false,ACs=[],k=0,falhas=0,tms=[];function fim(){done=true;tms.forEach(clearTimeout);ACs.forEach(function(a){try{a.abort()}catch(e){}})}function tenta(){if(done||k>=4)return;var i=++k,ac=window.AbortController?new AbortController():null;if(ac)ACs.push(ac);fetch(url+(url.indexOf('?')<0?'?':'&')+'_t='+i,ac?{signal:ac.signal}:{}).then(function(r){return r.json()}).then(function(j){if(done)return;fim();res(j)}).catch(function(e){if(done)return;falhas++;if(falhas>=4){fim();rej(e)}else if(k<4)tenta()});if(i<4)tms.push(setTimeout(tenta,3000))}tms.push(setTimeout(function(){if(!done){fim();rej(new Error('tempo'))}},25000));tenta()})}
+function pref(){if(!API||live||loading)return;var t=new Date();t.setHours(12,0,0,0);loading=getJ(API+'?from='+ds_(t)+'&days=14').then(function(j){if(j.ok){book={};days().forEach(function(d){book[key(d)]=(j.busy[ds_(d)]||[])});live=true}else loading=null}).catch(function(){loading=null})}
 function load(cb){if(!API||live)return cb();C.innerHTML=head('A carregar horários…','Marcação online')+'<div class="bkb"><p class="empty">Um momento…</p></div>';
  pref();(loading||Promise.resolve()).then(cb)}
 /* horários dos próximos 14 dias pedidos logo que o site abre (sem esperar o "Marcar"); os outros meses só quando a cliente os abre */
@@ -933,7 +935,7 @@ function lim(){var d=new Date();d.setHours(12,0,0,0);d.setMonth(d.getMonth()+MAX
 function hoje12(){var d=new Date();d.setHours(12,0,0,0);return d}
 function loadMonth(y,m,cb){var k=y+'-'+m;if(!API||LOADED[k])return cb();var a=new Date(y,m,1,12),h=hoje12();if(a<h)a=h;var dm=new Date(y,m+1,0,12),n=Math.round((dm-a)/864e5)+1;if(n<1)return cb();
  C.innerHTML=head('A carregar horários…','Marcação online')+'<div class="bkb"><p class="empty">Um momento…</p></div>';
- fetch(API+'?from='+ds_(a)+'&days='+n).then(function(r){return r.json()}).then(function(j){if(j.ok){for(var i=0;i<n;i++){var d=new Date(a);d.setDate(a.getDate()+i);book[key(d)]=(j.busy[ds_(d)]||[])}LOADED[k]=1}cb()}).catch(cb)}
+ getJ(API+'?from='+ds_(a)+'&days='+n).then(function(j){if(j.ok){for(var i=0;i<n;i++){var d=new Date(a);d.setDate(a.getDate()+i);book[key(d)]=(j.busy[ds_(d)]||[])}LOADED[k]=1}cb()}).catch(cb)}
 function calMes(){var p=st.cal.split('-'),y=+p[0],m=+p[1],h=hoje12(),L=lim(),dm=new Date(y,m+1,0).getDate(),off=(new Date(y,m,1,12).getDay()+6)%7;
  var podeAnt=(y>h.getFullYear()||m>h.getMonth()),podeSeg=new Date(y,m+1,1,12)<=L;
  var g='<div class="mhd"><button class="mnav" data-m="-1"'+(podeAnt?'':' disabled')+' aria-label="Mês anterior">‹</button><b>'+MONL[m]+' '+y+'</b><button class="mnav" data-m="1"'+(podeSeg?'':' disabled')+' aria-label="Mês seguinte">›</button></div><div class="mgrid">'+['seg','ter','qua','qui','sex','sáb','dom'].map(function(x){return '<small>'+x+'</small>'}).join('');
