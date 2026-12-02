@@ -912,11 +912,13 @@ function hm(m){return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).
 function slots(svc,day){var out=[],now=new Date();for(var t=OPEN;t+svc.d<=CLOSE;t+=STEP){if(t<LUNCH[1]&&t+svc.d>LUNCH[0])continue;if(key(day)===key(now)&&t<=now.getHours()*60+now.getMinutes()+60)continue;var av=svc.who.filter(function(s){return free(s,day,t,t+svc.d)});if(av.length)out.push({t:t,av:av})}return out}
 var st={},C=document.getElementById('bkc'),M=document.getElementById('bk');
 function days(){var r=[],d=new Date();d.setHours(12,0,0,0);for(var i=0;i<7;i++){var x=new Date(d);x.setDate(d.getDate()+i);r.push(x)}return r}
+function pref(){if(!API||live||loading)return;var t=new Date();t.setHours(12,0,0,0);loading=fetch(API+'?from='+ds_(t)+'&days=14').then(function(r){return r.json()}).then(function(j){if(j.ok){book={};days().forEach(function(d){book[key(d)]=(j.busy[ds_(d)]||[])});live=true}else loading=null}).catch(function(){loading=null})}
 function load(cb){if(!API||live)return cb();C.innerHTML=head('A carregar horários…','Marcação online')+'<div class="bkb"><p class="empty">Um momento…</p></div>';
- if(!loading){var t=new Date();t.setHours(12,0,0,0);loading=fetch(API+'?from='+ds_(t)+'&days=14').then(function(r){return r.json()}).then(function(j){if(j.ok){book={};days().forEach(function(d){book[key(d)]=(j.busy[ds_(d)]||[])});live=true}}).catch(function(){})}
- loading.then(cb)}
+ pref();(loading||Promise.resolve()).then(cb)}
+/* horários dos próximos 14 dias pedidos logo que o site abre (sem esperar o "Marcar"); os outros meses só quando a cliente os abre */
+if(API)setTimeout(pref,800);
 window.bkOpenCat=function(i){open(i)};
-function open(i){st={svc:null,day:null,slot:null,flt:i==null?null:CARD[i],fromList:1};M.classList.add('on');document.body.style.overflow='hidden';load(chooseSvc)}
+function open(i){st={svc:null,day:null,slot:null,flt:i==null?null:CARD[i],fromList:1};M.classList.add('on');document.body.style.overflow='hidden';chooseSvc();pref()}
 window.bkOpenSvc=function(n){var s=SVC.find(function(x){return x.n==n});st={svc:s,day:null,slot:null};M.classList.add('on');document.body.style.overflow='hidden';load(pick)};
 function close(){M.classList.remove('on');document.body.style.overflow=''}
 if(API){var dm=document.getElementById('demo');if(dm)dm.innerHTML='Teste: os horários vêm das agendas Google de teste e cada marcação entra de verdade na agenda e na planilha. <button id="tm">Ver a agenda da equipa</button>'}
@@ -925,7 +927,7 @@ function chooseSvc(){var html='';CATS.forEach(function(c){var it=c.i;if(!it.leng
  html+='<details class="bcat"'+((st.flt&&hit)?' open':'')+'><summary><span>'+c.t+'</span><small>'+it.length+(it.length>1?' opções':' opção')+'</small><i>⌄</i></summary><div class="svcs">'+it.map(function(s){return '<button data-n="'+s.n+'"><span class="sn">'+s.n+(s.x?'<small>'+s.x+'</small>':'')+'</span><em>'+s.p+'</em></button>'}).join('')+'</div></details>'});
  C.innerHTML=head('Que tratamento quer marcar?','Marcação online')+'<div class="bkb">'+html+'</div>';
  C.querySelectorAll('details.bcat').forEach(function(d){d.addEventListener('toggle',function(){if(d.open)C.querySelectorAll('details.bcat').forEach(function(x){if(x!==d)x.open=false})})});
- C.querySelectorAll('.svcs button').forEach(function(b){b.onclick=function(){st.svc=SVC.find(function(x){return x.n==b.dataset.n});pick()}})}
+ C.querySelectorAll('.svcs button').forEach(function(b){b.onclick=function(){st.svc=SVC.find(function(x){return x.n==b.dataset.n});load(pick)}})}
 var MAXM=3,LOADED={},MONL=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 function lim(){var d=new Date();d.setHours(12,0,0,0);d.setMonth(d.getMonth()+MAXM);return d}
 function hoje12(){var d=new Date();d.setHours(12,0,0,0);return d}
