@@ -2,7 +2,7 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0f0d0c">
 <link rel="manifest" href="painel.webmanifest">
@@ -161,7 +161,7 @@ select#fc{margin-bottom:2px}
 .kv .w{grid-column:1/-1}
 .cf{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 12px;padding:0 16px}.cf::-webkit-scrollbar{display:none}.cf button{flex:none;padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--soft);font:500 13px Jost,sans-serif;cursor:pointer}.cf button.on{background:var(--gold2);color:#1a1208;border-color:transparent;font-weight:600}.cf .so{margin-left:auto;color:var(--gold2)}
 .rcnt{font:500 13px Jost,sans-serif;color:var(--soft);margin-left:8px;font-style:normal}
-html,body{overflow-x:clip;max-width:100%;overscroll-behavior-x:none}input,select,textarea{font-size:16px!important}</style>
+html{touch-action:pan-x pan-y}html,body{overflow-x:clip;max-width:100%;overscroll-behavior-x:none}input,select,textarea{font-size:16px!important}</style>
 </head>
 <body>
 <div id="root"></div>
@@ -426,5 +426,5 @@ if(pin)load(render);else pinScreen();
 var LAST=Date.now();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'){if(pin&&Date.now()-LAST>3*60*1000&&!document.getElementById('sheet').classList.contains('on')){var y=scrollY;load(function(){render();scrollTo(0,y)})}LAST=Date.now()}else LAST=Date.now()});
 })();
 </script>
-</body>
+<script>/* sem zoom com dois dedos nem toque duplo (iPhone ignora o maximum-scale) */(function(){function no(e){e.preventDefault()}['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,no,{passive:false})});document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});var lt=0;document.addEventListener('touchend',function(e){var n=Date.now();if(n-lt<300&&!(e.target.closest&&e.target.closest('input,select,textarea,a,button,label')))e.preventDefault();lt=n},{passive:false})})();</script></body>
 </html>
