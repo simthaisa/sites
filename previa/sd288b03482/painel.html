@@ -368,7 +368,7 @@ function bindNv(){var fc=document.getElementById('fc');fc.onchange=function(){ke
  document.getElementById('go').onclick=function(){keep();var m=document.getElementById('msg'),go=this,s=SV[nf.svc],L=(nf.sel||[]).slice().sort(function(a,b){return (a.d+a.t)<(b.d+b.t)?-1:1});
   if(!nf.n||String(nf.p).replace(/\D/g,'').length<9){m.className='msg err';m.textContent='Preencha o nome e o telemóvel.';return}
   var em=String(nf.e||'').trim(),nif=String(nf.f||'').replace(/\s/g,'');
-  if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){m.className='msg err';m.textContent='Verifique o e-mail.';return}
+  if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){m.className='msg err';m.textContent='Verifique o e-mail.';return}var sg=emSug(em);if(sg){nf.e=sg;var fe_=document.getElementById('fe');if(fe_)fe_.value=sg;m.className='msg err';m.textContent='O e-mail parecia ter um erro. Corrigi para '+sg+': confira e toque de novo.';return}
   if(nif&&!/^\d{9}$/.test(nif)){m.className='msg err';m.textContent='O contribuinte tem 9 dígitos.';return}
   if((nf.bd&&!nf.bm)||(!nf.bd&&nf.bm)||(nf.bd&&new Date(2000,+nf.bm-1,+nf.bd).getMonth()!==+nf.bm-1)){m.className='msg err';m.textContent='Verifique o dia e o mês do aniversário.';return}
   var nasc=nf.bd&&nf.bm?nf.bd+'/'+nf.bm:'';
@@ -397,6 +397,16 @@ function fmt(d){var x=new Date(d+'T12:00');return x.getDate()+' '+MON[x.getMonth
 function fmtY(d){var x=new Date(d+'T12:00');return fmt(d)+(x.getFullYear()!==new Date().getFullYear()?' '+x.getFullYear():'')}
 function bindCl(){var q=document.getElementById('q');q.oninput=function(){var v=q.value.toLowerCase().replace(/\s/g,'');document.getElementById('cl').innerHTML=cbase().filter(function(c){return (c.c+c.t+c.al.join('')).toLowerCase().replace(/\s/g,'').indexOf(v)>=0}).map(cliRow).join('');bindRows()};bindRows();var va=document.getElementById('va');if(va)va.onclick=function(){VA=!VA;render();scrollTo(0,0)};R.querySelectorAll('.cf [data-f]').forEach(function(b){b.onclick=function(){CF=b.dataset.f;render()}});var so=document.getElementById('so');if(so)so.onclick=function(){CO=CO==='az'?'rc':'az';render()}}
 function bindRows(){R.querySelectorAll('.cli').forEach(function(a){a.onclick=function(){ficha(a.dataset.c)}})}
+/* e-mail com erro de digitação (ex.: fmail.com, gmial.com, hotmail.con): sugere o domínio certo (02/12/2026) */
+function emSug(e){var m=/^([^@\s]+)@([^@\s]+\.[^@\s]+)$/.exec(String(e||'').trim().toLowerCase());if(!m)return '';var d=m[2];
+ var OK='gmail.com googlemail.com hotmail.com hotmail.pt hotmail.es hotmail.fr hotmail.it hotmail.co.uk hotmail.com.br outlook.com outlook.pt outlook.es outlook.fr outlook.com.br live.com live.com.pt live.fr live.co.uk yahoo.com yahoo.es yahoo.fr yahoo.co.uk yahoo.com.br ymail.com icloud.com me.com mac.com msn.com sapo.pt mail.com email.com aol.com gmx.com gmx.pt gmx.net gmx.de web.de iol.pt clix.pt netcabo.pt vodafone.pt meo.pt portugalmail.pt proton.me protonmail.com zoho.com orange.fr free.fr laposte.net sfr.fr uol.com.br bol.com.br terra.com.br'.split(' ');
+ if(OK.indexOf(d)>=0)return '';
+ var C=['gmail.com','hotmail.com','hotmail.pt','outlook.com','outlook.pt','live.com','yahoo.com','icloud.com','sapo.pt','msn.com'];
+ function lv(a,b){var p=[],i,j;for(j=0;j<=b.length;j++)p[j]=j;for(i=1;i<=a.length;i++){var q=[i];for(j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q}return p[b.length]}
+ var best='',bd=9;C.forEach(function(c){var x=lv(d,c);if(x<bd){bd=x;best=c}});
+ var lim=d.length>=9?2:1;if(bd>0&&bd<=lim)return m[1]+'@'+best;
+ var sem=d.replace(/\.[^.]+$/,''),tld=d.slice(sem.length+1);if(['gmail','hotmail','outlook','icloud','yahoo','live','sapo','msn'].indexOf(sem)>=0&&OK.indexOf(d)<0){var f=C.filter(function(c){return c.indexOf(sem+'.')===0})[0];if(f)return m[1]+'@'+f}
+ return ''}
 function editar(c){var K=document.getElementById('kvd'),x=cliExtra(c),OR=['Instagram','Google','Indicação','Facebook','Passou na porta','Outro'];if(c.o&&OR.indexOf(c.o)<0)OR.push(c.o);
  var D='<option value="">Dia</option>',M='<option value="">Mês</option>';for(var i=1;i<=31;i++){var v=(i<10?'0':'')+i;D+='<option'+(v===x.bd?' selected':'')+'>'+v+'</option>'}MONL.forEach(function(m,i){var v=(i<9?'0':'')+(i+1);M+='<option value="'+v+'"'+(v===x.bm?' selected':'')+'>'+m.slice(0,3)+'</option>'});
  K.classList.add('ed');document.getElementById('edb').parentNode.style.display='none';
@@ -413,6 +423,7 @@ function editar(c){var K=document.getElementById('kvd'),x=cliExtra(c),OR=['Insta
   var nome=g('en').replace(/\s+/g,' '),tel=g('et'),td=tel.replace(/\D/g,''),em=g('ee'),nif=g('ei').replace(/\s/g,''),bd=g('ebd'),bm=g('ebm');
   var er=nome.length<2?'Escreva o nome.':(td&&td.length<9)||(t9(c.t)&&!td)?'O telemóvel precisa de 9 dígitos.':(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em))?'Verifique o e-mail.':(nif&&!/^\d{9}$/.test(nif))?'O contribuinte tem 9 dígitos.':((bd&&!bm)||(!bd&&bm))?'Escolha o dia e o mês do aniversário.':(bd&&bm&&new Date(2000,+bm-1,+bd).getMonth()!==+bm-1)?'Essa data não existe.':'';
   if(er){m.className='msg err';m.textContent=er;return}
+  var sg=emSug(em);if(sg){document.getElementById('ee').value=sg;m.className='msg err';m.textContent='O e-mail parecia ter um erro. Corrigi para '+sg+': confira e toque em Guardar.';return}
   b.disabled=true;b.textContent='A guardar…';m.textContent='';
   fetch(API,{method:'POST',body:JSON.stringify({acao:'editar',pin:pin,name:c.c,tel:c.t,nome:nome,telN:tel,email:em,nif:nif,nasc:bd&&bm?bd+'/'+bm:'',origem:g('eo')})}).then(function(r){return r.json()}).then(function(j){
    if(!j.ok){b.disabled=false;b.textContent='Guardar';m.className='msg err';m.textContent=j.err==='tel_existe'?'Este telemóvel já está na ficha de '+(j.quem||'outra cliente')+'.':'Não foi possível guardar. Verifique os dados.';return}
