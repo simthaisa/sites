@@ -2,7 +2,7 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Desmarcar · Stela Cristina · Évora</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -44,7 +44,7 @@ h1 em{color:var(--gold2)}
 .re a{color:var(--gold2);text-decoration:none;border-bottom:1px solid rgba(235,211,162,.4)}
 footer{border-top:1px solid var(--line);text-align:center;padding:22px 20px 30px;font-size:13px;color:var(--soft)}
 footer a{color:var(--soft)}
-html,body{overflow-x:clip;max-width:100%;overscroll-behavior-x:none}input,select,textarea{font-size:16px!important}</style>
+html{touch-action:pan-x pan-y}html,body{overflow-x:clip;max-width:100%;overscroll-behavior-x:none}input,select,textarea{font-size:16px!important}</style>
 <style>#go{background:#C62828!important;border-color:#C62828!important;color:#fff!important}#go:hover{background:#A91F1F!important}</style>
 </head>
 <body>
@@ -84,5 +84,5 @@ function load(){A.innerHTML='<div class="load">A procurar a sua marcação…</d
 load();
 })();
 </script>
-</body>
+<script>/* sem zoom com dois dedos nem toque duplo (iPhone ignora o maximum-scale) */(function(){function no(e){e.preventDefault()}['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,no,{passive:false})});document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});var lt=0;document.addEventListener('touchend',function(e){var n=Date.now();if(n-lt<300&&!(e.target.closest&&e.target.closest('input,select,textarea,a,button,label')))e.preventDefault();lt=n},{passive:false})})();</script></body>
 </html>
