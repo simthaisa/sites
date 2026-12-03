@@ -2,7 +2,7 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Termos de utilização e política de privacidade · Stela Cristina · Évora</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" type="image/png" href="app/icone-192.png">
@@ -36,7 +36,7 @@ a[href^="mailto"]{overflow-wrap:anywhere}
 .soft{color:var(--soft)}
 footer{border-top:1px solid var(--line);text-align:center;padding:26px 20px 34px;font-size:13px;color:var(--soft)}
 footer a{color:var(--soft)}
-html,body{overflow-x:clip;max-width:100%;overscroll-behavior-x:none}input,select,textarea{font-size:16px!important}</style>
+html{touch-action:pan-x pan-y}html,body{overflow-x:clip;max-width:100%;overscroll-behavior-x:none}input,select,textarea{font-size:16px!important}</style>
 </head>
 <body>
 <header><div class="top"><img src="app/icone-192.png" alt=""><div><b>Stela Cristina</b><small>Técnica de Estética Avançada</small></div><a class="vol" href="index.html">← Voltar ao site</a></div></header>
@@ -133,5 +133,5 @@ E-mail: <a href="mailto:centrodeesteticastelacristina@gmail.com">centrodeestetic
 </section>
 </main>
 <footer>© Stela Cristina · Técnica de Estética Avançada · <a href="index.html">Voltar ao site</a></footer>
-</body>
+<script>/* sem zoom com dois dedos nem toque duplo (iPhone ignora o maximum-scale) */(function(){function no(e){e.preventDefault()}['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,no,{passive:false})});document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});var lt=0;document.addEventListener('touchend',function(e){var n=Date.now();if(n-lt<300&&!(e.target.closest&&e.target.closest('input,select,textarea,a,button,label')))e.preventDefault();lt=n},{passive:false})})();</script></body>
 </html>
