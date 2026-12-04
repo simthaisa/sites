@@ -854,37 +854,37 @@ var CATS=[
   {n:'Zonas M, por zona',x:'Axilas, perianal, meio braço, ombros, virilhas linha biquíni',p:'15 €',d:20,who:['s','l']},
   {n:'Zonas L, por zona',x:'Rosto completo, braços completos, virilhas totais, meia perna, glúteos, barriga',p:'20 €',d:30,who:['s','l']},
   {n:'Zonas XL, por zona',x:'Perna inteira (ambas as pernas), peito completo, costas',p:'25 €',d:30,who:['s','l']},
-  {n:'Pack mulher',x:'Axilas, pernas completas e virilhas',p:'35 €',d:45,who:['s','l']},
-  {n:'Pack homem',x:'Costas, peito completo e axilas',p:'40 €',d:45,who:['s','l']}]},
+  {n:'Pack mulher',x:'Axilas, pernas completas e virilhas',p:'35 €',d:30,who:['s','l']},
+  {n:'Pack homem',x:'Costas, peito completo e axilas',p:'40 €',d:30,who:['s','l']}]},
  {k:'hifu',t:'HIFU',i:[
   {n:'HIFU rosto · 1 zona',x:'Papada, pescoço, colo, maçãs do rosto ou testa',p:'35 €',d:30,who:['s','l']},
   {n:'HIFU rosto completo',x:'Papada, pescoço, colo, maçãs do rosto e testa',p:'60 €',d:60,who:['s','l']},
   {n:'HIFU corpo · 1 zona',x:'Abdómen, glúteos, braços ou flancos',p:'35 €',d:30,who:['s','l']},
-  {n:'HIFU corpo · 2 zonas',p:'60 €',d:45,who:['s','l']},
+  {n:'HIFU corpo · 2 zonas',p:'60 €',d:30,who:['s','l']},
   {n:'HIFU corpo · 3 zonas',p:'105 €',d:60,who:['s','l']},
   {n:'HIFU pernas e glúteos · 4 zonas',p:'100 €',d:60,who:['s','l']},
   {n:'Pack HIFU 3 zonas · 3 sessões',p:'180 €',pk:1,d:60,who:['s','l']},
   {n:'Pack HIFU + pressoterapia',x:'3 sessões de HIFU e 5 de pressoterapia',p:'180 €',pk:1,d:60,who:['s','l']}]},
  {k:'corpo',t:'Corpo',i:[
-  {n:'Drenagem linfática · pressoterapia',x:'Retenção de líquidos, pernas cansadas, celulite',p:'35 €',d:45,who:['s','l']},
+  {n:'Drenagem linfática · pressoterapia',x:'Retenção de líquidos, pernas cansadas, celulite',p:'35 €',d:30,who:['s','l']},
   {n:'Drenagem linfática manual',x:'Terapêutica',p:'35 €',d:60,who:['s']},
-  {n:'Lipocavitação · 1 zona',x:'Gordura localizada',p:'35 €',d:45,who:['s','l']},
+  {n:'Lipocavitação · 1 zona',x:'Gordura localizada',p:'35 €',d:30,who:['s','l']},
   {n:'Lipocavitação · pernas',p:'80 €',d:60,who:['s','l']},
   {n:'Sessão de pack em curso',x:'Para quem já tem um pack e vai fazer a próxima sessão',p:'Incluída no pack',d:60,who:['s','l']},
-  {n:'Pack 5 sessões de pressoterapia',p:'120 €',pk:1,d:45,who:['s','l']},
+  {n:'Pack 5 sessões de pressoterapia',p:'120 €',pk:1,d:30,who:['s','l']},
   {n:'Pack 5 sessões',x:'2 de lipocavitação ou HIFU e 3 de pressoterapia',p:'135 €',pk:1,d:60,who:['s','l']},
   {n:'Pack 10 sessões',x:'3 HIFU, 3 pressoterapia e 4 lipocavitação',p:'255 €',pk:1,d:60,who:['s','l']},
   {n:'Protocolo de redução · 11 sessões',x:'3 HIFU, 4 pressoterapia e 4 lipocavitação',p:'370 €',pk:1,d:60,who:['s','l']},
   {n:'Pack 15 sessões',x:'4 HIFU, 5 pressoterapia e 6 lipocavitação',p:'360 €',pk:1,d:60,who:['s','l']}]},
  {k:'rosto',t:'Rosto e lábios',i:[
   {n:'Limpeza de pele profunda',p:'35 €',d:60,who:['s','l']},
-  {n:'Radiofrequência facial',x:'Rugas e flacidez',p:'35 €',d:45,who:['s','l']},
+  {n:'Radiofrequência facial',x:'Rugas e flacidez',p:'35 €',d:30,who:['s','l']},
   {n:'Hydra Gloss · lábios',x:'Hidratação',p:'35 €',d:30,who:['s']}]},
  {k:'massagem',t:'Massagem',i:[
-  {n:'Massagem terapêutica · costas',x:'Contraturas',p:'35 €',d:45,who:['s']}]},
+  {n:'Massagem terapêutica · costas',x:'Contraturas',p:'35 €',d:30,who:['s']}]},
  {k:'aval',t:'Avaliações gratuitas',i:[
-  {n:'Consulta de avaliação',p:'Gratuita',d:15,who:['s','l']},
-  {n:'Avaliação HIFU',x:'Rosto ou corpo',p:'Gratuita',d:15,who:['s']}]}];
+  {n:'Consulta de avaliação',p:'Gratuita',d:30,who:['s','l']},
+  {n:'Avaliação HIFU',x:'Rosto ou corpo',p:'Gratuita',d:30,who:['s']}]}];
 var SVC=[];CATS.forEach(function(c){c.i.forEach(function(s){s.c=c.k;SVC.push(s)})});
 var CARD=[function(s){return s.c=='laser'},function(s){return s.c=='hifu'},function(s){return /pressoterapia|Drenagem/.test(s.n)},function(s){return /Lipocavita/.test(s.n)},function(s){return s.c=='rosto'},function(s){return s.c=='massagem'}];
 var OPEN=540,CLOSE=1140,STEP=30,LUNCH=[780,900]; // 9:00–13:00 e 15:00–19:00; sábados de 2027: só o 1.º e o último de cada mês (janeiro: 9 e 30)
@@ -1006,8 +1006,14 @@ function team(){if(!st.day){var d=new Date();d.setHours(12);st.day=d}
 M.addEventListener('click',function(e){if(e.target===M||e.target.closest('.x'))close();if(e.target.id==='tm')team()});
 addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 
-(function(){var el=document.getElementById('plist');if(!el)return;el.innerHTML=CATS.map(function(c,ci){return '<details class="pc"><summary>'+c.t+'<small>'+c.i.length+' opções</small></summary><ul>'+c.i.map(function(s){return '<li><div><b>'+s.n+'</b>'+(s.x?'<span>'+s.x+'</span>':'')+'</div><div class="r"><span class="pv">'+s.p+'</span>'+(s.pk?'<i class="pk">Pack</i>':'')+'<button data-n="'+s.n+'">Marcar</button>'+'</div></li>'}).join('')+'</ul></details>'}).join('');
- el.querySelectorAll('button[data-n]').forEach(function(b){b.onclick=function(){window.bkOpenSvc(b.dataset.n)}})})();
+/* lista de preços e de marcação: lida da aba Serviços da planilha (04/12/2026); a lista acima fica de reserva */
+function escS(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function drawPlist(){var el=document.getElementById('plist');if(!el)return;el.innerHTML=CATS.map(function(c,ci){return '<details class="pc"><summary>'+escS(c.t)+'<small>'+c.i.length+' opções</small></summary><ul>'+c.i.map(function(s){return '<li><div><b>'+escS(s.n)+'</b>'+(s.x?'<span>'+escS(s.x)+'</span>':'')+'</div><div class="r"><span class="pv">'+escS(s.p)+'</span>'+(s.pk?'<i class="pk">Pack</i>':'')+'<button data-n="'+escS(s.n)+'">Marcar</button>'+'</div></li>'}).join('')+'</ul></details>'}).join('');
+ el.querySelectorAll('button[data-n]').forEach(function(b){b.onclick=function(){window.bkOpenSvc(b.dataset.n)}})}
+function aplicaSvc(g){if(!g||!g.length)return;var K={'Depilação a laser':'laser','HIFU':'hifu','Corpo':'corpo','Rosto e lábios':'rosto','Massagem':'massagem','Avaliações gratuitas':'aval'};CATS=g.map(function(x,gi){return {k:K[x[0]]||('g'+gi),t:x[0],i:x[1].map(function(s){var o={n:s[0],p:s[1],d:+s[2]||60,who:String(s[3]||'sl').split('')};if(s[4])o.x=s[4];if(s[5])o.pk=1;return o})}});SVC=[];CATS.forEach(function(c){c.i.forEach(function(s){s.c=c.k;SVC.push(s)})});drawPlist()}
+try{var _g=JSON.parse(localStorage.getItem('stela_svc_site')||'null');if(_g)aplicaSvc(_g)}catch(e){}
+drawPlist();
+if(API)getJ(API+'?servicos=1').then(function(j){if(j&&j.ok&&j.g&&j.g.length){aplicaSvc(j.g);try{localStorage.setItem('stela_svc_site',JSON.stringify(j.g))}catch(e){}}}).catch(function(){});
 var CAT_OF=[0,1,2,2,3,4],LBL=['Ver zonas e marcar →','Ver zonas e marcar →','Ver opções e marcar →','Ver opções e marcar →','Ver opções e marcar →','Ver opções e marcar →'];document.querySelectorAll('.tc').forEach(function(c,i){var b=document.createElement('button');b.className='mk';b.textContent=LBL[i]||'Ver opções →';c.appendChild(b);c.style.cursor='pointer';c.addEventListener('click',function(){window.bkOpenCat(i)})});
 document.querySelectorAll('.navcta,.hero .b1,.book .b1,.proc-cta,.seam-cta').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();open(null)})});
 })();
