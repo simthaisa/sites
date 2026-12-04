@@ -278,6 +278,9 @@ button.hjc{cursor:pointer}
 .xedt{position:absolute;top:-9px;right:29px;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--soft);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;z-index:2}
 .xedt.solo{right:-9px}
 .xedt:hover{color:var(--gold2);border-color:var(--gold2)}
+/* exportar ao lado do título Relatórios (04/12/2026) */
+.rphd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 14px}
+.rphd h2{margin:0}
 </style>
 </head>
 <body>
@@ -486,12 +489,11 @@ function relatorios(){rpIni();var D=rpDados(),t=today(),p,nav='';
  else if(RP.per==='a')nav='<div class="mhd"><button class="mnav rpn" data-m="-1" aria-label="Anterior">‹</button><h2><em>'+RP.y+'</em></h2><button class="mnav rpn" data-m="1" aria-label="Seguinte"'+(RP.y>=t.slice(0,4)?' disabled style="opacity:.3"':'')+'>›</button></div>';
  else nav='<div class="row2 rpdt"><div><label>De</label><input type="date" id="rpde" value="'+RP.de+'"></div><div><label>Até</label><input type="date" id="rpate" value="'+RP.ate+'"></div></div>';
  var d0=data.reduce(function(m,x){return !m||x.d<m?x.d:m},'');
- return '<h2>Relatórios</h2>'+
+ return '<div class="rphd"><h2>Relatórios</h2><button class="penb" id="rpcsv" aria-label="Exportar relatório (Excel)" title="Exportar (Excel)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg></button></div>'+
  '<div class="rpseg" id="rpper"><button data-v="m" class="'+(RP.per==='m'?'on':'')+'">Mês</button><button data-v="a" class="'+(RP.per==='a'?'on':'')+'">Ano</button><button data-v="p" class="'+(RP.per==='p'?'on':'')+'">Datas</button></div>'+nav+
  '<div class="rpchips" id="rptipo">'+RPT.map(function(r){return '<button data-v="'+r[0]+'" class="'+(RP.tipo===r[0]?'on':'')+'">'+r[1]+'</button>'}).join('')+'</div>'+
  '<div class="rpseg sm" id="rppro"><button data-v="" class="'+(!RP.pro?'on':'')+'">Centro todo</button><button data-v="Stela" class="'+(RP.pro==='Stela'?'on':'')+'">Stela</button><button data-v="Lurdes" class="'+(RP.pro==='Lurdes'?'on':'')+'">Lurdes</button></div>'+
  rpCorpo(D)+
- '<button class="go" id="rpcsv">Descarregar este relatório (Excel)</button>'+
  '<p class="hint">Valores pela tabela de preços de cada tratamento (o painel não regista pagamentos nem descontos). Uma sessão só conta como feita depois do ✓ no cartão.'+(d0?' Histórico desde '+d0.split('-').reverse().join('/')+(d0<'2026-12'?' (importado da Buk)':'')+'.':'')+'</p>'}
 function bindRp(){function seg(id,fn){R.querySelectorAll('#'+id+' button').forEach(function(b){b.onclick=function(){fn(b.dataset.v);RP.todos=false;render()}})}
  seg('rpper',function(v){RP.per=v});seg('rptipo',function(v){RP.tipo=v;var c=R.querySelector('#rptipo')});seg('rppro',function(v){RP.pro=v});seg('rpord',function(v){RP.ord=v});seg('rpdias',function(v){RP.dias=+v});
