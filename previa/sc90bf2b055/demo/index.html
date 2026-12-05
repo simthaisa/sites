@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>O seu site e a sua app · Zen estetika · demonstração</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#14100B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap">
+<style>
+:root{--rose:#14100B;--deep:#C9973F;--wine:#F3E9DA;--gold:#C9973F;--gold2:#E6C27A;--ink:#F3E9DA;--soft:#BDAE98;--line:rgba(230,194,122,.22);
+--serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',ui-sans-serif,system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--rose);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+.intro{padding:24px clamp(18px,4vw,56px) 26px;background:radial-gradient(80% 120% at 85% 0%,#3A2A14 0%,#14100B 62%)}
+.top{display:flex;align-items:center;gap:14px}
+.top img{height:54px;border-radius:0}
+.tag{font-size:10px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:#14100B;background:var(--deep);border-radius:99px;padding:5px 10px}
+.intro h1{font-family:var(--serif);font-weight:500;font-size:clamp(40px,5.4vw,76px);line-height:.98;letter-spacing:-.01em;margin:28px 0 0;max-width:14em}
+.intro h1 em{color:var(--deep)}.intro h1 .os{display:block;font:400 .9em/1 Allura,cursive;color:var(--gold);margin-bottom:.12em}
+.intro p{max-width:44em;color:var(--soft);font-size:clamp(15px,1.1vw,17px);line-height:1.6;margin:14px 0 0}
+.sw{position:sticky;top:0;z-index:20;display:none;gap:6px;padding:10px 14px;background:rgba(20,16,11,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.sw button{flex:1;border:1px solid var(--line);background:#1E1810;border-radius:99px;padding:9px 8px;font-size:13.5px;font-weight:500;color:var(--soft)}
+.sw button.on{background:var(--deep);color:#14100B;border-color:transparent;font-weight:600}
+.sw button small{display:block;font-size:10.5px;font-weight:400;opacity:.8}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:clamp(20px,3vw,44px);padding:8px clamp(18px,4vw,56px) 40px;align-items:start}
+.stage>section{min-width:0}
+.lab{display:flex;align-items:center;gap:12px;font-size:11px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--soft);margin:0 0 14px}
+.lab:before{content:"";width:30px;height:1px;background:var(--gold)}.lab b{color:var(--gold)!important}
+.lab b{color:var(--deep);font-weight:600}
+.browser{background:#1E1810;border-radius:18px;overflow:hidden;box-shadow:0 40px 90px -40px rgba(0,0,0,.7);border:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#241C12;border-bottom:1px solid var(--line)}
+.bar i{width:11px;height:11px;border-radius:50%;background:#4a3b25}
+.bar span{margin-left:10px;flex:1;background:#14100B;border:1px solid var(--line);border-radius:99px;padding:5px 14px;font-size:12px;color:var(--soft)}
+.browser .vp{position:relative;height:min(82vh,860px);overflow:hidden}
+.browser iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+@media (min-width:1001px){.browser iframe{width:1280px;height:calc(100% / var(--k,1));transform:scale(var(--k,1));transform-origin:0 0}}
+.phone{position:sticky;top:20px;width:400px;max-width:100%;margin:0 auto;padding:12px;border-radius:52px;background:#000;box-shadow:0 40px 90px -30px rgba(0,0,0,.75)}
+.phone .scr{position:relative;border-radius:40px;overflow:hidden;background:#0d0b08;height:min(80vh,820px)}
+.phone iframe{display:block;width:100%;height:100%;border:0}
+.hint{margin:14px auto 0;max-width:360px;text-align:center;color:var(--soft);font-size:13px;line-height:1.5}
+.toast{position:fixed;left:50%;bottom:26px;z-index:50;transform:translate(-50%,140%);display:flex;align-items:center;gap:12px;background:var(--deep);color:#14100B;border-radius:18px;padding:12px 18px 12px 12px;box-shadow:0 20px 50px -16px rgba(0,0,0,.5);transition:transform .5s cubic-bezier(.16,.84,.2,1);max-width:calc(100% - 28px)}
+.toast.on{transform:translate(-50%,0)}
+.toast .ic{flex:0 0 36px;height:36px;border-radius:50%;background:#fff;color:var(--deep);display:grid;place-items:center;font-weight:700}
+.toast b{display:block;font-size:14.5px}.toast span{font-size:12.5px;opacity:.8}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:10px clamp(18px,4vw,56px) 10px}
+.feats div{background:#1E1810;border:1px solid var(--line);border-radius:20px;padding:18px 20px}
+.feats b{display:block;font-family:var(--serif);font-size:24px;font-weight:600;margin-bottom:6px}
+.feats span{color:var(--soft);font-size:14px;line-height:1.55}
+.foot{padding:18px clamp(18px,4vw,56px) 40px;color:var(--soft);font-size:12.5px;line-height:1.6;max-width:70em}
+@media (max-width:1000px){
+ .sw{display:flex}
+ .stage{grid-template-columns:1fr;padding:12px 10px 24px}
+ .stage[data-v=site] .colApp,.stage[data-v=app] .colSite{display:none}
+ .lab{display:none}
+ .browser{border-radius:14px}.bar{display:none}
+ .browser .vp{height:calc(100vh - 70px);height:calc(100dvh - 70px)}
+ .phone{position:static;width:100%;padding:0;border-radius:14px;background:none;box-shadow:0 20px 50px -30px rgba(0,0,0,.7)}
+ .phone .scr{border-radius:14px;height:calc(100vh - 70px);height:calc(100dvh - 70px);border:1px solid var(--line)}
+ .hint{display:none}
+ .feats{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="intro">
+  <div class="top"><img src="img/logo.png" alt="Zen estetika"><span class="tag">Demonstração</span></div>
+  <h1>O seu site para <em>marcar</em>, a sua agenda no <em>telemóvel.</em></h1>
+  <p>O site da Zen estetika, completo: percorra as secções e marque um tratamento como se fosse uma cliente. E a app do espaço: a marcação chega na hora à agenda, com as fichas das clientes.</p>
+</header>
+
+<nav class="sw" id="sw">
+  <button data-v="site" class="on">O site<small>a cliente marca</small></button>
+  <button data-v="app">A app do espaço<small>a sua agenda</small></button>
+</nav>
+
+<main class="stage" id="stage" data-v="site">
+  <section class="colSite">
+    <p class="lab"><b>1</b> O seu site · a cliente</p>
+    <div class="browser"><div class="bar"><i></i><i></i><i></i><span>Zen estetika · Coimbra</span></div>
+      <div class="vp" id="vp"><iframe id="fsite" src="site.html" title="Site da Zen estetika"></iframe></div></div>
+  </section>
+  <section class="colApp">
+    <p class="lab"><b>2</b> O seu telemóvel · a app do espaço</p>
+    <div class="phone"><div class="scr"><iframe id="fapp" src="painel.html" title="App do espaço"></iframe></div></div>
+    <p class="hint">Marque no site à esquerda e veja a marcação aparecer aqui.</p>
+  </section>
+</main>
+
+<section class="feats">
+  <div><b>Marcam sozinhas</b><span>As clientes escolhem o tratamento, a profissional e a hora a qualquer momento, até de madrugada.</span></div>
+  <div><b>Agenda sempre em ordem</b><span>As marcações do site e do WhatsApp no mesmo sítio, sem horas repetidas, com pausas e folgas bloqueadas.</span></div>
+  <div><b>Clientes à mão</b><span>A ficha de cada cliente com notas e histórico, lembretes e mensagens prontas para o WhatsApp.</span></div>
+</section>
+<p class="foot">Demonstração: as marcações, as clientes e os horários são de exemplo, e nada é enviado. As fotografias são ilustrativas e os tratamentos e durações são uma estimativa: tudo se ajusta ao vosso espaço.</p>
+
+<div class="toast" id="toast"><div class="ic">✓</div><div><b>Nova marcação na app</b><span id="tst">Já está na agenda do espaço</span></div></div>
+
+<script>
+(function(){
+var st=document.getElementById('stage'),sw=document.getElementById('sw'),fa=document.getElementById('fapp'),to=document.getElementById('toast'),tt;
+function show(v){st.dataset.v=v;[].forEach.call(sw.children,function(b){b.classList.toggle('on',b.dataset.v===v)})}
+sw.addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(b.dataset.v)});
+function nueva(){
+  try{fa.contentWindow.location.reload()}catch(_){fa.src='painel.html'}
+  to.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){to.classList.remove('on')},4200);
+  if(matchMedia('(max-width:1000px)').matches)setTimeout(function(){show('app');scrollTo({top:sw.offsetTop,behavior:'smooth'})},1600);
+}
+addEventListener('storage',function(e){if(e.key&&e.key.indexOf('demo_marc_')===0)nueva()});
+to.addEventListener('click',function(){show('app')});
+var ph=document.querySelector('.phone'),vp=document.getElementById('vp');
+function escala(){vp.style.setProperty('--k',Math.min(1,vp.clientWidth/1280))}escala();addEventListener('resize',escala);
+function lado(v){if(matchMedia('(max-width:1000px)').matches){show(v);scrollTo({top:sw.offsetTop,behavior:'smooth'})}
+  else if(v==='app'){ph.animate([{transform:'scale(1)'},{transform:'scale(1.03)'},{transform:'scale(1)'}],{duration:600})}}
+function liga(f,sel,v){f.addEventListener('load',function(){try{f.contentDocument.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest(sel);if(a){e.preventDefault();e.stopPropagation();lado(v)}},true)}catch(_){}})}
+liga(document.getElementById('fsite'),'a.faixa-painel,a[href="painel.html"]','app');
+liga(fa,'a[href="index.html"]','site');
+})();
+</script>
+</body>
+</html>
