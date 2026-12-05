@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Zen estetika">
 <title>Painel · Zen estetika</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F3F4F3;--card:#EAECEB;--card2:#E3E7E5;--line:rgba(94,140,118,.22);--gold:#5E8C76;--gold2:#8CBCA6;--txt:#362E21;--soft:#6F8179;--s:#F08DB0;--l:#F5A25D}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -20,16 +20,16 @@ button,input,select{font:inherit;color:inherit}
 .app{max-width:560px;margin:0 auto;min-height:100vh;padding:calc(18px + env(safe-area-inset-top)) 16px calc(110px + env(safe-area-inset-bottom))}
 header{display:flex;align-items:center;gap:12px;margin-bottom:20px}
 header img{height:38px}
-header h1{font:500 26px/1 "NumJost","Cormorant Garamond",serif}
+header h1{font:500 26px/1 "NumJost","Syne",sans-serif}
 header small{display:block;font:500 10.5px Jost;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-top:4px}
 header .rf{margin-left:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;font-size:17px}
-h2{font:500 30px/1.1 "NumJost","Cormorant Garamond",serif;margin:6px 0 14px}
+h2{font:500 30px/1.1 "NumJost","Syne",sans-serif;margin:6px 0 14px}
 h2 em{color:var(--gold2)}
 .days{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 16px;padding:0 16px}
 .days::-webkit-scrollbar{display:none}
 .day{flex:none;width:58px;padding:9px 0;border-radius:16px;border:1px solid var(--line);background:var(--card);text-align:center;cursor:pointer}
 .day small{display:block;font-size:11px;color:var(--soft);text-transform:uppercase;letter-spacing:.08em}
-.day b{display:block;font:500 22px/1.1 "NumJost","Cormorant Garamond",serif}
+.day b{display:block;font:500 22px/1.1 "NumJost","Syne",sans-serif}
 .day .dot{display:block;width:5px;height:5px;border-radius:50%;background:var(--gold);margin:4px auto 0;opacity:0}
 .day.has .dot{opacity:1}
 .day.sel{background:linear-gradient(140deg,#7FA593,#91C1AB);color:#EDF3F0;border-color:transparent}
@@ -40,11 +40,11 @@ h2 em{color:var(--gold2)}
 .legend .pro{cursor:pointer}.legend .lhint{margin-left:auto;font-size:11px;opacity:.7;align-self:center}
 u.pro{text-decoration:underline;text-decoration-color:rgba(94,140,118,.5);text-underline-offset:3px;cursor:pointer}
 .ph{display:flex;gap:16px;align-items:center;margin:4px 0 14px}.ph img{width:92px;height:92px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:1px solid var(--line);flex:none}
-.ph h3{font:500 30px/1 "NumJost","Cormorant Garamond",serif;margin:0 0 6px}.ph .pr{color:var(--gold2);font-size:13px;letter-spacing:.03em}
+.ph h3{font:500 30px/1 "NumJost","Syne",sans-serif;margin:0 0 6px}.ph .pr{color:var(--gold2);font-size:13px;letter-spacing:.03em}
 .pe{color:var(--soft);font-size:13.5px;line-height:1.55;margin:0 0 14px}.pxr{cursor:pointer}
 .legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
 .appt{display:flex;gap:14px;align-items:stretch;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin-bottom:10px;cursor:pointer}
-.appt .hr{font:500 22px/1 "NumJost","Cormorant Garamond",serif;min-width:54px;padding-top:2px}
+.appt .hr{font:500 22px/1 "NumJost","Syne",sans-serif;min-width:54px;padding-top:2px}
 .appt .bar{width:3px;border-radius:3px;background:var(--s)}
 .appt.l .bar{background:var(--l)}
 .appt b{display:block;font-weight:500}
@@ -56,7 +56,7 @@ u.pro{text-decoration:underline;text-decoration-color:rgba(94,140,118,.5);text-u
 .empty{color:var(--soft);text-align:center;padding:34px 10px;border:1px dashed var(--line);border-radius:20px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
-.stat b{display:block;font:500 28px/1 "NumJost","Cormorant Garamond",serif;color:var(--gold2)}
+.stat b{display:block;font:500 28px/1 "NumJost","Syne",sans-serif;color:var(--gold2)}
 .stat span{font-size:12px;color:var(--soft)}
 label{display:block;font:500 11px Jost;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:16px 0 7px}
 input,select{width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;outline:none}
@@ -78,7 +78,7 @@ select option{background:#EAECEB}
 .kv div{min-width:0;overflow-wrap:anywhere}
 .search{margin-bottom:14px}
 .cli{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:8px;cursor:pointer}
-.av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--card2);border:1px solid var(--line);font:500 19px "NumJost","Cormorant Garamond",serif;color:var(--gold2)}
+.av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--card2);border:1px solid var(--line);font:500 19px "NumJost","Syne",sans-serif;color:var(--gold2)}
 .cli b{display:block;font-weight:500}.cli span{font-size:12.5px;color:var(--soft)}
 .st{margin-left:auto;font-size:11px;border-radius:99px;padding:4px 10px;border:1px solid}
 .st.Ativa{color:#9be3b1;border-color:rgba(155,227,177,.4)}.st.Nova{color:var(--gold2);border-color:var(--line)}.st.Inativa{color:#ffb4a8;border-color:rgba(255,180,168,.4)}
@@ -89,7 +89,7 @@ select option{background:#EAECEB}
 .sheet .x{float:right;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer}
 .fh{display:flex;gap:14px;align-items:center;margin:4px 0 16px}
 .fh .av{width:56px;height:56px;font-size:24px}
-.fh h3{font:500 28px/1 "NumJost","Cormorant Garamond",serif}
+.fh h3{font:500 28px/1 "NumJost","Syne",sans-serif}
 .kv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
 .kv div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
 .kv small{display:block;font-size:11px;color:var(--soft);letter-spacing:.08em;text-transform:uppercase}
@@ -140,7 +140,7 @@ select#fc{margin-bottom:2px}
 .selx{margin:12px 0 0;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--card)}.selx small{display:block;color:var(--soft);font-size:12px;margin-bottom:8px}.selx span{display:inline-block;margin:0 6px 6px 0;padding:6px 10px;border-radius:99px;background:var(--gold2);color:#EDF3F0;font-size:13px;font-weight:600}.hint{color:var(--soft);font-size:12.5px;margin:10px 0 0}
 .appt .bar,.rem .bar{flex:none;width:4px;min-width:4px;border-radius:4px}
 .dmes{color:var(--gold2);border-color:var(--gold)}.dmes b{display:grid;place-items:center;height:26px}
-.mhd{display:flex;align-items:center;justify-content:space-between;margin:6px 0 12px}.mhd h2{margin:0}.mnav{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--gold2);font-size:22px;cursor:pointer}.mgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.mgrid small{text-align:center;font-size:11px;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}.md{position:relative;aspect-ratio:1;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--txt);padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;font-family:inherit}.md b{font:500 19px/1 "NumJost","Cormorant Garamond",serif}.md i{font-style:normal;font-size:11px;font-weight:600;color:#EDF3F0;background:var(--gold2);border-radius:99px;padding:1px 7px}.md u{text-decoration:none;font-size:9px;position:absolute;top:3px;right:4px}.md.off{opacity:.3}.md.hj{border-color:var(--gold)}.md.sel{background:var(--card2);outline:1px solid var(--gold2)}.mleg{color:var(--soft);font-size:13px;line-height:1.5;margin:12px 0}
+.mhd{display:flex;align-items:center;justify-content:space-between;margin:6px 0 12px}.mhd h2{margin:0}.mnav{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--gold2);font-size:22px;cursor:pointer}.mgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.mgrid small{text-align:center;font-size:11px;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}.md{position:relative;aspect-ratio:1;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--txt);padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;font-family:inherit}.md b{font:500 19px/1 "NumJost","Syne",sans-serif}.md i{font-style:normal;font-size:11px;font-weight:600;color:#EDF3F0;background:var(--gold2);border-radius:99px;padding:1px 7px}.md u{text-decoration:none;font-size:9px;position:absolute;top:3px;right:4px}.md.off{opacity:.3}.md.hj{border-color:var(--gold)}.md.sel{background:var(--card2);outline:1px solid var(--gold2)}.mleg{color:var(--soft);font-size:13px;line-height:1.5;margin:12px 0}
 .mens{display:inline-block;margin-left:8px;font-style:normal;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#EDF3F0;background:var(--gold2);padding:3px 7px;border-radius:99px;vertical-align:2px}
 .mbtn{width:100%;margin:4px 0 12px;padding:12px;border-radius:99px;border:1px dashed var(--line);background:transparent;color:var(--soft);font:600 14px Jost,sans-serif}.mbtn.on{border:1px solid var(--gold2);color:var(--gold2)}
 .blkbtn{width:100%;margin:0 0 12px;padding:12px;border-radius:16px;border:1px dashed var(--line);background:transparent;color:var(--soft);font:500 14px Jost,sans-serif}
@@ -167,15 +167,15 @@ nav.tb.n5{grid-template-columns:repeat(5,1fr)}nav.tb.n5 button{font-size:10.5px}
 .slg{margin:10px 2px 6px;font:500 11px Jost;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}.slg:first-child{margin-top:0}
 #sbox .days{overflow-x:auto;flex-wrap:nowrap}#sbox input[type=date]{color-scheme:dark}
 .sub{color:var(--soft);font-size:14px;margin:-4px 0 14px}
-.svgp{margin-bottom:22px}.svgp h3{display:flex;align-items:baseline;gap:8px;font:500 20px 'NumJost','Cormorant Garamond',serif;color:var(--gold2);margin:0 0 8px}.svgp h3 small{font:400 12px Jost;color:var(--soft)}
+.svgp{margin-bottom:22px}.svgp h3{display:flex;align-items:baseline;gap:8px;font:500 20px 'NumJost','Syne',sans-serif;color:var(--gold2);margin:0 0 8px}.svgp h3 small{font:400 12px Jost;color:var(--soft)}
 .svit{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 12px;margin-bottom:7px}
 .svtx{flex:1;min-width:0}.svtx b{display:block;font-weight:500}.svtx span{display:block;font-size:13px;color:var(--gold2)}.svtx small{display:block;font-size:12px;color:var(--soft);line-height:1.35;margin-top:2px}
 .pkg{font-style:normal;font-size:10px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);border-radius:99px;padding:1px 7px;color:var(--gold);margin-left:4px;vertical-align:2px}
 .svbt{display:flex;gap:5px;flex:none}.svbt button{background:none;border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:7px 9px;font:500 13px Jost,sans-serif;cursor:pointer}.svbt button:disabled{opacity:.25}
-.rcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}.rcard small{display:block;font:500 11px Jost;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}.rcard b{display:block;font:500 26px 'NumJost','Cormorant Garamond',serif;margin:4px 0 2px}.rcard span{font-size:13px;color:var(--soft)}
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}.rcard small{display:block;font:500 11px Jost;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}.rcard b{display:block;font:500 26px 'NumJost','Syne',sans-serif;margin:4px 0 2px}.rcard span{font-size:13px;color:var(--soft)}
 .rcard.big{margin-bottom:10px;background:linear-gradient(140deg,#E4EAE7,#EAECEB)}.rcard.big b{font-size:42px;color:var(--gold2)}
 .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
-.rh{font:500 19px 'NumJost','Cormorant Garamond',serif;color:var(--gold2);margin:22px 0 10px}
+.rh{font:500 19px 'NumJost','Syne',sans-serif;color:var(--gold2);margin:22px 0 10px}
 .rbar{margin-bottom:10px}.rbt{display:flex;justify-content:space-between;gap:10px;font-size:14px}.rbt b{font-weight:500;color:var(--gold2);white-space:nowrap}.rbg{height:7px;border-radius:9px;background:var(--card2);margin:5px 0 3px;overflow:hidden}.rbg i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#7FA593,#91C1AB)}.rbar small{font-size:12px;color:var(--soft)}
 
 /* 04/12/2026: início "Hoje" */
@@ -186,7 +186,7 @@ nav.tb.n5{grid-template-columns:repeat(5,1fr)}nav.tb.n5 button{font-size:10.5px}
 button.hjc{cursor:pointer}
 .hjc:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.55}
 .hjc small{display:block;font:500 10.5px Jost;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-.hjc b{display:block;font:500 34px/1.05 "NumJost","Cormorant Garamond",serif;color:var(--txt);margin:6px 0 4px;white-space:nowrap}
+.hjc b{display:block;font:500 34px/1.05 "NumJost","Syne",sans-serif;color:var(--txt);margin:6px 0 4px;white-space:nowrap}
 .hjc span{display:block;font-size:12.5px;color:var(--soft)}
 .hjbar{display:block;height:5px;border-radius:9px;background:var(--card2);margin:2px 0 6px;overflow:hidden}.hjbar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#7FA593,#91C1AB)}
 .hjn{background:radial-gradient(120% 140% at 100% 0%,#D4DFDA 0%,#E8EBEA 55%,#EEF0EF 100%);border:1px solid rgba(140,188,166,.35);border-radius:24px;padding:16px 18px 18px;margin-bottom:12px;box-shadow:0 14px 34px rgba(255,255,255,.35)}
@@ -194,20 +194,20 @@ button.hjc{cursor:pointer}
 .hjnh{display:flex;align-items:center;justify-content:space-between}
 .hjn small{font:500 10.5px Jost;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2)}
 .hjlk{background:none;border:0;color:var(--soft);font-size:14px;cursor:pointer}
-.hjnt{display:flex;align-items:baseline;gap:12px;margin:6px 0 2px}.hjnt b{font:400 54px/1 "NumJost","Cormorant Garamond",serif;color:var(--txt)}.hjnt span{font-size:13px;color:var(--gold2);border:1px solid var(--line);border-radius:99px;padding:3px 10px}.hjnt span.atr{color:#275C43;border-color:rgba(124,199,164,.4)}
-.hjn h3{font:500 24px/1.2 "NumJost","Cormorant Garamond",serif;margin:4px 0 2px}.hjn p{color:var(--soft);font-size:14px;margin:0}.hjn .hjul{margin-top:8px;font-size:13px;color:#4F635A}
+.hjnt{display:flex;align-items:baseline;gap:12px;margin:6px 0 2px}.hjnt b{font:400 54px/1 "NumJost","Syne",sans-serif;color:var(--txt)}.hjnt span{font-size:13px;color:var(--gold2);border:1px solid var(--line);border-radius:99px;padding:3px 10px}.hjnt span.atr{color:#275C43;border-color:rgba(124,199,164,.4)}
+.hjn h3{font:500 24px/1.2 "NumJost","Syne",sans-serif;margin:4px 0 2px}.hjn p{color:var(--soft);font-size:14px;margin:0}.hjn .hjul{margin-top:8px;font-size:13px;color:#4F635A}
 .hjn.none h3{margin-top:8px}
 .hjb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
 .hjb a,.hjb button{display:block;text-align:center;text-decoration:none;border-radius:99px;padding:11px 10px;font:500 14px Jost,sans-serif;cursor:pointer}
 .hjp{grid-column:1/-1;background:linear-gradient(135deg,#91C1AB,#5E8C76);color:#ECF1EE;border:0}
 .hjs{background:transparent;border:1px solid var(--line);color:var(--txt)}
 .hjbox{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 14px 12px;margin-bottom:12px}
-.hjbox h4{font:500 20px "NumJost","Cormorant Garamond",serif;color:var(--txt);margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.hjbox h4{font:500 20px "NumJost","Syne",sans-serif;color:var(--txt);margin:0 0 10px;display:flex;align-items:center;gap:8px}
 .hjbox h4 em{font:500 12px Jost;font-style:normal;background:rgba(94,140,118,.18);color:var(--gold2);border-radius:99px;padding:1px 8px}
 .hjps{display:flex;gap:12px;width:100%;text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:8px;cursor:pointer}
 .hjps i{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-size:18px;background:rgba(94,140,118,.14);color:var(--gold2)}
 .hjps b{display:block;font-weight:500;color:var(--gold2)}.hjps span{display:block;font-size:13px;color:var(--soft);margin:2px 0 4px}.hjps u{text-decoration:none;font-size:13px;color:var(--txt)}
-.hjlt{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}.hjlt h4{margin:0}.hjlt span{font-size:12.5px;color:var(--soft)}.hjlt em{font-style:normal;color:var(--gold2)}.hjlt span b{font:500 22px "NumJost","Cormorant Garamond",serif;color:var(--txt)}
+.hjlt{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}.hjlt h4{margin:0}.hjlt span{font-size:12.5px;color:var(--soft)}.hjlt em{font-style:normal;color:var(--gold2)}.hjlt span b{font:500 22px "NumJost","Syne",sans-serif;color:var(--txt)}
 .hjls{overflow-x:auto;margin:0 -14px;padding:0 14px;scrollbar-width:none}.hjls::-webkit-scrollbar{display:none}
 .hjli{position:relative;padding:30px 0 24px}
 .hjlrs{position:relative}
@@ -259,7 +259,7 @@ button.hjc{cursor:pointer}
 .rprow{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 12px;margin-bottom:7px;cursor:pointer}
 .rprow>em{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:500 13px Jost;font-style:normal;background:rgba(94,140,118,.14);color:var(--gold2)}
 .rprow>div:not(.rpv){flex:1;min-width:0}.rprow b{display:block;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rprow span{display:block;font-size:12.5px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rpv{text-align:right;flex:none}.rpv b{font:500 24px/1 "NumJost","Cormorant Garamond",serif;color:var(--gold2)}.rpv small{display:block;font-size:12px;color:var(--soft)}
+.rpv{text-align:right;flex:none}.rpv b{font:500 24px/1 "NumJost","Syne",sans-serif;color:var(--gold2)}.rpv small{display:block;font-size:12px;color:var(--soft)}
 .rpmais{width:100%;background:none;border:1px dashed var(--line);border-radius:14px;padding:11px;color:var(--gold2);font:500 14px Jost,sans-serif;cursor:pointer;margin-top:4px}
 .rpcol{display:flex;gap:6px;align-items:flex-end;height:140px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 10px 10px;overflow-x:auto;margin-bottom:6px}
 .rpcol>div{flex:1;min-width:30px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}
@@ -326,7 +326,7 @@ var F=window.fetch;window.fetch=function(u,o){u=String(u);if(u.indexOf('demo://'
 })();
 </script>
 <style>.dnote{margin:0 0 14px;padding:10px 14px;border-radius:14px;border:1px dashed var(--line);font-size:12.5px;line-height:1.45;color:var(--soft)}.dnote a{color:var(--gold2);font-weight:600;white-space:nowrap}</style>
-<style>:root{--bg:#F8F3EA;--card:#FFFDF8;--card2:#F1E8DA;--line:rgba(95,175,140,.25);--gold:#5FAF8C;--gold2:#3F8A69;--txt:#2F3B34;--soft:#5E6B63}
+<style>h1,h2{letter-spacing:-.03em!important}header h1{font-size:19px!important;white-space:nowrap}</style><style>:root{--bg:#F8F3EA;--card:#FFFDF8;--card2:#F1E8DA;--line:rgba(95,175,140,.25);--gold:#5FAF8C;--gold2:#3F8A69;--txt:#2F3B34;--soft:#5E6B63}
 html,body{background:#F8F3EA!important}</style></head>
 <body><div class="faixa-pro" role="note" style="position:relative;z-index:9999;background:#D7263D;color:#fff;text-align:center;padding:10px 16px;font:600 13px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;letter-spacing:.02em">🔒 <b style="font-weight:800;letter-spacing:.08em">ACESSO SÓ DO PROFISSIONAL</b><br><span style="font-weight:500;opacity:.95">As clientes não veem esta página: é aqui que o espaço gere as marcações.</span></div>
 <div id="root"></div>
