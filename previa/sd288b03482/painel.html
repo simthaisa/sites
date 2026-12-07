@@ -301,6 +301,19 @@ header .sino+.rf{margin-left:8px}
 .vlw{display:flex;align-items:center;gap:8px}.vlw input{flex:1}.vlw span{color:var(--soft);font-weight:600}
 .prev{background:rgba(212,175,106,.10);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px;color:var(--soft);margin:0 0 6px}.prev b{color:var(--txt)}
 .tlc{cursor:copy}
+
+/* pagamento por marcação (07/12/2026) */
+.pgf{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pgf button{padding:12px 8px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--txt);font:500 14px Jost,sans-serif;cursor:pointer}
+.pgf button.on{background:var(--gold);color:#1a1410;border-color:transparent;font-weight:600}
+.pgv{margin-top:8px}
+.pgr{font-size:12px;color:var(--soft);margin:6px 0 0}
+.pgw{margin-top:10px}
+.pgd{display:flex;flex-wrap:wrap;gap:6px}
+.pgd button{padding:9px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--txt);font:500 13px Jost,sans-serif;cursor:pointer}
+.pgd button.on{background:var(--gold);color:#1a1410;border-color:transparent;font-weight:600}
+.pgdt{margin-top:8px;width:100%}
+.pga{color:var(--gold2)}
 </style>
 </head>
 <body>
@@ -527,7 +540,7 @@ function relatorios(){rpIni();var D=rpDados(),t=today(),p,nav='';
  '<div class="rpchips" id="rptipo">'+RPT.map(function(r){return '<button data-v="'+r[0]+'" class="'+(RP.tipo===r[0]?'on':'')+'">'+r[1]+'</button>'}).join('')+'</div>'+
  '<div class="rpseg sm" id="rppro"><button data-v="" class="'+(!RP.pro?'on':'')+'">Centro todo</button><button data-v="Stela" class="'+(RP.pro==='Stela'?'on':'')+'">Stela</button><button data-v="Lurdes" class="'+(RP.pro==='Lurdes'?'on':'')+'">Lurdes</button></div>'+
  rpCorpo(D)+
- '<p class="hint">Valores pela tabela de preços de cada tratamento (o painel não regista pagamentos nem descontos). Uma sessão só conta como feita depois do ✓ no cartão.'+(d0?' Histórico desde '+d0.split('-').reverse().join('/')+(d0<'2026-12'?' (importado da Buk)':'')+'.':'')+'</p>'}
+ '<p class="hint">Valores pela tabela de preços de cada tratamento. O que as clientes pagaram de facto está em Financeiro. Uma sessão só conta como feita depois do ✓ no cartão.'+(d0?' Histórico desde '+d0.split('-').reverse().join('/')+(d0<'2026-12'?' (importado da Buk)':'')+'.':'')+'</p>'}
 function bindRp(){function seg(id,fn){R.querySelectorAll('#'+id+' button').forEach(function(b){b.onclick=function(){fn(b.dataset.v);RP.todos=false;render()}})}
  seg('rpper',function(v){RP.per=v});seg('rptipo',function(v){RP.tipo=v;var c=R.querySelector('#rptipo')});seg('rppro',function(v){RP.pro=v});seg('rpord',function(v){RP.ord=v});seg('rpdias',function(v){RP.dias=+v});
  R.querySelectorAll('.rpn').forEach(function(b){b.onclick=function(){var s=+b.dataset.m;if(RP.per==='m'){var p=RP.m.split('-'),d=new Date(+p[0],+p[1]-1+s,1,12);RP.m=ds(d).slice(0,7)}else RP.y=String(+RP.y+s);render()}});
@@ -744,9 +757,9 @@ function presSheet(o){var S=document.getElementById('sheet'),B=document.getEleme
  function draw(){B.innerHTML='<button class="x" aria-label="Fechar">✕</button><h3 style="margin:4px 0 2px">'+esc(o.n)+'</h3><p style="color:var(--soft);margin:0 0 4px">'+DOW[d.getDay()]+', '+d.getDate()+' de '+MON[d.getMonth()]+', às '+esc(o.h)+'</p>'+
  '<div class="pres"><button data-v="Realizada" class="ok'+(val==='Realizada'?' on':'')+'">✓ Sessão feita</button><button data-v="Faltou" class="no'+(val==='Faltou'?' on':'')+'">Faltou</button></div>'+
  '<label>Anotações da sessão</label><textarea id="pob" rows="3" placeholder="Ex.: Presso 4, zona tratada, como reagiu…">'+esc(o.ob||'')+'</textarea>'+
- '<button class="go" id="pgo">Guardar</button>'+(o.v?'<button class="go2" id="pclr" style="margin-top:10px">Tirar o ✓ / falta</button>':'')+'<div class="msg" id="pmsg"></div>';
- B.querySelectorAll('.pres button').forEach(function(x){x.onclick=function(){val=x.dataset.v;var ob=document.getElementById('pob').value;o.ob=ob;draw()}});
- function send(v,btn){var m=document.getElementById('pmsg');btn.disabled=true;btn.textContent='A guardar…';fetch(API,{method:'POST',body:JSON.stringify({acao:'presenca',pin:pin,id:o.i,date:o.d,h:o.h,name:o.n,valor:v,obs:document.getElementById('pob').value.trim().slice(0,300)})}).then(function(r){return r.json()}).then(function(j){if(j.ok){S.classList.remove('on');load(render)}else{btn.disabled=false;btn.textContent='Guardar';m.className='msg err';m.textContent='Não foi possível guardar.'}}).catch(function(){btn.disabled=false;btn.textContent='Guardar';m.className='msg err';m.textContent='Sem ligação. Tente de novo.'})}
+ pgForm(o,val)+'<button class="go" id="pgo">Guardar</button>'+(o.v?'<button class="go2" id="pclr" style="margin-top:10px">Tirar o ✓ / falta</button>':'')+'<div class="msg" id="pmsg"></div>';
+ B.querySelectorAll('.pres button').forEach(function(x){x.onclick=function(){val=x.dataset.v;var ob=document.getElementById('pob').value;o.ob=ob;draw()}});pgBind(o);
+ function send(v,btn){var m=document.getElementById('pmsg');btn.disabled=true;btn.textContent='A guardar…';fetch(API,{method:'POST',body:JSON.stringify({acao:'presenca',pin:pin,id:o.i,date:o.d,h:o.h,name:o.n,valor:v,obs:document.getElementById('pob').value.trim().slice(0,300)})}).then(function(r){return r.json()}).then(function(j){if(j.ok){pgSave(o,v,function(){S.classList.remove('on');load(render)},function(t){btn.disabled=false;btn.textContent='Guardar';m.className='msg err';m.textContent=t})}else{btn.disabled=false;btn.textContent='Guardar';m.className='msg err';m.textContent='Não foi possível guardar.'}}).catch(function(){btn.disabled=false;btn.textContent='Guardar';m.className='msg err';m.textContent='Sem ligação. Tente de novo.'})}
  document.getElementById('pgo').onclick=function(){if(!val){var m=document.getElementById('pmsg');m.className='msg err';m.textContent='Escolha "Sessão feita" ou "Faltou".';return}send(val,this)};
  var cl=document.getElementById('pclr');if(cl)cl.onclick=function(){send('',this)}}
  draw();S.classList.add('on');S.onclick=function(e){if(e.target===S||e.target.closest('.x'))S.classList.remove('on')}}
@@ -930,6 +943,65 @@ var _render=render;render=function(){_render();var b=document.getElementById('si
 /* procura novidades a cada 2 minutos, só com o painel aberto e à vista (só atualiza o sininho) */
 function nvPoll(){if(!pin||document.hidden||!document.getElementById('sino'))return;getJ(API+'?painel=1&pin='+encodeURIComponent(pin)).then(function(j){if(!j||!j.ok)return;var M=j.m||[],antes=+(document.querySelector('#sino i')||{}).textContent||0;var n=nvAtual(M.filter(function(x){return !canc(x)}),M.filter(canc));if(n>antes&&tab==='ag'&&!document.getElementById('sheet').classList.contains('on'))toast('🔔 '+(n-antes>1?(n-antes)+' novidades':'1 novidade')+' no sininho','Ver',nvAbrir,6000)}).catch(function(){})}
 setInterval(nvPoll,12e4);document.addEventListener('visibilitychange',function(){if(!document.hidden)nvPoll()});
+/* ===== Pagamento por marcação (07/12/2026, pedido da Thaisa para a Stela) =====
+   No ✓ da marcação (Sessão feita): forma (Dinheiro, Cartão, MB Way, Transferência), valor e o dia em que pagou
+   (Hoje, No dia da sessão ou Outro dia), para saber quem pagou com atraso.
+   Guardado na coluna T como "MB Way · 25 € · 07/12/2026 14:30 · Stela · pago a 07/12/2026" (servidor v24, ação 'pago').
+   Registo interno: NÃO é fatura. Só aparece dentro do ✓ (sem etiqueta no cartão nem na ficha) e no relatório Financeiro. */
+var PGF=['Dinheiro','Cartão','MB Way','Transferência'];
+function pgIso(s){var m=/(\d{2})\/(\d{2})\/(\d{4})/.exec(String(s||''));return m?m[3]+'-'+m[2]+'-'+m[1]:''}
+function pgP(x){var p=String((x&&x.pg)||'').split(' · ');if(PGF.indexOf(p[0])<0)return null;var v=String(p[1]||'').replace(/\s*€\s*$/,'');
+ return {f:p[0],v:v,n:parseFloat(v.replace(',','.'))||0,q:p[2]||'',por:p[3]||'',dia:pgIso(p[4])||pgIso(p[2])}}
+function pgDF(d){return d?d.split('-').reverse().join('/'):''}
+function pgAtr(x,p){p=p||pgP(x);if(!p||!p.dia||!x.d)return 0;return Math.max(0,Math.round((new Date(p.dia+'T12:00')-new Date(x.d+'T12:00'))/864e5))}
+function pgX(o){return (typeof data!=='undefined'?data:[]).find(function(y){return y.i&&y.i===o.i})||null}
+function pgVal0(x){var p=pgP(x);if(p)return p.v;var n=null;try{n=preco(x)}catch(e){}return n==null?'':String(n).replace('.',',')}/* preco(): o mesmo dos relatórios (valor combinado, preço da marcação, tabela ou preços da Buk) */
+function pgDias(o){var t=today(),D=[['Hoje',t]];if(o.d&&o.d<t)D.push(['No dia da sessão ('+pgDF(o.d).slice(0,5)+')',o.d]);return D}
+function pgForm(o,val){if(!o.i||val==='Faltou')return '';var x=pgX(o);if(!x)return '';var p=pgP(x),t=today();
+ if(o.pgF===undefined){o.pgF=p?p.f:'';o.pgV=pgVal0(x);o.pgD=p&&p.dia?p.dia:t;o.pg0=p?p.f+'|'+p.v+'|'+p.dia:'';o.pgO=''}
+ var D=pgDias(o),rap=D.some(function(d){return d[1]===o.pgD}),outro=o.pgO||!rap,atr=o.d&&o.pgD>o.d?Math.round((new Date(o.pgD+'T12:00')-new Date(o.d+'T12:00'))/864e5):0;
+ return '<label>Pagamento <span class="opt">(registo interno, não é fatura)</span></label><div class="pgf">'+PGF.map(function(f){return '<button type="button" data-f="'+f+'" class="'+(o.pgF===f?'on':'')+'">'+f+'</button>'}).join('')+'</div>'+
+ '<div class="vlw pgv"><input id="ppv" inputmode="decimal" maxlength="8" placeholder="Valor pago" value="'+esc(o.pgV||'')+'"><span>€</span></div>'+
+ '<div class="pgw"'+(o.pgF?'':' hidden')+'><label>Quando pagou</label><div class="pgd">'+D.map(function(d){return '<button type="button" data-d="'+d[1]+'" class="'+(!outro&&o.pgD===d[1]?'on':'')+'">'+d[0]+'</button>'}).join('')+'<button type="button" data-d="" class="'+(outro?'on':'')+'">Outro dia</button></div>'+
+ (outro?'<input type="date" id="ppd" class="pgdt" max="'+t+'" value="'+esc(o.pgD)+'">':'')+
+ (atr>0?'<p class="pgr pga">Pago '+atr+' dia'+(atr==1?'':'s')+' depois da sessão.</p>':'')+'</div>'+
+ (p?'<p class="pgr">Registado a '+esc(p.q)+(p.por?' por '+esc(p.por):'')+'. Para apagar, toque de novo em '+esc(p.f)+' e guarde.</p>':'')}
+function pgBind(o){var B=document.getElementById('sbox');
+ function redraw(){var w=B.querySelector('.pgw');if(!w)return;var tmp=document.createElement('div');tmp.innerHTML=pgForm(o,'');var nw=tmp.querySelector('.pgw');if(nw){w.replaceWith(nw);pgBindD(o)}}
+ B.querySelectorAll('.pgf button').forEach(function(b){b.onclick=function(){o.pgF=o.pgF===b.dataset.f?'':b.dataset.f;B.querySelectorAll('.pgf button').forEach(function(z){z.classList.toggle('on',z.dataset.f===o.pgF)});redraw()}});
+ var i=document.getElementById('ppv');if(i)i.oninput=function(){o.pgV=i.value};pgBindD(o);
+ function pgBindD(o){B.querySelectorAll('.pgd button').forEach(function(b){b.onclick=function(){if(b.dataset.d){o.pgD=b.dataset.d;o.pgO=''}else o.pgO='1';redraw()}});var d=document.getElementById('ppd');if(d)d.onchange=function(){if(d.value&&d.value<=today()){o.pgD=d.value;o.pgO=pgDias(o).some(function(z){return z[1]===d.value})?'':'1';redraw()}}}}
+function pgSave(o,val,ok,err){if(!o.i||o.pgF===undefined||val==='Faltou')return ok();var f=o.pgF,v=String(o.pgV||'').trim().replace(/\s*€$/,''),dia=o.pgD||today();
+ if(f?(f+'|'+v+'|'+dia)===o.pg0:!o.pg0)return ok();
+ if(f&&!(parseFloat(v.replace(',','.'))>=0))return err('Escreva o valor pago.');
+ if(f&&dia>today())return err('O dia do pagamento não pode ser depois de hoje.');
+ fetch(API,{method:'POST',body:JSON.stringify({acao:'pago',pin:pin,id:o.i,name:o.n,date:o.d,h:o.h,forma:f,valor:v,dia:dia})}).then(function(r){return r.json()}).then(function(j){if(j.ok)ok();else err(j.err==='valor'?'O valor não é válido.':j.err==='dia'?'O dia do pagamento não é válido.':'A sessão ficou guardada, mas o pagamento não.')}).catch(function(){err('Sem ligação. O pagamento não ficou guardado.')})}
+/* ===== Relatório Financeiro (07/12/2026, pedido da Thaisa para a Stela) =====
+   A partir dos pagamentos registados no ✓ (pagamento.js): faturação geral (o que entrou, pelo dia em que a cliente pagou),
+   formas de pagamento, por profissional, mês a mês, pagos com atraso e sessões feitas ainda por pagar. Registo interno, não é fatura. */
+var PG0='2026-12-07'; /* dia em que o registo de pagamentos começou: sessões antes disto não entram em "Por pagar" */
+RPT.splice(1,0,['fin','Financeiro']);
+function pgFin(D){var t=today(),f=pgDF,P=[],h='';
+ data.forEach(function(x){var p=pgP(x);if(!p||naoCli(x)||!rpProOk(x)||!p.dia||!rpIn(p.dia))return;P.push({x:x,p:p,a:pgAtr(x,p)})});
+ P.sort(function(a,b){return (a.p.dia+a.x.h)<(b.p.dia+b.x.h)?-1:1});
+ var tot=0,F={},PR={},M={},A=[],ta=0;P.forEach(function(o){var v=o.p.n;tot+=v;(F[o.p.f]=F[o.p.f]||{n:0,v:0}).n++;F[o.p.f].v+=v;var pn=o.x.p||'—';(PR[pn]=PR[pn]||{n:0,v:0}).n++;PR[pn].v+=v;var mk=o.p.dia.slice(0,7);(M[mk]=M[mk]||{n:0,v:0}).n++;M[mk].v+=v;if(o.a>0){A.push(o);ta+=v}});
+ var NP=D.fe.filter(function(x){return x.d>=PG0&&!pgP(x)}).map(function(x){var e=null;try{e=preco(x)}catch(_){}return {x:x,e:e,dd:Math.round((new Date(t+'T12:00')-new Date(x.d+'T12:00'))/864e5)}}).sort(function(a,b){return a.x.d<b.x.d?-1:1}),tnp=NP.reduce(function(s,o){return s+(o.e||0)},0);
+ var MK=Object.keys(M).sort(),fk=Object.keys(F).sort(function(a,b){return F[b].v-F[a].v})[0];
+ h='<div class="rcard big"><small>Faturação geral (o que entrou)</small><b>'+eur(tot)+'</b><span>'+P.length+' pagamento'+(P.length==1?'':'s')+(P.length?' · média '+eur(tot/P.length)+(fk?' · mais usado: '+esc(fk):''):'')+'</span></div>'+
+ '<div class="rgrid"><div class="rcard"><small>Sessões feitas</small><b>'+D.fe.length+'</b><span>'+eur(D.sf.v)+' pela tabela</span></div>'+
+ '<div class="rcard"><small>Pagos com atraso</small><b>'+A.length+'</b><span>'+eur(ta)+' pagos depois do dia da sessão</span></div>'+
+ '<div class="rcard"><small>Por pagar</small><b>'+NP.length+'</b><span>'+(NP.length?'cerca de '+eur(tnp)+' · sessões feitas sem pagamento':'nenhuma sessão feita sem pagamento')+'</span></div></div>'+
+ (MK.length>1?'<h3 class="rh">Mês a mês</h3>'+rpCol(MK.map(function(k){return {k:k,n:M[k].v,v:M[k].v}}),Math.max.apply(null,MK.map(function(k){return M[k].v})),function(a){return MON[+a.k.slice(5,7)-1]},function(a){return Math.round(a.v)+'€'}):'')+
+ (P.length?'<h3 class="rh">Como as clientes pagaram</h3>'+barras(F,tot).replace(/sess(ão|ões)/g,function(m){return m==='sessão'?'pagamento':'pagamentos'})+(RP.pro?'':'<h3 class="rh">Por profissional</h3>'+barras(PR,tot).replace(/sess(ão|ões)/g,function(m){return m==='sessão'?'pagamento':'pagamentos'})):'<div class="empty">Ainda sem pagamentos registados neste período.</div>')+
+ (NP.length?'<h3 class="rh">Por pagar</h3>'+rpLista(NP,function(o){var x=o.x;return '<div class="rprow" data-c="'+esc(ckey(x.c,x.t))+'"><div><b>'+esc(String(x.c).trim())+'</b><span>'+f(x.d)+' · '+esc(svN(x.s))+' · há '+o.dd+' dia'+(o.dd==1?'':'s')+'</span></div><div class="rpv"><b>'+(o.e!=null?eur(o.e):'—')+'</b><small>'+esc(x.p||'')+'</small></div></div>'}):'')+
+ (A.length?'<h3 class="rh">Pagos com atraso</h3>'+rpLista(A.slice().reverse(),function(o){var x=o.x;return '<div class="rprow" data-c="'+esc(ckey(x.c,x.t))+'"><div><b>'+esc(String(x.c).trim())+'</b><span>sessão '+f(x.d)+' · pago '+f(o.p.dia)+' · '+esc(o.p.f)+'</span></div><div class="rpv"><b>'+eur(o.p.n)+'</b><small>'+o.a+' dia'+(o.a==1?'':'s')+' depois</small></div></div>'}):'')+
+ '<p class="hint">A faturação conta cada pagamento no dia em que a cliente pagou (pode ser depois da sessão). "Por pagar" mostra as sessões com ✓ desde '+f(PG0)+' sem pagamento registado. Registo interno, não é fatura.</p>';
+ RPX=[['Dia do pagamento','Dia da sessão','Cliente','Telemóvel','Tratamento','Profissional','Forma','Valor (€)','Dias de atraso','Registado por']].concat(P.map(function(o){var x=o.x;return [f(o.p.dia),f(x.d),String(x.c).trim(),x.t||'',svN(x.s),x.p||'',o.p.f,o.p.n,o.a,o.p.por]}));
+ RPX.push([]);RPX.push(['','','','','','','Total recebido',tot]);
+ Object.keys(F).forEach(function(k){RPX.push(['','','','','','',k,F[k].v])});
+ if(NP.length){RPX.push([]);RPX.push(['Por pagar']);RPX.push(['Dia da sessão','Cliente','Telemóvel','Tratamento','Profissional','Valor pela tabela (€)','Dias desde a sessão']);NP.forEach(function(o){var x=o.x;RPX.push([f(x.d),String(x.c).trim(),x.t||'',svN(x.s),x.p||'',o.e==null?'':o.e,o.dd])})}
+ return h}
+var _rpCorpoFin=rpCorpo;rpCorpo=function(D){return RP.tipo==='fin'?pgFin(D):_rpCorpoFin(D)};
 if(pin)load(render);else pinScreen();
 var LAST=Date.now();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'){if(pin&&Date.now()-LAST>3*60*1000&&!document.getElementById('sheet').classList.contains('on')){var y=scrollY;load(function(){render();scrollTo(0,y)})}LAST=Date.now()}else LAST=Date.now()});
 })();
