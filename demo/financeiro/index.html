@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Gestão financeira · Demonstração</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF6F0;--card:#FFFFFF;--card2:#F4EDE3;--line:rgba(154,119,64,.22);--gold:#A8803F;--gold2:#8C6A33;--txt:#2B2420;--soft:#7A6C5E;
+--ok:#2F8A56;--ok-bg:rgba(47,138,86,.10);--wait:#B0731C;--wait-bg:rgba(176,115,28,.10);--late:#C04A34;--late-bg:rgba(192,74,52,.09);color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{background:#EFE8DD;color:var(--txt);font:400 15px/1.45 'Jost',system-ui,sans-serif;-webkit-font-smoothing:antialiased;display:flex;justify-content:center}
+.app{width:100%;max-width:430px;min-height:100vh;background:var(--bg);position:relative;display:flex;flex-direction:column;box-shadow:0 0 40px rgba(80,60,30,.08)}
+.n{font-family:'Jost',sans-serif;font-variant-numeric:tabular-nums}
+.demo{background:#8C6A33;color:#FFFFFF;font-weight:600;text-align:center;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:6px}
+header{padding:18px 20px 6px;position:relative}
+.toag{position:absolute;top:16px;right:16px;display:flex;align-items:center;gap:6px;padding:8px 13px;border-radius:99px;border:1px solid var(--gold);color:var(--gold2);text-decoration:none;font:500 13px Jost,sans-serif;background:var(--card)}
+.toag svg{width:16px;height:16px}
+#quem{padding-right:128px;min-height:34px;display:flex;align-items:center}
+.lk{font:500 13px Jost,sans-serif;color:var(--gold2);text-decoration:none;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+h1{font:500 32px/1.05 'Cormorant Garamond',serif;color:var(--gold2);margin-top:4px}
+.dt{color:var(--soft);font-size:14px;margin-top:2px}
+main{flex:1;padding:8px 16px 110px}
+section{display:none}section.on{display:block}
+h2{font:500 24px/1.2 'Cormorant Garamond',serif;color:var(--gold2);margin:18px 4px 10px;display:flex;align-items:center;justify-content:space-between}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:10px;box-shadow:0 6px 20px rgba(80,60,30,.06)}
+.big{font:500 34px/1 'Jost',sans-serif;margin:6px 0 4px}
+.lbl{font-size:13px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.mini b{display:block;font:500 19px/1.2 'Jost',sans-serif;margin-top:2px}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .t{font-weight:500}
+.row .s{font-size:13px;color:var(--soft)}
+.row .v{margin-left:auto;text-align:right;white-space:nowrap}
+.hr{font:500 14px 'Jost',sans-serif;color:var(--gold);min-width:44px}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;padding:2px 8px;border-radius:99px;background:var(--card2);color:var(--soft)}
+.tag.ok{background:var(--ok-bg);color:var(--ok)}.tag.wait{background:var(--wait-bg);color:var(--wait)}.tag.late{background:var(--late-bg);color:var(--late)}
+.btn{border:0;border-radius:99px;padding:12px 18px;font:600 14px 'Jost',sans-serif;cursor:pointer;background:#8C6A33;color:#FFFFFF}
+.btn.w{width:100%;margin-top:10px}
+.btn.lt{background:transparent;border:1px solid var(--line);color:var(--gold)}
+.sm{padding:8px 10px;font-size:12.5px;white-space:nowrap}
+.ico{width:34px;height:34px;border-radius:99px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--gold)}
+.ico svg{width:17px;height:17px}
+input,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card2);font:400 15px 'Jost',sans-serif;color:var(--txt)}
+.diff{margin-top:10px;padding:10px 12px;border-radius:12px;font-size:14px}
+.bar{height:8px;border-radius:99px;background:var(--card2);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#C9A46A,#8C6A33)}
+.seg{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.seg button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 14px;font:500 13px 'Jost';color:var(--soft);cursor:pointer}
+.seg button.on{background:var(--gold2);color:#FFFFFF;border-color:var(--gold2)}
+nav{position:fixed;bottom:0;width:100%;max-width:430px;background:rgba(255,253,249,.97);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);padding:6px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font:500 10.5px 'Jost';color:var(--soft);cursor:pointer;padding:4px 0}
+nav svg{width:21px;height:21px}
+nav button.on{color:var(--gold2)}
+.chat{display:flex;flex-direction:column;gap:8px}
+.m{max-width:85%;padding:10px 14px;border-radius:18px;font-size:14.5px;line-height:1.45}
+.m.bot{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px;align-self:flex-start}
+.m.eu{background:var(--gold2);color:#FFFFFF;border-bottom-right-radius:6px;align-self:flex-end}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}
+.chips button{border:1px solid var(--gold);background:transparent;color:var(--gold2);border-radius:99px;padding:8px 13px;font:500 13.5px 'Jost';cursor:pointer}
+.chips .inl{display:flex;gap:6px;width:100%}
+.chips .inl input{flex:1;padding:9px 12px}
+.ov{position:fixed;inset:0;background:rgba(43,36,32,.35);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.ov.on{display:flex}
+.sheet{background:var(--card);border-top:1px solid var(--line);width:100%;max-width:430px;border-radius:24px 24px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom))}
+.sheet h3{font:400 21px 'Cormorant Garamond',serif;margin-bottom:6px}
+.sheet p{color:var(--soft);font-size:14px;margin-bottom:12px}
+.sheet label{display:block;font-size:13px;color:var(--soft);margin:10px 0 4px}
+.wa{background:#E9F5EC;border-radius:14px;padding:12px 14px;font-size:14px;color:#1F4A30;margin-bottom:12px;white-space:pre-line}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(20px);background:var(--txt);color:#FFFFFF;padding:10px 16px;border-radius:99px;font-size:13.5px;opacity:0;transition:.25s;z-index:10;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.gate{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;align-items:center;justify-content:center;padding:30px}
+.gate .box{max-width:340px;text-align:center}
+.gate .lock{width:58px;height:58px;border-radius:99px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;margin:0 auto 16px;color:var(--gold)}
+.gate h1{font-size:34px}
+.gate p{color:var(--soft);margin:8px 0 20px;font-size:14.5px}
+.prof{background:var(--ok-bg);color:var(--ok);font-size:13px;border-radius:12px;padding:8px 12px;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="demo">Demonstração · dados fictícios</div>
+<header>
+  <a class="toag" id="toag" href="../painel/" title="Ir para as marcações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M4 10h16M8 14h3M8 17h6"/></svg>Marcações</a>
+  <div class="eyebrow" id="quem">Área do dono · Gestão financeira</div>
+  <h1 id="tt">Caixa de hoje</h1>
+  <div class="dt" id="hoje"></div>
+</header>
+<main>
+
+<section id="s-hoje" class="on">
+  <h2 style="margin-top:4px">Por cobrar <a class="lk" href="../painel/">Ver na agenda →</a></h2>
+  <div class="card" id="h-pend"></div>
+  <div class="card">
+    <div class="lbl">Entrou hoje</div>
+    <div class="big n" id="h-total"></div>
+    <div class="lbl" id="h-qtd"></div>
+  </div>
+  <div class="grid" id="h-formas"></div>
+  <div class="card" id="h-tax"></div>
+  <h2>Cobranças do dia</h2>
+  <div class="card" id="h-lista"></div>
+  <h2>Fecho da caixa</h2>
+  <div class="card">
+    <div class="row"><div><div class="t">Fundo de troco</div><div class="s">Contado na abertura, às 09:00</div></div><div class="v n" id="f-ab"></div></div>
+    <div class="row"><div><div class="t">Recebido em dinheiro</div></div><div class="v n" id="f-din"></div></div>
+    <div class="row"><div><div class="t">Deve haver na gaveta</div></div><div class="v n" style="font-weight:600" id="f-esp"></div></div>
+    <label class="lbl" style="display:block;margin:12px 0 4px">Quanto contou na gaveta?</label>
+    <input type="number" inputmode="decimal" step="0.01" id="f-cont" placeholder="Ex.: 101,00">
+    <div id="f-diff"></div>
+    <button class="btn w" onclick="fecharCaixa()">Fechar a caixa</button>
+  </div>
+</section>
+
+<section id="s-contas">
+  <div class="grid">
+    <div class="mini"><span class="lbl">Por pagar este mês</span><b class="n" id="c-pagar"></b></div>
+    <div class="mini"><span class="lbl">Já pago</span><b class="n" id="c-pago"></b></div>
+  </div>
+  <div style="display:flex;gap:8px;margin:0 0 6px"><button class="btn" style="flex:2" onclick="abrir('ov-conta')">+ Lançar conta</button><button class="btn lt" style="flex:1" onclick="abrirTx()">Taxas e IVA</button></div>
+  <button class="btn lt w" style="margin:0 0 6px" onclick="irConciliar()">Conciliar o extrato do banco</button>
+  <h2>A vencer</h2>
+  <div class="card" id="c-abertas"></div>
+  <h2>Mais à frente</h2>
+  <div class="lbl" style="margin:-4px 4px 8px">Contas que não são todos os meses: trimestrais e anuais.</div>
+  <div class="card" id="c-futuras"></div>
+  <h2>Pagas</h2>
+  <div class="card" id="c-pagas"></div>
+</section>
+
+<section id="s-com">
+  <div class="seg" id="ver-como">
+    <button class="on" onclick="verComo(null,this)">Visão do dono</button>
+    <button onclick="verComo('Joana',this)">Entrar como Joana</button>
+  </div>
+  <div id="com-aviso"></div>
+  <div class="card" id="com-tot"></div>
+  <div id="com-lista"></div>
+</section>
+
+<section id="s-rec">
+  <div class="card">
+    <div class="lbl">Clientes a dever</div>
+    <div class="big n" id="r-total"></div>
+    <div class="lbl" id="r-qtd"></div>
+  </div>
+  <div id="r-lista"></div>
+</section>
+
+<section id="s-mes">
+  <div class="seg" id="per">
+    <button class="on" data-p="mes">Este mês</button>
+    <button data-p="passado">Mês passado</button>
+    <button data-p="ano">Este ano</button>
+    <button data-p="datas">Escolher datas</button>
+  </div>
+  <div id="per-datas" style="display:none;gap:8px;margin-bottom:10px"><input type="date" id="pd1" value="2026-11-15"><input type="date" id="pd2" value="2026-12-08"></div>
+  <h2 style="margin-top:6px"><span id="m-tit">Dezembro</span> <button class="ico" title="Tirar relatório" onclick="abrir('ov-exp')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></button></h2>
+  <div class="card">
+    <div class="lbl" id="m-lbl">Lucro do mês até hoje</div>
+    <div class="big n" id="m-lucro"></div>
+    <div><span class="tag ok" id="m-comp"></span></div>
+  </div>
+  <div class="card" id="m-contas"></div>
+  <div class="grid">
+    <div class="mini"><span class="lbl">Valor médio por cliente</span><b class="n">31,40 €</b></div>
+    <div class="mini"><span class="lbl">Atendimentos</span><b class="n" id="m-at">114</b></div>
+  </div>
+  <h2>Pela agenda</h2>
+  <div class="card" id="m-agenda"></div>
+  <h2>Guardar para impostos</h2>
+  <div class="card" id="m-iva"></div>
+  <h2>Entradas por forma de pagamento</h2>
+  <div class="card" id="m-formas"></div>
+  <h2>Entradas por profissional</h2>
+  <div class="card" id="m-prof"></div>
+  <h2>Para onde foi o dinheiro</h2>
+  <div class="card" id="m-cat"></div>
+  <h2>Compras por fornecedor</h2>
+  <div class="card" id="m-forn"></div>
+  <div id="m-sem-box"><h2>Entradas por semana</h2>
+  <div class="card" id="m-sem"></div></div>
+  <button class="btn w" onclick="abrir('ov-exp')">Tirar relatório</button>
+</section>
+
+<section id="s-chat">
+  <div class="chat" id="chat"></div>
+</section>
+</main>
+
+<nav id="nav">
+  <button class="on" data-s="hoje" data-t="Caixa de hoje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h3"/></svg>Caixa</button>
+  <button data-s="contas" data-t="Contas a pagar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Contas</button>
+  <button data-s="com" data-t="Comissões"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8M16 6.5a3 3 0 010 5.6M18 14.6c1.4.7 2.3 2.2 2.6 4.4"/></svg>Comissões</button>
+  <button data-s="rec" data-t="A receber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v4.8l3 1.8"/></svg>A receber</button>
+  <button data-s="mes" data-t="Relatórios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>Relatórios</button>
+  <button data-s="chat" data-t="Assistente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 01-11.6 7.1L4 20l1-4A8 8 0 1120 12z"/></svg>Assistente</button>
+</nav>
+</div>
+
+<div class="gate" id="gate">
+  <div class="box">
+    <div class="lock"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
+    <div class="eyebrow">Acesso só do dono</div>
+    <h1>Gestão financeira</h1>
+    <p>Ligada à agenda: cada marcação cobrada entra na caixa e na comissão. Na versão real, abre com um código só do dono; a equipa vê apenas a sua comissão.</p>
+    <button class="btn w" onclick="document.getElementById('gate').style.display='none'">Entrar na demonstração</button>
+  </div>
+</div>
+
+<div class="ov" id="ov-conta" onclick="if(event.target===this)fechar(this.id)">
+  <div class="sheet">
+    <h3>Lançar conta</h3>
+    <label>O que é</label>
+    <select id="n-cat" onchange="$('n-fbox').style.display=this.value==='Fornecedor de produtos'?'block':'none';$('n-dbox').style.display=this.value==='Fornecedor de produtos'?'none':'block'"><option>Renda</option><option>Luz</option><option>Água</option><option>Fornecedor de produtos</option><option>Contabilista</option><option>Internet e telefone</option><option>Imposto</option><option>Taxa ou licença</option><option>Seguro</option><option>Outra</option></select>
+    <div id="n-fbox" style="display:none">
+      <label>Fornecedor</label><input id="n-forn" list="lforn" placeholder="Ex.: Distribuidora Cabelo Norte"><datalist id="lforn"></datalist>
+      <label>O que forneceu</label><input id="n-item" placeholder="Ex.: 12 tintas e 2 L de oxidante">
+    </div>
+    <div id="n-dbox"><label>Descrição (opcional)</label><input id="n-desc" placeholder="Ex.: Fatura de dezembro"></div>
+    <label>Valor (€)</label><input id="n-val" type="number" inputmode="decimal" step="0.01" placeholder="0,00">
+    <label>Dia de pagar</label><input id="n-dia" type="date" value="2026-12-22">
+    <label>Repete</label><select id="n-rep"><option value="0">Só esta vez</option><option value="1">Todos os meses</option><option value="3">De 3 em 3 meses (ex.: IVA trimestral)</option><option value="12">Uma vez por ano (ex.: seguro, taxa da câmara)</option></select>
+    <button class="btn w" onclick="guardarConta()">Guardar</button>
+  </div>
+</div>
+
+<div class="ov" id="ov-com" onclick="if(event.target===this)fechar(this.id)">
+  <div class="sheet" style="max-height:90vh;overflow:auto">
+    <h3 id="ec-tit">Ajustar comissão</h3>
+    <p>Só o dono pode mudar. A profissional vê a nova percentagem quando entra.</p>
+    <div class="grid" style="margin:0">
+      <div><label>Serviços (%)</label><input id="ec-ps" type="number" min="0" max="100" step="0.5"></div>
+      <div><label>Produtos (%)</label><input id="ec-pp" type="number" min="0" max="100" step="0.5"></div>
+    </div>
+    <label>Serviço com percentagem diferente (opcional)</label>
+    <div id="ec-ex"></div>
+    <div style="display:flex;gap:6px;margin-top:6px"><select id="ec-sv" style="flex:2"></select><input id="ec-svp" type="number" placeholder="%" style="flex:1"><button class="btn sm" onclick="addEx()">+</button></div>
+    <label>A partir de quando?</label>
+    <div class="seg" id="ec-qd"><button class="on" data-q="ja">A partir de hoje</button><button data-q="jan">A partir de 1 de janeiro</button></div>
+    <div class="lbl" style="margin-top:2px">Os meses anteriores e o que já foi feito até ontem não mudam: cada serviço guarda a percentagem do dia em que foi feito.</div>
+    <div class="lbl" id="ec-prev" style="margin-top:4px"></div>
+    <button class="btn w" onclick="guardarCom()">Guardar</button>
+    <button class="btn w lt" onclick="fechar('ov-com')">Cancelar</button>
+  </div>
+</div>
+<div class="ov" id="ov-tx" onclick="if(event.target===this)fechar(this.id)">
+  <div class="sheet">
+    <h3>Taxas e IVA</h3>
+    <p>O sistema desconta estas taxas sozinho em cada cobrança, sem ser preciso lançar todos os meses.</p>
+    <div class="grid" style="margin:0">
+      <div><label>Taxa do cartão (%)</label><input id="tx-c" type="number" step="0.05"></div>
+      <div><label>Taxa do MB Way (%)</label><input id="tx-m" type="number" step="0.05"></div>
+    </div>
+    <label>IVA incluído nos preços (%)</label><input id="tx-i" type="number" step="1">
+    <p style="margin-top:10px">Impostos com data (IVA trimestral, Segurança Social, IRS) lançam-se em Contas, com a repetição certa.</p>
+    <button class="btn w" onclick="guardarTx()">Guardar</button>
+  </div>
+</div>
+<div class="ov" id="ov-cob" onclick="if(event.target===this)fechar(this.id)">
+  <div class="sheet" style="max-height:90vh;overflow:auto">
+    <h3 id="cb-tit">Cobrar</h3>
+    <p id="cb-sub"></p>
+    <div id="cb-linhas"></div>
+    <div style="display:flex;gap:6px;margin-top:8px"><select id="cb-prod" style="flex:2"></select><button class="btn lt sm" onclick="addProd()">+ Produto</button></div>
+    <label>Forma de pagamento</label>
+    <div class="seg" id="cb-forma"><button class="on">Cartão</button><button>MB Way</button><button>Dinheiro</button><button>Transferência</button><button>Fica a dever</button></div>
+    <div class="row" style="border-top:1px solid var(--line);margin-top:6px"><div class="t" style="font-size:17px">Total</div><div class="v n" style="font-size:22px;font-weight:500" id="cb-total"></div></div>
+    <div class="lbl" id="cb-com"></div>
+    <button class="btn w" onclick="cobrar()">Cobrar</button>
+    <button class="btn w lt" onclick="fechar('ov-cob')">Cancelar</button>
+  </div>
+</div>
+<div class="ov" id="ov-wa" onclick="if(event.target===this)fechar(this.id)">
+  <div class="sheet">
+    <h3>Lembrar no WhatsApp</h3>
+    <p>A mensagem abre no WhatsApp já escrita. É só tocar em enviar.</p>
+    <div class="wa" id="wa-txt"></div>
+    <button class="btn w" onclick="fechar('ov-wa');toast('Na versão real, abre o WhatsApp com a mensagem')">Abrir no WhatsApp</button>
+  </div>
+</div>
+
+<div class="ov" id="ov-exp" onclick="if(event.target===this)fechar(this.id)">
+  <div class="sheet" style="max-height:88vh;overflow:auto">
+    <h3>Tirar relatório</h3>
+    <p id="x-per"></p>
+    <div id="x-itens"></div>
+    <label>Formato</label>
+    <div class="seg" id="x-fmt"><button class="on">Excel</button><button>PDF</button></div>
+    <button class="btn w" onclick="pedirExp()">Tirar relatório</button>
+    <button class="btn w lt" onclick="fechar('ov-exp')">Cancelar</button>
+  </div>
+</div>
+<div class="ov" id="ov-conf" onclick="if(event.target===this)fechar(this.id)">
+  <div class="sheet">
+    <h3>Deseja exportar com os itens selecionados?</h3>
+    <p id="c-res"></p>
+    <button class="btn w" onclick="fechar('ov-conf');toast('Relatório exportado (demonstração)')">Sim, exportar</button>
+    <button class="btn w lt" onclick="fechar('ov-conf');abrir('ov-exp')">Voltar</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const eur=v=>{const s=Math.abs(v).toFixed(2).split('.');return (v<0?'−':'')+s[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ')+','+s[1]+' €'};
+const DIAS=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const HOJE=new Date(2026,11,8);
+const d2=n=>String(n).padStart(2,'0');
+const naNo=d=>(d.getDay()===0||d.getDay()===6?'no ':'na ');
+const ext=d=>DIAS[d.getDay()]+', dia '+d2(d.getDate())+'/'+d2(d.getMonth()+1);
+const dt=s=>{const p=s.split('-').map(Number);return new Date(p[0],p[1]-1,p[2])};
+const diasAte=d=>Math.round((d-HOJE)/864e5);
+const $=id=>document.getElementById(id);
+$('hoje').textContent=DIAS[HOJE.getDay()][0].toUpperCase()+DIAS[HOJE.getDay()].slice(1)+', '+HOJE.getDate()+' de '+MESES[HOJE.getMonth()];
+
+const COBR=[
+ {h:'09:30',c:'Marta S.',s:'Corte e brushing',p:'Sofia',v:28,f:'MB Way'},
+ {h:'10:30',c:'Ana R.',s:'Coloração',p:'Joana',v:55,f:'Cartão'},
+ {h:'11:45',c:'Rita P.',s:'Manicure gel',p:'Inês',v:22,f:'Dinheiro'},
+ {h:'12:10',c:'Rita P.',s:'Champô reparador (produto)',p:'Inês',v:14,f:'Dinheiro'},
+ {h:'14:00',c:'Carla M.',s:'Madeixas',p:'Joana',v:75,f:'Cartão'},
+ {h:'15:30',c:'Rui F.',s:'Corte homem',p:'Sofia',v:15,f:'Dinheiro'},
+ {h:'16:00',c:'Teresa L.',s:'Brushing',p:'Sofia',v:18,f:'Dívida'},
+ {h:'17:15',c:'Sara C.',s:'Pedicure',p:'Inês',v:25,f:'Transferência'}
+];
+const ABERT=50;
+let PEND=[
+ {h:'17:45',c:'Beatriz N.',sv:[['Coloração',45],['Corte',18]],p:'Joana',st:'Em atendimento'},
+ {h:'18:30',c:'Helena V.',sv:[['Manicure gel',22]],p:'Inês',st:'Marcada'},
+ {h:'19:00',c:'Duarte A.',sv:[['Corte homem',15]],p:'Sofia',st:'Marcada'}
+];
+const PRODS=[['Champô reparador',14],['Máscara de hidratação',18],['Laca',9.5],['Óleo para cutículas',8]];
+let FALTAS={n:3,v:96};
+let CB=null;
+let CONTAS=[
+ {id:1,cat:'Renda',d:'Loja · dezembro',v:800,dia:'2026-12-10',rep:1,pago:0},
+ {id:2,cat:'Luz',d:'',v:87.4,dia:'2026-12-12',rep:1,pago:0},
+ {id:3,cat:'Fornecedor de produtos',forn:'Distribuidora Cabelo Norte',item:'Tintas de coloração (24) e oxidante (6 L)',v:312,dia:'2026-12-15',rep:0,pago:0},
+ {id:4,cat:'Água',d:'',v:34.2,dia:'2026-12-18',rep:1,pago:0},
+ {id:5,cat:'Contabilista',d:'Avença mensal',v:120,dia:'2026-12-20',rep:1,pago:0},
+ {id:6,cat:'Internet e telefone',d:'',v:42.99,dia:'2026-12-05',rep:1,pago:1},
+ {id:7,cat:'Fornecedor de produtos',forn:'Higiprof',item:'Luvas, toalhas descartáveis e papel de marquesa',v:68.5,dia:'2026-12-03',rep:0,pago:1},
+ {id:9,cat:'Fornecedor de produtos',forn:'Distribuidora Cabelo Norte',item:'Champôs e máscaras para revenda (18)',v:386,dia:'2026-12-02',rep:0,pago:1},
+ {id:8,cat:'Outra',d:'Programa de faturação',v:10.9,dia:'2026-12-01',rep:1,pago:1},
+ {id:10,cat:'Imposto',d:'Segurança Social',v:186.5,dia:'2026-12-21',rep:1,pago:0},
+ {id:11,cat:'Imposto',d:'IVA do 4.º trimestre',v:1960,dia:'2027-02-25',rep:3,pago:0},
+ {id:12,cat:'Seguro',d:'Multirriscos do salão',v:215,dia:'2027-01-15',rep:12,pago:0},
+ {id:13,cat:'Taxa ou licença',d:'Taxa de publicidade (Câmara)',v:48,dia:'2027-03-31',rep:12,pago:0}
+];
+let DEV=[
+ {c:'Teresa L.',s:'Brushing',v:18,dia:'2026-12-08'},
+ {c:'Paula G.',s:'Coloração e corte',v:45,dia:'2026-12-02'},
+ {c:'Lúcia M.',s:'Manicure e pedicure',v:30,dia:'2026-11-25'}
+];
+const PROF=[
+ {n:'Joana',serv:1280,prod:140,ps:.40,pp:.10,sv:{'Coloração':420,'Madeixas':220,'Corte':390,'Brushing':250},ex:{'Madeixas':.45}},
+ {n:'Sofia',serv:1010,prod:90,ps:.35,pp:.10,sv:{'Corte':430,'Corte homem':180,'Brushing':260,'Tratamento capilar':140},ex:{}},
+ {n:'Inês',serv:940,prod:116,ps:.40,pp:.10,sv:{'Manicure gel':390,'Pedicure':300,'Verniz':150,'Unhas de gel':100},ex:{}}
+];
+const comis=p=>p.antes!=null?Math.round((p.antes+comisR(p)*1/8)*100)/100:comisR(p);
+const comisR=p=>{let c=p.prod*p.pp;for(const [k,v] of Object.entries(p.sv))c+=v*(k in p.ex?p.ex[k]:p.ps);return Math.round(c*100)/100};
+const pct=x=>Math.round(x*1000)/10+'%';
+const soma=(l,f)=>l.reduce((a,x)=>a+f(x),0);
+
+function rCaixa(){
+ $('h-total').textContent=eur(soma(COBR.filter(x=>x.f!=='Dívida'),x=>x.v));
+ $('h-qtd').textContent=COBR.length+' cobranças · '+eur(soma(COBR.filter(x=>x.f==='Dívida'),x=>x.v))+' ficou a dever';
+ $('h-formas').innerHTML=['Dinheiro','Cartão','MB Way','Transferência'].map(f=>`<div class="mini"><span class="lbl">${f}</span><b class="n">${eur(soma(COBR.filter(x=>x.f===f),x=>x.v))}</b></div>`).join('');
+ $('h-lista').innerHTML=COBR.map(x=>`<div class="row"><span class="hr">${x.h}</span><div><div class="t">${x.c}</div><div class="s">${x.s} · ${x.p}</div></div><div class="v"><div class="n">${eur(x.v)}</div><span class="tag ${x.f==='Dívida'?'late':''}">${x.f}</span></div></div>`).join('');
+ const tot=soma(COBR.filter(x=>x.f!=='Dívida'),x=>x.v),tx=Math.round(soma(COBR,x=>taxaDe(x.f,x.v))*100)/100,pc=v=>String(v).replace('.',',');
+ $('h-tax').innerHTML=`<div class="row" style="padding-top:0"><div><div class="t">Taxas do cartão e MB Way</div><div class="s">${pc(TX.cartao)}% no cartão · ${pc(TX.mbway)}% no MB Way, descontadas sozinhas</div></div><div class="v n">− ${eur(tx)}</div></div><div class="row" style="padding-bottom:0"><div class="t">Fica de facto hoje</div><div class="v n" style="font-weight:600">${eur(tot-tx)}</div></div>`;
+ const din=soma(COBR.filter(x=>x.f==='Dinheiro'),x=>x.v);
+ $('f-ab').textContent=eur(ABERT);$('f-din').textContent=eur(din);$('f-esp').textContent=eur(ABERT+din);
+}
+$('f-cont').addEventListener('input',e=>{
+ const esp=ABERT+soma(COBR.filter(x=>x.f==='Dinheiro'),x=>x.v);
+ const v=parseFloat(e.target.value);
+ if(isNaN(v)){$('f-diff').innerHTML='';return}
+ const d=Math.round((v-esp)*100)/100;
+ $('f-diff').innerHTML=d===0?`<div class="diff" style="background:var(--ok-bg);color:var(--ok)">✓ A caixa bate certo.</div>`
+  :`<div class="diff" style="background:var(--late-bg);color:var(--late)">${d<0?'Faltam':'Sobram'} <b class="n">${eur(Math.abs(d))}</b> na gaveta.</div>`;
+});
+function fecharCaixa(){if(!$('f-cont').value){toast('Escreva quanto contou na gaveta');return}toast('Caixa fechada e guardada no histórico')}
+
+const REPT={1:'mensal',3:'trimestral',12:'anual'};
+let TX={cartao:1.4,mbway:0.7,iva:23};
+const taxaDe=(f,v)=>f==='Cartão'?v*TX.cartao/100:f==='MB Way'?v*TX.mbway/100:0;
+const tit=c=>c.forn?`${c.forn} <span class="tag">fornecedor</span>`:(['Imposto','Taxa ou licença','Seguro'].includes(c.cat)&&c.d?c.d:c.cat);
+const FORNS=()=>[...new Set(CONTAS.filter(c=>c.forn).map(c=>c.forn))];
+function rContas(){
+ $('lforn').innerHTML=FORNS().map(f=>`<option value="${f}">`).join('');
+ const all=CONTAS.filter(c=>!c.pago).sort((a,b)=>a.dia<b.dia?-1:1),ab=all.filter(c=>c.dia<'2027'),fu=all.filter(c=>c.dia>='2027'), pg=CONTAS.filter(c=>c.pago);
+ $('c-pagar').textContent=eur(soma(ab,c=>c.v));
+ $('c-pago').textContent=eur(soma(pg,c=>c.v));
+ const st=c=>{const n=diasAte(dt(c.dia));return n<0?`<span class="tag late">Atrasada</span>`:n===0?`<span class="tag late">Vence hoje</span>`:n<=3?`<span class="tag wait">Em ${n} dia${n>1?'s':''}</span>`:''};
+ $('c-abertas').innerHTML=ab.length?ab.map(c=>`<div class="row"><div><div class="t">${tit(c)}${c.rep?' <span class="tag">'+REPT[c.rep]+'</span>':''}</div>${c.item?`<div class="s" style="color:var(--txt)">${c.item}</div>`:''}<div class="s">${c.d?c.d+' · ':''}vence ${naNo(dt(c.dia))}${ext(dt(c.dia))}</div></div><div class="v"><div class="n">${eur(c.v)}</div>${st(c)}<div style="margin-top:4px"><button class="btn lt sm" onclick="pagar(${c.id})">Paguei</button></div></div></div>`).join(''):'<div class="lbl">Tudo pago este mês. ✓</div>';
+ const mz=c=>Math.round(diasAte(dt(c.dia))/30);
+ $('c-futuras').innerHTML=fu.length?fu.map(c=>`<div class="row"><div><div class="t">${c.d||c.cat} <span class="tag">${REPT[c.rep]||'só uma vez'}</span></div><div class="s">${c.cat} · vence ${naNo(dt(c.dia))}${ext(dt(c.dia))}/${dt(c.dia).getFullYear()}</div></div><div class="v"><div class="n">${eur(c.v)}</div><span class="tag">daqui a ${mz(c)} ${mz(c)>1?'meses':'mês'}</span></div></div>`).join(''):'<div class="lbl">Nada lançado.</div>';
+ $('c-pagas').innerHTML=pg.map(c=>`<div class="row"><div><div class="t">${tit(c)}</div>${c.item?`<div class="s" style="color:var(--txt)">${c.item}</div>`:''}<div class="s">${c.d?c.d+' · ':''}${ext(dt(c.dia))}</div></div><div class="v"><div class="n">${eur(c.v)}</div><span class="tag ok">Paga</span></div></div>`).join('');
+}
+function pagar(id){const c=CONTAS.find(x=>x.id===id);if(c.pago)return;c.pago=1;rTudo();toast((c.forn||c.cat)+' marcada como paga'+(c.rep?' · a próxima já ficou lançada ('+{1:'daqui a 1 mês',3:'daqui a 3 meses',12:'daqui a 1 ano'}[c.rep]+')':''))}
+function guardarConta(){
+ const v=parseFloat($('n-val').value);if(!v){toast('Escreva o valor');return}
+ const cat=$('n-cat').value,fo=cat==='Fornecedor de produtos';
+ if(fo&&!$('n-forn').value){toast('Escreva o nome do fornecedor');return}
+ if(fo&&!$('n-item').value){toast('Escreva o que o fornecedor forneceu');return}
+ CONTAS.push({id:Date.now(),cat,d:fo?'':$('n-desc').value,forn:fo?$('n-forn').value:'',item:fo?$('n-item').value:'',v,dia:$('n-dia').value,rep:parseInt($('n-rep').value),pago:0});
+ fechar('ov-conta');['n-val','n-desc','n-forn','n-item'].forEach(i=>$(i).value='');rTudo();toast('Conta lançada. Aviso 2 dias antes de vencer.');
+}
+
+let SO=null;
+function rCom(){
+ const lst=SO?PROF.filter(p=>p.n===SO):PROF;
+ $('com-aviso').innerHTML=SO?`<div class="prof">É isto que a ${SO} vê quando entra com o código dela: só a sua comissão. Caixa, contas e resultado ficam escondidos.</div>`:'';
+ $('com-tot').innerHTML=SO?`<div class="lbl">A sua comissão de dezembro</div><div class="big n">${eur(comis(lst[0]))}</div><div class="lbl">Até hoje, ${HOJE.getDate()} de dezembro</div>`
+  :`<div class="lbl">Total de comissões de dezembro</div><div class="big n">${eur(soma(PROF,comis))}</div><div class="lbl">Pagamento previsto ${naNo(new Date(2026,11,31))}${ext(new Date(2026,11,31))}</div>`;
+ $('com-lista').innerHTML=lst.map(p=>`<div class="card"><div class="row" style="padding-top:0"><div><div class="t">${p.n}</div><div class="s">${pct(p.ps)} nos serviços · ${pct(p.pp)} nos produtos</div>${Object.keys(p.ex).length?`<div class="s">Exceção: ${Object.entries(p.ex).map(([k,v])=>k+' '+pct(v)).join(' · ')}</div>`:''}${p.prox?`<div style="margin-top:4px"><span class="tag wait">Nova regra a partir de 1 de janeiro: ${p.prox}</span></div>`:''}${p.desde?`<div style="margin-top:4px"><span class="tag ok">Regra nova desde ${p.desde}; até dia 7 ficou com a antiga</span></div>`:''}</div><div class="v n" style="font-size:19px;font-weight:500">${eur(comis(p))}</div></div>
+  <div class="row"><div class="s">Serviços feitos</div><div class="v n">${eur(p.serv)}</div></div>
+  <div class="row"><div class="s">Produtos vendidos</div><div class="v n">${eur(p.prod)}</div></div>${SO?'':`<button class="btn lt sm" style="width:100%;margin-top:8px" onclick="editCom('${p.n}')">Ajustar comissão</button>`}</div>`).join('');
+}
+function verComo(n,b){SO=n;[...$('ver-como').children].forEach(x=>x.classList.remove('on'));b.classList.add('on');$('quem').textContent=n?'Área da '+n+' · Comissão':'Área do dono · Gestão financeira';
+ document.querySelectorAll('nav button').forEach(x=>x.style.visibility=(n&&x.dataset.s!=='com')?'hidden':'');rCom()}
+
+function rRec(){
+ $('r-total').textContent=eur(soma(DEV,x=>x.v));
+ $('r-qtd').textContent=DEV.length?DEV.length+' cliente'+(DEV.length>1?'s':''):'Ninguém está a dever. ✓';
+ $('r-lista').innerHTML=DEV.map((x,i)=>{const n=-diasAte(dt(x.dia));return `<div class="card"><div class="row" style="padding-top:0"><div><div class="t">${x.c}</div><div class="s">${x.s} · ${n===0?'hoje':'há '+n+' dias'}</div></div><div class="v n" style="font-size:19px;font-weight:500">${eur(x.v)}</div></div>
+ <div style="display:flex;gap:8px;margin-top:6px"><button class="btn sm" style="flex:1" onclick="lembrar(${i})">Lembrar no WhatsApp</button><button class="btn lt sm" style="flex:1" onclick="recebi(${i})">Recebi</button></div></div>`}).join('');
+}
+function lembrar(i){const x=DEV[i];$('wa-txt').textContent=`Olá, ${x.c.split(' ')[0]}! 😊\nFicou em aberto o valor de ${eur(x.v)} (${x.s.toLowerCase()}) ${naNo(dt(x.dia))}${ext(dt(x.dia))}.\nPode pagar por MB Way ou na próxima visita. Obrigada!`;abrir('ov-wa')}
+function recebi(i){const x=DEV.splice(i,1)[0];rTudo();toast(eur(x.v)+' de '+x.c+' entrou na caixa')}
+
+let PER='mes';
+const PERS={
+ mes:{f:1,fc:1,tit:'Dezembro',lbl:'Lucro do mês até hoje',txt:'1 a 8 de dezembro de 2026',comp:'+8% do que em novembro, no mesmo dia'},
+ passado:{f:3.75,fc:1,tit:'Novembro',lbl:'Lucro de novembro',txt:'1 a 30 de novembro de 2026',comp:'+5% do que em outubro'},
+ ano:{f:42.4,fc:11.3,tit:'2026',lbl:'Lucro do ano até hoje',txt:'1 de janeiro a 8 de dezembro de 2026',comp:'+12% do que em 2025, no mesmo período'},
+ datas:{f:0,fc:1,tit:'Período escolhido',lbl:'Lucro do período',txt:'',comp:''}
+};
+function perAtual(){
+ const P={...PERS[PER]};
+ if(PER==='datas'){const a=dt($('pd1').value||'2026-12-01'),b=dt($('pd2').value||'2026-12-08');const n=Math.max(1,Math.round((b-a)/864e5)+1);
+  P.f=n/8;P.fc=Math.max(1,n/30);P.txt=a.getDate()+' de '+MESES[a.getMonth()]+' a '+b.getDate()+' de '+MESES[b.getMonth()]+' de '+b.getFullYear()+' ('+n+' dias)';P.tit=d2(a.getDate())+'/'+d2(a.getMonth()+1)+' a '+d2(b.getDate())+'/'+d2(b.getMonth()+1)}
+ return P;
+}
+const barra=(k,v,mx,sub)=>`<div style="margin:9px 0"><div style="display:flex;justify-content:space-between;gap:10px;font-size:14px"><span>${k}</span><span class="n">${eur(v)}</span></div>${sub?`<div class="s" style="font-size:12.5px;color:var(--soft)">${sub}</div>`:''}<div class="bar"><i style="width:${mx?v/mx*100:0}%"></i></div></div>`;
+function rMes(){
+ const P=perAtual(),f=P.f,r=v=>Math.round(v*f*100)/100,rc=v=>Math.round(v*P.fc*100)/100;
+ const CM=CONTAS.filter(c=>c.dia<'2027');
+ const ent=r(soma(PROF,p=>p.serv+p.prod)),desp=rc(soma(CM,c=>c.v)),com=r(soma(PROF,comis)),txp=Math.round(ent*.41*TX.cartao+ent*.27*TX.mbway)/100,luc=ent-desp-com-txp,iva=Math.round(ent*TX.iva/(100+TX.iva)*100)/100;
+ $('m-tit').textContent=P.tit;$('m-lbl').textContent=P.lbl;
+ $('m-lucro').textContent=eur(luc);$('m-comp').textContent=P.comp;$('m-comp').style.display=P.comp?'':'none';
+ $('m-at').textContent=Math.round(114*f);
+ $('m-contas').innerHTML=`<div class="row"><div class="t">Entradas</div><div class="v n">${eur(ent)}</div></div>
+ <div class="row"><div class="t">Despesas</div><div class="v n">− ${eur(desp)}</div></div>
+ <div class="row"><div class="t">Comissões</div><div class="v n">− ${eur(com)}</div></div>
+ <div class="row"><div class="t">Taxas do cartão e MB Way</div><div class="v n">− ${eur(txp)}</div></div>
+ <div class="row"><div class="t" style="font-weight:600">Fica para o salão</div><div class="v n" style="font-weight:600">${eur(luc)}</div></div>`;
+ const fm=[['Cartão',.41],['MB Way',.27],['Dinheiro',.21],['Transferência',.11]].map(([k,p])=>[k,Math.round(ent*p*100)/100]);
+ $('m-formas').innerHTML=fm.map(([k,v])=>barra(k,v,fm[0][1])).join('');
+ const pr=PROF.map(p=>[p.n,r(p.serv+p.prod),`Serviços ${eur(r(p.serv))} · produtos ${eur(r(p.prod))}`]).sort((a,b)=>b[1]-a[1]);
+ $('m-prof').innerHTML=pr.map(([k,v,s])=>barra(k,v,pr[0][1],s)).join('');
+ $('m-agenda').innerHTML=(PER==='mes'?`<div class="row" style="padding-top:0"><div><div class="t">Já marcado até 31/12</div><div class="s">126 marcações na agenda</div></div><div class="v n">${eur(4210)}</div></div>`:'')+`<div class="row"${PER==='mes'?'':' style="padding-top:0"'}><div><div class="t">Faltas</div><div class="s">Clientes que marcaram e não vieram</div></div><div class="v n">${Math.round(FALTAS.n*(PER==='mes'?1:P.f/1.2))} · ${eur(Math.round(FALTAS.v*(PER==='mes'?1:P.f/1.2)))}</div></div>`+`<div class="row" style="padding-bottom:0"><div><div class="t">Por cobrar hoje</div><div class="s">Marcações feitas que ainda não foram cobradas</div></div><div class="v n">${eur(soma(PEND,m=>soma(m.sv,x=>x[1])))}</div></div>`;
+ $('m-iva').innerHTML=`<div class="lbl">Do que entrou, cerca de</div><div class="big n" style="font-size:28px">${eur(iva)}</div><div class="lbl">é IVA (${TX.iva}% incluído nos preços). Este dinheiro não é do salão: separe-o para pagar o IVA do trimestre, a 25 de fevereiro. É uma estimativa; o valor certo vem do contabilista.</div>`;
+ const cat={};CM.forEach(c=>{const k=c.forn?'Fornecedores':c.cat;cat[k]=(cat[k]||0)+c.v});
+ const arr=Object.entries(cat).map(([k,v])=>[k,rc(v)]).sort((a,b)=>b[1]-a[1]);
+ $('m-cat').innerHTML=arr.map(([k,v])=>barra(k,v,arr[0][1])).join('');
+ const fo={};CM.filter(c=>c.forn).forEach(c=>{(fo[c.forn]=fo[c.forn]||{v:0,it:[]}).v+=c.v;fo[c.forn].it.push(c.item)});
+ const fa=Object.entries(fo).map(([k,o])=>[k,rc(o.v),PER==='mes'?o.it.join(' · '):Math.round(o.it.length*P.fc)+' compras']).sort((a,b)=>b[1]-a[1]);
+ $('m-forn').innerHTML=fa.length?fa.map(([k,v,s])=>barra(k,v,fa[0][1],s)).join(''):'<div class="lbl">Sem compras neste período.</div>';
+ $('m-sem-box').style.display=PER==='mes'?'':'none';
+ const sem=[['1 a 7 de dezembro',1890],['8 a 14 de dezembro',1452+soma(COBR,x=>x.v)],['15 a 21 de dezembro',0],['22 a 31 de dezembro',0]];
+ $('m-sem').innerHTML=sem.map(([k,v])=>`<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-size:14px"><span>${k}</span><span class="n">${v?eur(v):'—'}</span></div><div class="bar"><i style="width:${v/2400*100}%"></i></div></div>`).join('');
+ rExp();
+}
+document.querySelectorAll('#per button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('#per button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ PER=b.dataset.p;$('per-datas').style.display=PER==='datas'?'flex':'none';rMes();
+});
+['pd1','pd2'].forEach(i=>$(i).addEventListener('change',rMes));
+document.querySelectorAll('#x-fmt button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#x-fmt button').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
+const XIT=['Resultado (entradas, despesas, comissões e lucro)','Entradas por forma de pagamento','Entradas por profissional','Todas as cobranças, uma a uma','Despesas por categoria','Taxas e impostos (cartão, MB Way, IVA, Segurança Social)','Compras por fornecedor (com o que forneceu)','Comissões de cada profissional','Clientes a dever','Fechos de caixa (com diferenças)'];
+let XSEL=XIT.map(()=>true);
+function rExp(){
+ $('x-per').textContent='Período: '+perAtual().txt+'. Para mudar, escolha outro período na página Relatórios.';
+ $('x-itens').innerHTML=XIT.map((t,i)=>`<label style="display:flex;gap:10px;align-items:flex-start;margin:0;padding:9px 0;border-top:1px solid var(--line);color:var(--txt);font-size:14px"><input type="checkbox" style="width:auto;margin-top:3px" ${XSEL[i]?'checked':''} onchange="XSEL[${i}]=this.checked"> ${t}</label>`).join('');
+}
+function pedirExp(){
+ const it=XIT.filter((t,i)=>XSEL[i]);if(!it.length){toast('Escolha pelo menos um item');return}
+ const fmt=document.querySelector('#x-fmt button.on').textContent;
+ $('c-res').innerHTML=`<b>${perAtual().txt}</b>, em ${fmt}.<br>${it.length} ${it.length>1?'itens':'item'}: ${it.map(t=>t.split(' (')[0].toLowerCase()).join(', ')}.`;
+ fechar('ov-exp');abrir('ov-conf');
+}
+
+const chat=$('chat');
+function bot(t,ops){
+ const m=document.createElement('div');m.className='m bot';m.innerHTML=t;chat.appendChild(m);
+ if(ops){const c=document.createElement('div');c.className='chips';
+  ops.forEach(o=>{
+   if(o.inp){const w=document.createElement('div');w.className='inl';w.innerHTML=o.inp==='text'?`<input type="text" placeholder="${o.ph||''}"><button>OK</button>`:`<input type="number" inputmode="decimal" step="0.01" placeholder="${o.ph||''}"><button>OK</button>`;
+    w.querySelector('button').onclick=()=>{const v=w.querySelector('input').value;if(!v)return;c.remove();o.go(v)};c.appendChild(w)}
+   else{const b=document.createElement('button');b.textContent=o.t;b.onclick=()=>{c.remove();eu(o.t);setTimeout(o.go,350)};c.appendChild(b)}
+  });chat.appendChild(c)}
+ window.scrollTo(0,document.body.scrollHeight);
+}
+function eu(t){const m=document.createElement('div');m.className='m eu';m.textContent=t;chat.appendChild(m)}
+const MENU=()=>[
+ {t:'O que vence esta semana?',go:semana},
+ {t:'Quanto vou faturar esta semana?',go:()=>bot(`Pela agenda, de hoje até domingo há <b>41 marcações</b>, cerca de <b>${eur(1365)}</b>. Ainda há 9 horários livres.${PEND.length?` E hoje faltam cobrar ${PEND.length} marcações (${eur(soma(PEND,m=>soma(m.sv,x=>x[1])))}).`:''}`,MENU())},
+ {t:'Quanto entrou hoje?',go:()=>{const l=COBR.filter(x=>x.f!=='Dívida');const por={};l.forEach(x=>por[x.p]=(por[x.p]||0)+x.v);const top=Object.entries(por).sort((a,b)=>b[1]-a[1])[0];
+   bot(`Hoje entraram <b>${eur(soma(l,x=>x.v))}</b> em ${l.length} cobranças. Quem mais faturou foi a ${top[0]} (${eur(top[1])}).`,MENU())}},
+ {t:'Quem me deve?',go:()=>bot(DEV.length?DEV.map(x=>`• ${x.c}: <b>${eur(x.v)}</b>`).join('<br>')+`<br>Total: <b>${eur(soma(DEV,x=>x.v))}</b>.`:'Ninguém está a dever. ✓',[{t:'Lembrar todas no WhatsApp',go:()=>bot('Na versão real, abre o WhatsApp de cada cliente com a mensagem já escrita.',MENU())},{t:'Voltar',go:()=>bot('O que quer ver?',MENU())}])},
+ {t:'Lançar uma conta',go:lancar},
+ {t:'Comissões do mês',go:()=>bot(PROF.map(p=>`• ${p.n}: <b>${eur(comis(p))}</b>`).join('<br>')+`<br>Total: <b>${eur(soma(PROF,comis))}</b>.`,MENU())},
+ {t:'Conciliar o extrato do banco',go:conciliar}
+];
+function semana(){const fim=new Date(2026,11,14);const l=CONTAS.filter(c=>!c.pago&&dt(c.dia)<=fim).sort((a,b)=>a.dia<b.dia?-1:1);
+ bot(l.length?'Esta semana vence:<br>'+l.map(c=>`• ${c.forn||c.cat}: <b>${eur(c.v)}</b> ${naNo(dt(c.dia))}${ext(dt(c.dia))}`).join('<br>')+`<br>Total: <b>${eur(soma(l,c=>c.v))}</b>.`:'Esta semana não vence nada. ✓',MENU())}
+function lancar(){const n={};
+ bot('Que conta é?',['Renda','Luz','Água','Fornecedor','Imposto','Seguro','Outra'].map(t=>({t,go:()=>{n.cat=t;t==='Fornecedor'?forn():valor()}})));
+ function forn(){bot('Qual fornecedor?',[...FORNS().map(f=>({t:f,go:()=>{n.forn=f;item()}})),{inp:'text',ph:'Outro fornecedor',go:v=>{n.forn=v;eu(v);setTimeout(item,350)}}])}
+ function item(){bot('O que forneceu?',[{inp:'text',ph:'Ex.: 12 tintas e 2 L de oxidante',go:v=>{n.item=v;eu(v);setTimeout(valor,350)}}])}
+ function valor(){bot('Qual é o valor?',[{inp:1,ph:'Ex.: 87,40',go:v=>{n.v=parseFloat(String(v).replace(',','.'));eu(eur(n.v));setTimeout(dia,350)}}])}
+ function dia(){bot('Que dia tem de pagar?',[['Hoje',8],['Amanhã',9],['Dia 15',15],['Dia 22',22],['Dia 31',31]].map(([t,d])=>({t,go:()=>{n.dia='2026-12-'+d2(d);rep()}})))}
+ function rep(){bot('Repete?',[{t:'Todos os meses',go:()=>{n.rep=1;conf()}},{t:'De 3 em 3 meses',go:()=>{n.rep=3;conf()}},{t:'Uma vez por ano',go:()=>{n.rep=12;conf()}},{t:'Só esta vez',go:()=>{n.rep=0;conf()}}])}
+ function conf(){bot(`Vou lançar: <b>${n.forn?n.forn+' ('+n.item+')':n.cat}, ${eur(n.v)}</b>, a pagar ${naNo(dt(n.dia))}${ext(dt(n.dia))}${{1:', todos os meses',3:', de 3 em 3 meses',12:', uma vez por ano'}[n.rep]||''}. Confirma?`,[{t:'Sim, lançar',go:()=>{CONTAS.push({id:Date.now(),cat:n.cat==='Fornecedor'?'Fornecedor de produtos':n.cat,d:'',forn:n.forn||'',item:n.item||'',v:n.v,dia:n.dia,rep:n.rep,pago:0});rTudo();bot('Feito! ✓ Fica nas Contas e aviso 2 dias antes de vencer. Mais alguma coisa?',MENU())}},{t:'Não, cancelar',go:()=>bot('Cancelado. O que quer fazer?',MENU())}])}
+}
+
+/* ===== Conciliação bancária pelo extrato ===== */
+let REG=[
+ {k:'MOLONI SOFTWARE',cat:'Outra',d:'Programa de faturação'},
+ {k:'DIST CABELO NORTE LDA',cat:'Fornecedor de produtos',forn:'Distribuidora Cabelo Norte'},
+ {k:'HIGIPROF LDA',cat:'Fornecedor de produtos',forn:'Higiprof'},
+ {k:'MEO SERVICOS COMUNIC',cat:'Internet e telefone'},
+ {k:'EDP COMERCIAL',cat:'Luz'}
+];
+let EXTN=0;
+const EXT=[
+ [
+  {d:'2026-12-01',t:'DD SEPA MOLONI SOFTWARE 2211',v:-10.9},
+  {d:'2026-12-02',t:'TRF DIST CABELO NORTE LDA 0193',v:-386},
+  {d:'2026-12-03',t:'TRF HIGIPROF LDA 0042',v:-68.5},
+  {d:'2026-12-04',t:'TPA SUMUP 041226',v:212.4,cx:'cartão da caixa de sexta-feira, dia 04/12 (215,41 € menos a taxa)'},
+  {d:'2026-12-05',t:'MBWAY DE ANA COSTA',v:30,cx:'MB Way da Ana C. na caixa de sábado, dia 05/12'},
+  {d:'2026-12-05',t:'DD SEPA MEO SERVICOS COMUNIC 7781',v:-42.99},
+  {d:'2026-12-06',t:'COMPRA LOREAL PROF PORTUGAL 5521',v:-145.2},
+  {d:'2026-12-07',t:'COMISSAO MANUTENCAO CONTA',v:-7.28}
+ ],[
+  {d:'2026-12-09',t:'TPA SUMUP 081226',v:128.18,cx:'cartão da caixa de terça-feira, dia 08/12 (130,00 € menos a taxa)'},
+  {d:'2026-12-10',t:'COMPRA LOREAL PROF PORTUGAL 5608',v:-98.7},
+  {d:'2026-12-11',t:'DD SEPA EDP COMERCIAL 3390',v:-87.4},
+  {d:'2026-12-12',t:'TRF HIGIPROF LDA 0051',v:-54.3},
+  {d:'2026-12-14',t:'COMISSAO MANUTENCAO CONTA',v:-7.28}
+ ]
+];
+const FALTA_BANCO=[{c:'Helena V.',v:22,f:'MB Way',d:'2026-12-05'}];
+const chave=t=>t.toUpperCase().replace(/^(DD SEPA|TRF|COMPRA|MBWAY DE|TPA)\s+/,'').split(/\s+/).filter(w=>!/\d/.test(w)).join(' ');
+const acharReg=t=>{const k=chave(t);return REG.find(r=>k.includes(r.k)||r.k.includes(k))};
+const dtc=s=>{const d=dt(s);return DIAS[d.getDay()]+', '+d2(d.getDate())+'/'+d2(d.getMonth()+1)};
+const nomeReg=r=>r.forn||r.d||r.cat;
+function lancarPago(r,m,aprendido){
+ const ab=CONTAS.find(c=>!c.pago&&(r.forn?c.forn===r.forn:c.cat===r.cat&&(!r.d||c.d===r.d))&&Math.abs(c.v-Math.abs(m.v))<0.01);
+ if(ab){ab.pago=1;return `a conta de ${nomeReg(r)} ficou paga`}
+ const ja=CONTAS.find(c=>c.pago&&(r.forn?c.forn===r.forn:c.cat===r.cat)&&Math.abs(c.v-Math.abs(m.v))<0.01&&c.dia===m.d);
+ if(ja)return 'bate com a conta já lançada';
+ CONTAS.push({id:Date.now()+Math.random(),cat:r.cat,d:r.d||'',forn:r.forn||'',item:r.item||'',v:Math.abs(m.v),dia:m.d,rep:0,pago:1});
+ return aprendido?'lançado sozinho nas despesas':'lançado nas despesas';
+}
+function conciliar(){
+ if(EXTN>=EXT.length){bot('Já conciliámos todos os extratos desta demonstração. ✓ Quer ver o que já aprendi?',[{t:'O que já sabes do extrato?',go:regras},{t:'Voltar',go:()=>bot('O que quer ver?',MENU())}]);return}
+ bot(EXTN===0?'Envie o extrato do banco (o ficheiro CSV ou Excel que se descarrega no site do banco). Eu comparo cada movimento com a caixa e com as contas.':'Envie o extrato da semana seguinte e eu trato do resto.',[{t:EXTN===0?'Usar o extrato de exemplo (1 a 7 de dezembro)':'Usar o extrato de 8 a 14 de dezembro',go:()=>processar(EXT[EXTN++])}]);
+}
+function processar(L){
+ const ok=[],novos=[];
+ L.forEach(m=>{
+  if(m.cx){ok.push(`✓ ${dtc(m.d)} · <b>${eur(m.v)}</b> · ${m.cx}`);return}
+  const r=acharReg(m.t);
+  if(r){const res=lancarPago(r,m,r.novo);ok.push(`✓ ${dtc(m.d)} · <b>${eur(m.v)}</b> · ${nomeReg(r)}${r.novo?' <span class="tag ok">aprendido</span>':''} · ${res}`)}
+  else novos.push(m);
+ });
+ rTudo();
+ bot(`Li <b>${L.length} movimentos</b>. Bateram certo sozinhos: <b>${ok.length}</b>.<br><br>${ok.join('<br>')}`);
+ const falta=EXTN===1?FALTA_BANCO:[];
+ let i=0;
+ const prox=()=>{
+  if(i<novos.length){perguntar(novos[i++],prox);return}
+  if(falta.length){const f=falta.shift();bot(`⚠ Na caixa de ${ext(dt(f.d))} está um ${f.f} de <b>${eur(f.v)}</b> da ${f.c}, mas este dinheiro <b>não entrou no banco</b>.`,[{t:'Vou confirmar com a cliente',go:()=>{DEV.unshift({c:f.c,s:f.f+' que não entrou no banco',v:f.v,dia:f.d});rTudo();bot('Passei para A receber, com lembrete por WhatsApp. ✓',null);setTimeout(fim,400)}},{t:'Foi engano na caixa',go:()=>{bot('Corrigido na caixa desse dia. ✓');setTimeout(fim,400)}}]);return}
+  fim();
+ };
+ const fim=()=>bot(EXTN<EXT.length?'Extrato conciliado. ✓ Quer ver o que acontece no próximo extrato, com o que acabei de aprender?':'Extrato conciliado. ✓ Desta vez reconheci tudo sozinho, sem perguntar nada.',EXTN<EXT.length?[{t:'Sim, mostrar o próximo',go:conciliar},{t:'O que já sabes do extrato?',go:regras},{t:'Agora não',go:()=>bot('O que quer ver?',MENU())}]:[{t:'O que já sabes do extrato?',go:regras},{t:'Voltar',go:()=>bot('O que quer ver?',MENU())}]);
+ setTimeout(prox,500);
+}
+function perguntar(m,cont){
+ const n={};
+ bot(`Não conheço este movimento:<br><b>${m.t}</b><br>${dtc(m.d)} · <b>${eur(m.v)}</b><br>O que é?`,[
+  ...FORNS().map(f=>({t:f,go:()=>{n.cat='Fornecedor de produtos';n.forn=f;item()}})),
+  {t:'Outro fornecedor',go:()=>bot('Qual é o nome do fornecedor?',[{inp:'text',ph:"Ex.: L'Oréal Professionnel",go:v=>{n.cat='Fornecedor de produtos';n.forn=v;eu(v);setTimeout(item,350)}}])},
+  {t:'Outra despesa',go:()=>bot('Que despesa é?',['Taxa do banco','Renda','Luz','Água','Imposto','Outra'].map(t=>({t,go:()=>{n.cat=t;guardar()}})))}
+ ]);
+ function item(){bot('O que forneceu?',[{inp:'text',ph:'Ex.: tintas e oxidante',go:v=>{n.item=v;eu(v);setTimeout(guardar,350)}}])}
+ function guardar(){
+  const k=chave(m.t);REG.push({k,cat:n.cat,forn:n.forn,novo:1});
+  lancarPago({cat:n.cat,forn:n.forn,item:n.item},m);rTudo();
+  bot(`Guardado. ✓ Lancei <b>${eur(Math.abs(m.v))}</b> em ${n.forn||n.cat}.<br>A partir de agora, sempre que aparecer <b>${k}</b> no extrato, já sei que é ${n.forn||n.cat}, mesmo que o número do fim mude.`);
+  setTimeout(cont,500);
+ }
+}
+function irConciliar(){document.querySelector('nav button[data-s="chat"]').click();eu('Conciliar o extrato do banco');setTimeout(conciliar,350)}
+function regras(){bot('Isto é o que já sei reconhecer no extrato:<br>'+REG.map(r=>`• <b>${r.k}</b> → ${nomeReg(r)}${r.novo?' <span class="tag ok">aprendido</span>':''}`).join('<br>')+'<br>Pode corrigir qualquer uma: na próxima vez que aparecer, uso a nova.',MENU())}
+function iniciarChat(){chat.innerHTML='';
+ bot('Bom dia! 👋 Lembrete: <b>na quinta-feira, dia 10/12</b>, vence a <b>renda (800,00 €)</b>.',[{t:'Já paguei',go:()=>{pagar(1);bot('Ótimo, ficou marcada como paga. ✓ O que quer ver?',MENU())}},{t:'Ainda não',go:()=>bot('Combinado, volto a lembrar amanhã. O que quer ver?',MENU())}]);
+}
+
+
+let EC=null,ECX={};
+function editCom(n){EC=PROF.find(p=>p.n===n);ECX={...EC.ex};
+ $('ec-tit').textContent='Comissão da '+n;$('ec-ps').value=Math.round(EC.ps*1000)/10;$('ec-pp').value=Math.round(EC.pp*1000)/10;
+ $('ec-sv').innerHTML=Object.keys(EC.sv).map(k=>`<option>${k}</option>`).join('');$('ec-svp').value='';
+ document.querySelectorAll('#ec-qd button').forEach((b,i)=>b.classList.toggle('on',i===0));rEx();abrir('ov-com')}
+function rEx(){$('ec-ex').innerHTML=Object.entries(ECX).map(([k,v])=>`<div class="row"><div class="t" style="font-weight:400">${k}</div><div class="v n">${pct(v)} <button class="btn lt sm" style="margin-left:6px" onclick="delete ECX['${k}'];rEx()">Tirar</button></div></div>`).join('')||'<div class="lbl">Nenhuma. Todos os serviços usam a mesma percentagem.</div>';prevCom()}
+function addEx(){const v=parseFloat($('ec-svp').value);if(isNaN(v)||v<0||v>100){toast('Escreva a percentagem');return}ECX[$('ec-sv').value]=v/100;$('ec-svp').value='';rEx()}
+function novo(){return {...EC,ps:(parseFloat($('ec-ps').value)||0)/100,pp:(parseFloat($('ec-pp').value)||0)/100,ex:{...ECX}}}
+function prevCom(){if(!EC)return;const a=comisR(EC),b=comisR(novo());$('ec-prev').innerHTML=`Num mês como este, daria <b class="n">${eur(b)}</b> em vez de ${eur(a)}.`}
+['ec-ps','ec-pp'].forEach(i=>$(i).addEventListener('input',prevCom));
+document.querySelectorAll('#ec-qd button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#ec-qd button').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
+function guardarCom(){const ps=parseFloat($('ec-ps').value),pp=parseFloat($('ec-pp').value);
+ if([ps,pp].some(x=>isNaN(x)||x<0||x>100)){toast('Percentagem entre 0 e 100');return}
+ const n=novo(),q=document.querySelector('#ec-qd button.on').dataset.q;
+ if(q==='ja'){if(EC.antes==null)EC.antes=comisR(EC)*7/8;EC.ps=n.ps;EC.pp=n.pp;EC.ex=n.ex;EC.prox='';EC.desde='08/12';toast('Nova comissão da '+EC.n+' vale a partir de hoje. O que já foi feito não muda.')}
+ else{EC.prox=pct(n.ps)+' serviços · '+pct(n.pp)+' produtos';toast('Guardado. A nova regra entra a 1 de janeiro.')}
+ fechar('ov-com');rTudo()}
+function abrirTx(){$('tx-c').value=TX.cartao;$('tx-m').value=TX.mbway;$('tx-i').value=TX.iva;abrir('ov-tx')}
+function guardarTx(){const c=parseFloat($('tx-c').value),m=parseFloat($('tx-m').value),i=parseFloat($('tx-i').value);if([c,m,i].some(x=>isNaN(x)||x<0||x>100)){toast('Valores entre 0 e 100');return}TX={cartao:c,mbway:m,iva:i};fechar('ov-tx');rTudo();toast('Taxas atualizadas em todo o sistema')}
+
+function rPend(){
+ $('h-pend').innerHTML=PEND.length?PEND.map((m,i)=>`<div class="row"><span class="hr">${m.h}</span><div><div class="t">${m.c}</div><div class="s">${m.sv.map(x=>x[0]).join(' + ')} · ${m.p}</div><div style="margin-top:3px"><span class="tag ${m.st==='Em atendimento'?'wait':''}">${m.st}</span></div></div><div class="v"><div class="n">${eur(soma(m.sv,x=>x[1]))}</div><div style="margin-top:4px;display:flex;gap:4px;justify-content:flex-end"><button class="btn lt sm" onclick="faltou(${i})">Faltou</button><button class="btn sm" onclick="abrirCob(${i})">Cobrar</button></div></div></div>`).join('')
+  :'<div class="lbl">Todas as marcações de hoje estão cobradas. ✓</div>';
+}
+function abrirCob(i){const m=PEND[i];CB={i,linhas:m.sv.map(x=>({n:x[0],v:x[1],tipo:'s'}))};
+ $('cb-tit').textContent='Cobrar · '+m.c;$('cb-sub').textContent='Marcação das '+m.h+' com a '+m.p+'. Os serviços e os preços vêm da agenda; pode ajustar.';
+ $('cb-prod').innerHTML=PRODS.map(x=>`<option value="${x[0]}">${x[0]} · ${eur(x[1])}</option>`).join('');
+ document.querySelectorAll('#cb-forma button').forEach((b,k)=>b.classList.toggle('on',k===0));rCob();abrir('ov-cob')}
+function rCob(){
+ $('cb-linhas').innerHTML=CB.linhas.map((l,k)=>`<div class="row"><div><div class="t" style="font-weight:400">${l.n}</div><div class="s">${l.tipo==='s'?'serviço':'produto'}</div></div><div class="v" style="display:flex;align-items:center;gap:6px"><input type="number" step="0.5" value="${l.v}" style="width:84px;padding:7px 8px;text-align:right" oninput="CB.linhas[${k}].v=parseFloat(this.value)||0;totCob()"> € <button class="btn lt sm" onclick="CB.linhas.splice(${k},1);rCob()">✕</button></div></div>`).join('');
+ totCob()}
+function totCob(){const m=PEND[CB.i],p=PROF.find(x=>x.n===m.p),t=soma(CB.linhas,l=>l.v);
+ const c=soma(CB.linhas,l=>l.tipo==='s'?l.v*(l.n in p.ex?p.ex[l.n]:p.ps):l.v*p.pp);
+ $('cb-total').textContent=eur(t);$('cb-com').innerHTML=`Comissão da ${m.p} nesta cobrança: <b class="n">${eur(c)}</b> (entra sozinha nas Comissões).`}
+function addProd(){const n=$('cb-prod').value,pr=PRODS.find(x=>x[0]===n);CB.linhas.push({n,v:pr[1],tipo:'p'});rCob()}
+document.querySelectorAll('#cb-forma button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#cb-forma button').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
+function cobrar(){const m=PEND[CB.i],p=PROF.find(x=>x.n===m.p),t=soma(CB.linhas,l=>l.v);if(!CB.linhas.length){toast('Sem itens para cobrar');return}
+ let f=document.querySelector('#cb-forma button.on').textContent;if(f==='Fica a dever')f='Dívida';
+ COBR.push({h:m.h,c:m.c,s:CB.linhas.map(l=>l.n).join(' + '),p:m.p,v:t,f});
+ CB.linhas.forEach(l=>{if(l.tipo==='s'){p.sv[l.n]=(p.sv[l.n]||0)+l.v;p.serv+=l.v}else p.prod+=l.v});
+ if(f==='Dívida')DEV.unshift({c:m.c,s:CB.linhas.map(l=>l.n).join(' e '),v:t,dia:'2026-12-08'});
+ PEND.splice(CB.i,1);fechar('ov-cob');rTudo();
+ toast(f==='Dívida'?eur(t)+' ficou em A receber · marcação fechada na agenda':eur(t)+' cobrado · entrou na caixa e na comissão da '+m.p)}
+function faltou(i){const m=PEND.splice(i,1)[0];FALTAS.n++;FALTAS.v+=soma(m.sv,x=>x[1]);rTudo();toast('Falta registada na ficha da '+m.c+' · o horário fica livre na agenda')}
+function rTudo(){rCaixa();rPend();rContas();rCom();rRec();rMes()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));$('s-'+b.dataset.s).classList.add('on');
+ $('tt').textContent=b.dataset.t;window.scrollTo(0,0);
+});
+function abrir(id){$(id).classList.add('on')}
+function fechar(id){$(id).classList.remove('on')}
+let tt;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)}
+rTudo();iniciarChat();
+</script>
+</body>
+</html>
