@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Enquanto dorme, a agenda enche-se · Aplicações sem mensalidade · a.estrategista</title>
+<meta name="description" content="Marcações online e gestão financeira para clínicas de estética, salões e cabeleireiros. Pagamento único, sem mensalidade, com o site incluído.">
+<meta property="og:title" content="Enquanto dorme, a agenda enche-se">
+<meta property="og:description" content="As clientes marcam sozinhas, cada cobrança entra na caixa e o site vem incluído. Pagamento único, sem mensalidade.">
+<meta property="og:image" content="https://sites.simthaisa.com/pub/aplicacoes/painel.jpg">
+<link rel="canonical" href="https://sites.simthaisa.com/aplicacoes/">
+<meta name="theme-color" content="#111111">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--mint:#9BFF9B;--mint-2:#7DF57D;--coral:#FE8E6E;--coral-t:#E2633F;--ink:#0E4961;--ink-2:#2E5E72;--ink-3:#5A7D8B;--off:#FAF6F0;--line:#ECE6DC;--paper:#FFFFFF;--dark:#111111;--green:#1F9E54;
+ --font:'Poppins',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;--m:clamp(22px,6vw,88px);color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--off);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1264px;margin:0 auto;padding-left:max(var(--m),env(safe-area-inset-left,0px));padding-right:max(var(--m),env(safe-area-inset-right,0px))}
+.lbl{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+.lbl.c{color:var(--coral-t)}.lbl.m{color:var(--mint)}
+.h2{font-size:clamp(36px,5.6vw,80px);font-weight:800;letter-spacing:-.045em;line-height:.95}
+.mk{background:linear-gradient(transparent 58%,var(--mint) 58%,var(--mint) 92%,transparent 92%);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.lead{font-size:clamp(17px,1.4vw,19px);line-height:1.6;color:var(--ink-2);max-width:46ch}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 30px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
+.cta:hover{transform:translateY(-3px)}
+.cta-mint{background:var(--mint);color:var(--ink);box-shadow:0 12px 30px rgba(155,255,155,.25)}
+.cta-mint:hover{background:var(--mint-2)}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* cabeçalho em pílula */
+.hd{position:fixed;z-index:50;top:16px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:26px;padding:7px 7px 7px 22px;border-radius:999px;background:rgba(17,17,17,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.1);color:#fff;font-size:14px;white-space:nowrap;transition:background .4s,color .4s,border-color .4s}
+.hd.light{background:rgba(255,255,255,.85);color:var(--ink);border-color:var(--line)}
+.hd b{font-weight:800;font-size:18px;letter-spacing:-.02em}
+.hd nav{display:flex;gap:22px}.hd nav a{text-decoration:none;opacity:.8}.hd nav a:hover{opacity:1}
+.hd .go{background:var(--mint);color:var(--ink);text-decoration:none;font-weight:700;border-radius:999px;padding:10px 18px}
+@media (max-width:820px){.hd{left:12px;right:12px;transform:none;justify-content:space-between;gap:12px}.hd nav{display:none}.hd .go{padding:9px 14px;font-size:13px}}
+
+/* 1 · a noite */
+.night{position:relative;height:300vh;background:var(--dark);color:#fff}
+.n-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.n-in{position:relative;height:100%;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px;padding-top:70px}
+.clock{position:absolute;right:-3vw;top:50%;transform:translateY(-50%);font-weight:800;font-size:min(33vw,520px);letter-spacing:-.065em;line-height:.8;color:#212121;user-select:none;font-variant-numeric:tabular-nums;pointer-events:none}
+.n-copy{position:relative;z-index:2;display:flex;flex-direction:column;gap:24px}
+.n-eye{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mint)}
+.n-eye i{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 6px rgba(155,255,155,.15);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 11px rgba(155,255,155,0)}}
+.n-copy h1{font-size:clamp(48px,7.2vw,112px);font-weight:800;letter-spacing:-.05em;line-height:.9}
+.n-copy h1 em{font-style:normal;color:var(--mint);display:block}
+.n-copy h1 .w{display:inline-block;animation:rise 1s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d)}
+@keyframes rise{from{opacity:0;transform:translateY(50px)}to{opacity:1;transform:none}}
+.n-lead{font-size:clamp(17px,1.4vw,19px);line-height:1.6;color:rgba(255,255,255,.7);max-width:36ch}
+.n-lead b{color:#fff}
+.n-row{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
+.n-row .pr{font-weight:600;color:#fff;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:2px;text-decoration:none}
+.n-art{position:relative;z-index:2;height:min(680px,80vh)}
+.phone{width:min(290px,64vw);aspect-ratio:390/844;border-radius:44px;background:#000;padding:10px;box-shadow:0 0 0 1px #2B2B2B,0 40px 90px rgba(0,0,0,.55)}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:34px}
+.n-art .phone{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-3deg);box-shadow:0 0 0 1px #2B2B2B,0 40px 90px rgba(0,0,0,.6),0 0 140px rgba(155,255,155,calc(.06 + var(--p,0)*.16))}
+.ntf{position:absolute;display:flex;gap:12px;align-items:center;background:rgba(30,30,30,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #2E2E2E;border-radius:20px;padding:13px 16px;width:300px;box-shadow:0 20px 44px rgba(0,0,0,.5);opacity:0;transform:translateY(22px) scale(.95);transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1)}
+.ntf.on{opacity:1;transform:none}
+.ntf .ic{width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:var(--mint);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:14px}
+.ntf.c .ic{background:var(--coral);color:#fff}
+.ntf div{font-size:13px;color:rgba(255,255,255,.62);line-height:1.35}.ntf b{display:block;color:#fff;font-size:14.5px}
+.ntf small{position:absolute;right:14px;top:11px;font-size:11px;color:rgba(255,255,255,.42);font-variant-numeric:tabular-nums}
+.t1{left:-8%;top:9%}.t2{right:-6%;top:28%}.t3{left:-4%;top:50%}.t4{right:-2%;top:70%}
+.hint{position:absolute;left:var(--m);bottom:26px;z-index:2;font-size:13px;letter-spacing:.08em;color:rgba(255,255,255,.45);transition:opacity .4s}
+.sunrise{position:absolute;inset:0;z-index:6;background:var(--mint);clip-path:circle(calc(var(--s,0)*150%) at 50% 110%);display:flex;align-items:center;justify-content:center;text-align:center;pointer-events:none;padding:0 22px}
+.sunrise div{opacity:calc((var(--s,0) - .55)*3);transform:translateY(calc((1 - var(--s,0))*40px))}
+.sunrise small{display:block;font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-bottom:10px}
+.sunrise strong{display:block;font-size:clamp(44px,7vw,110px);font-weight:800;letter-spacing:-.05em;line-height:.92;color:var(--ink)}
+.sunrise span{display:block;margin-top:18px;font-size:clamp(17px,1.5vw,20px);color:var(--ink-2)}
+@media (max-width:860px){.n-in{grid-template-columns:1fr;align-content:start;gap:8px;padding-top:86px}.n-copy{gap:16px}.n-copy h1{font-size:clamp(40px,11vw,60px)}.n-lead{font-size:16px}.n-art{position:absolute;left:0;right:0;bottom:-46%;height:80%}.n-art .phone{width:210px;opacity:.9}.ntf{width:236px;padding:10px 12px}.ntf .ic{width:32px;height:32px;flex-basis:32px}.ntf b{font-size:13px}.ntf div{font-size:11.5px}.t1{left:4%;top:-4%}.t2{right:3%;top:8%}.t3{left:4%;top:20%}.t4{right:3%;top:32%}.clock{font-size:52vw;top:auto;bottom:10%;transform:none;right:-6vw}.hint{display:none}}
+
+/* 2 · frase que acende */
+.say{background:var(--mint);padding-block:clamp(90px,14vw,180px)}
+.say p{font-size:clamp(30px,4.6vw,66px);font-weight:700;letter-spacing:-.035em;line-height:1.12;color:var(--ink);max-width:22ch}
+.say p .w{opacity:.16;transition:opacity .35s}
+.say p .w.on{opacity:1}
+.say p .k{font-weight:800}
+
+/* 3 · as aplicações (telemóvel preso) */
+.apps{background:var(--off)}
+.a-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,100px)}
+.a-phone{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;justify-content:center}
+.a-phone .phone{position:relative;width:min(310px,70vw)}
+.a-phone .phone img{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);opacity:0;transition:opacity .7s ease,transform .7s ease;transform:scale(1.03)}
+.a-phone .phone img.on{opacity:1;transform:none}
+.a-phone .tag{position:absolute;bottom:12%;left:50%;transform:translateX(-50%);background:var(--dark);color:var(--mint);border-radius:999px;padding:9px 18px;font-size:14px;font-weight:700;white-space:nowrap;box-shadow:0 14px 30px rgba(0,0,0,.2)}
+.a-steps{padding-block:18vh}
+.a-step{min-height:88vh;display:flex;flex-direction:column;justify-content:center;gap:20px;opacity:.28;transition:opacity .5s}
+.a-step.on{opacity:1}
+.a-step h2{font-size:clamp(32px,4.2vw,60px);font-weight:800;letter-spacing:-.045em;line-height:.98}
+.m-only{display:none}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.list li{display:flex;gap:12px;align-items:flex-start;font-size:16px;color:var(--ink-2)}
+.list li::before{content:"✓";flex:0 0 26px;height:26px;border-radius:50%;background:var(--mint);color:var(--ink);display:grid;place-items:center;font-size:13px;font-weight:800;margin-top:1px}
+.list b{color:var(--ink)}
+.pricechip{display:inline-flex;align-items:baseline;gap:8px;align-self:flex-start;background:var(--dark);color:#fff;border-radius:999px;padding:9px 18px;font-size:14px}
+.pricechip b{font-size:20px;color:var(--mint)}
+.note{font-size:14px;color:var(--ink-3);max-width:52ch}
+.try{font-weight:700;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--mint);align-self:flex-start;padding-bottom:2px}
+@media (max-width:860px){.a-grid{grid-template-columns:1fr}.a-phone{display:none}.m-only{display:block!important;width:min(230px,62vw);margin:0 auto 8px;transform:rotate(-2deg)}.a-steps{padding-block:2vh 8vh}.a-step{min-height:auto;padding-block:46px;opacity:1}}
+
+/* 4 · o talão */
+.bill{position:relative;height:260vh;background:var(--paper)}
+.b-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.b-in{height:100%;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.b-copy{display:flex;flex-direction:column;gap:22px;position:relative;z-index:3}
+.b-copy .h2{color:var(--ink-2)}
+.b-copy .h2 .mk{color:var(--ink)}
+.b-count{display:flex;gap:30px;flex-wrap:wrap;margin-top:6px}
+.b-count div{font-size:14px;color:var(--ink-3)}
+.b-count b{display:block;font-size:clamp(30px,3.4vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums}
+.b-count .them b{color:var(--coral-t)}.b-count .us b{color:var(--ink)}
+.b-art{position:relative;height:100%;-webkit-mask:linear-gradient(transparent,#000 12%,#000 82%,transparent);mask:linear-gradient(transparent,#000 12%,#000 82%,transparent)}
+.receipt{position:absolute;left:50%;top:0;width:330px;margin-left:-165px;background:#fff;padding:30px 28px 40px;box-shadow:0 30px 60px rgba(14,73,97,.14),0 0 0 1px var(--line);font-size:14.5px;transform:translateY(calc(30vh - var(--b,0)*var(--h,1200px))) rotate(2.5deg)}
+.receipt h3{font-size:15px;letter-spacing:.14em;text-transform:uppercase;text-align:center}
+.receipt .sub{text-align:center;font-size:12px;color:#8A8A8A;margin-bottom:16px}
+.li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #E5E0D6;color:var(--ink-2)}
+.li b{color:var(--ink);font-weight:600}
+.yr{margin:14px 0 4px;font-size:12px;font-weight:700;letter-spacing:.12em;color:#9A9A9A}
+.cut{position:absolute;z-index:4;left:0;right:-40vw;top:62%;border-top:2px dashed var(--coral);opacity:calc((var(--b,0) - .72)*6)}
+.cut span{position:absolute;left:calc(8% + var(--b,0)*30%);top:-19px;width:36px;height:36px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font-size:17px;transform:rotate(-90deg)}
+.stamp{position:absolute;z-index:5;right:2%;top:52%;width:210px;height:210px;border-radius:50%;background:var(--mint);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:7px solid #fff;box-shadow:0 22px 44px rgba(14,73,97,.22);opacity:0;transform:rotate(-14deg) scale(1.6);transition:opacity .35s ease,transform .45s cubic-bezier(.2,1.4,.4,1)}
+.stamp.on{opacity:1;transform:rotate(-10deg) scale(1)}
+.stamp small{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.stamp b{font-size:54px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.stamp em{font-style:normal;font-size:13px;font-weight:600}
+@media (max-width:860px){.bill{height:240vh}.b-in{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:0;padding-top:84px;align-items:stretch}.b-copy{gap:12px}.b-copy .lead{display:none}.b-count{gap:22px}.b-art{height:100%;min-height:46vh}.receipt{width:270px;margin-left:-135px;font-size:13px}.stamp{width:150px;height:150px;right:0;top:40%}.stamp b{font-size:38px}.cut{top:52%}}
+
+/* 5 · Stela */
+.voice{background:var(--dark);color:#fff;padding-block:clamp(80px,11vw,140px)}
+.v-grid{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:clamp(36px,7vw,100px);align-items:center}
+.v-vid{aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:#000;box-shadow:0 0 0 1px #2B2B2B,0 30px 70px rgba(0,0,0,.5);transform:rotate(-2deg)}
+.v-vid.in{transform:rotate(-2deg)}
+.v-vid video{width:100%;height:100%;object-fit:cover;display:block}
+.v-q{font-size:clamp(28px,3.6vw,52px);font-weight:800;letter-spacing:-.04em;line-height:1.05;margin-top:18px}
+.v-q em{font-style:normal;color:var(--mint)}
+.v-who{margin-top:26px;font-size:15px;color:rgba(255,255,255,.6);max-width:46ch}.v-who b{display:block;color:#fff;font-size:18px}
+@media (max-width:760px){.v-grid{grid-template-columns:1fr}.v-vid,.v-vid.in{max-width:270px;margin:0 auto;transform:none}}
+
+/* 6 · preço */
+.price{padding-block:clamp(80px,11vw,140px);background:var(--off)}
+.plans{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:18px;margin-top:46px}
+.plan{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:30px;display:flex;flex-direction:column;gap:14px;box-shadow:0 14px 34px rgba(14,73,97,.07)}
+.plan.main{background:var(--dark);color:#fff;border-color:var(--dark)}
+.plan.main .list li{color:rgba(255,255,255,.78)}
+.plan .badge{position:absolute;top:-14px;left:28px;background:var(--mint);color:var(--ink);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:6px 14px}
+.plan h3{font-size:20px;font-weight:700}
+.plan .v{font-size:54px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.plan.main .v{color:var(--mint)}
+.plan .v small{display:block;margin-top:8px;font-size:14px;font-weight:600;letter-spacing:0;opacity:.7}
+.terms{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+.terms span{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:8px 16px;font-size:14px;color:var(--ink-2)}
+@media (max-width:900px){.plans{grid-template-columns:1fr;gap:26px}}
+
+/* 7 · passos + perguntas */
+.how{padding-block:clamp(80px,11vw,140px);background:var(--paper)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:46px}
+.step{border-top:2px solid var(--ink);padding-top:18px}
+.step .num{font-size:15px;font-weight:800;color:var(--green);letter-spacing:.06em}
+.step h3{font-size:22px;font-weight:800;letter-spacing:-.03em;margin:6px 0 8px}
+.step p{font-size:15px;color:var(--ink-2)}
+@media (max-width:860px){.steps{grid-template-columns:1fr 1fr}}@media (max-width:520px){.steps{grid-template-columns:1fr}}
+.faq{max-width:860px;margin-top:40px}
+details{border-top:1px solid var(--line);padding:20px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--green);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:10px;color:var(--ink-2);max-width:64ch}
+
+/* 8 · fecho */
+.close{position:relative;background:var(--dark);color:#fff;text-align:center;padding-block:clamp(100px,14vw,180px);overflow:hidden}
+.close .big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:min(40vw,560px);font-weight:800;letter-spacing:-.07em;color:#1B1B1B;line-height:.8;pointer-events:none;white-space:nowrap}
+.close .wrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:24px}
+.close .h2{max-width:15ch}
+.close .h2 em{font-style:normal;color:var(--mint)}
+.close p{color:rgba(255,255,255,.7);max-width:44ch;font-size:clamp(17px,1.4vw,19px)}
+footer{background:var(--dark);color:rgba(255,255,255,.5);border-top:1px solid #222;padding-block:24px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+footer a{color:#fff}
+
+@media (prefers-reduced-motion:reduce){
+ .rv{opacity:1;transform:none;transition:none}
+ .n-copy h1 .w{animation:none}
+ .night{height:auto}.n-stage{position:relative;height:auto;min-height:100vh}.sunrise{display:none}
+ .ntf{opacity:1;transform:none;transition:none}
+ .say p .w{opacity:1}
+ .bill{height:auto}.b-stage{position:relative;height:auto;padding-block:100px}.receipt{transform:rotate(2.5deg);position:relative;left:auto;margin:0 auto}.b-art{height:520px;overflow:hidden}.stamp{opacity:1;transform:rotate(-10deg)}.cut{opacity:1}
+ html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="hd" id="hd">
+  <b>a.estrategista</b>
+  <nav><a href="#apps">Aplicações</a><a href="#conta">A conta</a><a href="#preco">Preço</a><a href="https://sites.simthaisa.com/">Sites</a></nav>
+  <a class="go" href="https://sites.simthaisa.com/demo/painel/">Ver a demonstração</a>
+</header>
+
+<!-- 1 · a noite -->
+<section class="night" id="night">
+  <div class="n-stage">
+    <div class="clock" id="clock" aria-hidden="true">23:00</div>
+    <div class="wrap n-in">
+      <div class="n-copy">
+        <span class="n-eye"><i></i>Para estética, salões e cabeleireiros</span>
+        <h1><span class="w" style="--d:.05s">Enquanto</span> <span class="w" style="--d:.15s">dorme,</span> <em><span class="w" style="--d:.3s">a agenda</span> <span class="w" style="--d:.42s">enche-se.</span></em></h1>
+        <p class="n-lead">As clientes marcam sozinhas, a qualquer hora. De manhã está tudo na agenda, e cada marcação cobrada entra na caixa. <b>Sem mensalidade.</b></p>
+        <div class="n-row"><a class="cta cta-mint" href="https://sites.simthaisa.com/demo/painel/">Ver a demonstração →</a><a class="pr" href="#preco">370 € · pagamento único</a></div>
+      </div>
+      <div class="n-art" aria-hidden="true">
+        <div class="phone"><img src="../pub/aplicacoes/painel.jpg" alt="" width="390" height="844"></div>
+        <div class="ntf t1" data-at=".08"><span class="ic">+1</span><div><b>Nova marcação</b>Coloração · sábado, às 10:00</div><small>23:12</small></div>
+        <div class="ntf t2" data-at=".26"><span class="ic">+1</span><div><b>Nova marcação</b>Manicure gel · sábado, às 11:30</div><small>01:05</small></div>
+        <div class="ntf t3" data-at=".44"><span class="ic">✓</span><div><b>Confirmação enviada</b>por e-mail à Rita P.</div><small>02:47</small></div>
+        <div class="ntf t4 c" data-at=".6"><span class="ic">+1</span><div><b>Nova marcação</b>Madeixas · segunda, às 14:00</div><small>05:31</small></div>
+      </div>
+    </div>
+    <div class="hint" id="hint">↓ Role para ver a noite passar</div>
+    <div class="sunrise" aria-hidden="true"><div><small>07:00 · Bom dia</small><strong>A agenda<br>já está feita.</strong><span>3 marcações novas enquanto dormia. Nenhuma mensagem para responder.</span></div></div>
+  </div>
+</section>
+
+<!-- 2 · a frase -->
+<section class="say">
+  <div class="wrap">
+    <span class="lbl" style="color:var(--ink-2)">O dia a dia de quem atende</span>
+    <p id="say" style="margin-top:22px">Parar o atendimento para responder "tem vaga?". A cliente que se esquece e deixa o horário vazio. As contas que no fim do mês não batem. <span class="k">Isto acaba aqui.</span></p>
+  </div>
+</section>
+
+<!-- 3 · as aplicações -->
+<section class="apps" id="apps">
+  <div class="wrap a-grid">
+    <div class="a-phone">
+      <div class="phone">
+        <img class="on" src="../pub/aplicacoes/painel.jpg" alt="Agenda do painel de marcações" loading="lazy" width="390" height="844">
+        <img src="../pub/aplicacoes/financeiro.jpg" alt="Caixa de hoje no financeiro" loading="lazy" width="390" height="844">
+        <img src="../pub/aplicacoes/assistente.jpg" alt="Assistente a conciliar o extrato do banco" loading="lazy" width="390" height="844">
+      </div>
+      <span class="tag" id="atag">Marcações online</span>
+    </div>
+    <div class="a-steps">
+      <div class="a-step" data-t="Marcações online">
+        <div class="phone m-only"><img src="../pub/aplicacoes/painel.jpg" alt="Agenda do painel de marcações" loading="lazy" width="390" height="844"></div>
+        <span class="lbl">Aplicação 1 · Marcações online</span>
+        <h2>As clientes marcam <span class="mk">sozinhas</span>. Só tem de atender.</h2>
+        <p class="lead">Escolhem o serviço, a profissional e o horário livre no seu site, e a marcação entra na agenda na hora.</p>
+        <ul class="list">
+          <li><span><b>Agenda de cada profissional</b>, por dia ou em lista</span></li>
+          <li><span><b>Confirmação por e-mail</b> à cliente e aviso de marcação nova para si</span></li>
+          <li><span><b>Lembrete por WhatsApp</b> já escrito na véspera: só toca em enviar</span></li>
+          <li><span><b>Ficha de cada cliente</b> com histórico, notas e faltas</span></li>
+          <li><span><b>Relatórios</b>: o que mais sai, faltas e clientes a recuperar</span></li>
+        </ul>
+        <a class="try" href="https://sites.simthaisa.com/demo/painel/">Experimentar o painel →</a>
+      </div>
+      <div class="a-step" data-t="Gestão financeira">
+        <div class="phone m-only"><img src="../pub/aplicacoes/financeiro.jpg" alt="Caixa de hoje no financeiro" loading="lazy" width="390" height="844"></div>
+        <span class="lbl">Aplicação 2 · Gestão financeira</span>
+        <h2>Saiba quanto ficou <span class="mk">de verdade</span>.</h2>
+        <p class="lead">Ligada à agenda: toca em Cobrar e o valor entra sozinho na caixa, na comissão de quem atendeu e, se a cliente ficar a dever, em A receber.</p>
+        <ul class="list">
+          <li><span><b>Caixa do dia</b> por forma de pagamento, com o fecho da gaveta</span></li>
+          <li><span><b>Contas a pagar</b> com aviso antes de vencer</span></li>
+          <li><span><b>Comissões</b> sozinhas, e cada profissional vê só a sua</span></li>
+          <li><span><b>Taxas do cartão e do MB Way</b> descontadas, IVA separado</span></li>
+        </ul>
+        <span class="pricechip">Mais <b>190 €</b> pagamento único</span>
+      </div>
+      <div class="a-step" data-t="Assistente">
+        <div class="phone m-only"><img src="../pub/aplicacoes/assistente.jpg" alt="Assistente a conciliar o extrato do banco" loading="lazy" width="390" height="844"></div>
+        <span class="lbl">Dentro do financeiro · Assistente</span>
+        <h2>Envia o extrato. Ele <span class="mk">confere tudo</span>.</h2>
+        <p class="lead">Compara cada movimento do banco com a caixa e com as contas. Aprende cada fornecedor à primeira vez e avisa o que ficou na caixa mas não entrou no banco.</p>
+        <ul class="list">
+          <li><span>Pergunte <b>"quanto entrou hoje?"</b> ou <b>"quem me deve?"</b></span></li>
+          <li><span>Lança contas em conversa, sem formulários</span></li>
+        </ul>
+        <a class="try" href="https://sites.simthaisa.com/demo/financeiro/">Experimentar o financeiro →</a>
+        <p class="note">Não emite faturas: em Portugal, só programa certificado. Ligamos ao seu (Moloni, InvoiceXpress ou Vendus) e a fatura sai com um clique.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · o talão -->
+<section class="bill" id="conta">
+  <div class="b-stage">
+    <div class="wrap b-in">
+      <div class="b-copy">
+        <span class="lbl c">A conta</span>
+        <h2 class="h2">Há contas que nunca acabam. <span class="mk">Esta acaba.</span></h2>
+        <p class="lead">Uma agenda com mensalidade custa, em média, 25 € por mês. Todos os meses, enquanto a usar.</p>
+        <div class="b-count">
+          <div class="them"><b id="tot">25 €</b>com mensalidade</div>
+          <div class="us"><b>370 €</b>connosco, uma vez</div>
+        </div>
+      </div>
+      <div class="b-art" aria-hidden="true">
+        <div class="receipt" id="receipt"></div>
+        <div class="cut"><span>✂</span></div>
+        <div class="stamp" id="stamp"><small>a.estrategista</small><b>370 €</b><em>uma vez · com site</em></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · Stela -->
+<section class="voice">
+  <div class="wrap v-grid">
+    <div class="v-vid rv"><video src="../pub/depoimento-stela.mp4" poster="../pub/depoimento-stela.jpg" controls playsinline preload="none" aria-label="Vídeo da Stela Cristina a contar como foi"></video></div>
+    <div class="rv">
+      <span class="lbl m">Quem já usa</span>
+      <p class="v-q">“Fizemos um painel de marcações <em>extraordinário</em>.”</p>
+      <div class="v-who"><b>Stela Cristina</b>Clínica de estética · Portugal. Hoje as clientes dela marcam online, e o painel trouxe o histórico da agenda antiga.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · preço -->
+<section class="price" id="preco">
+  <div class="wrap">
+    <span class="lbl rv">Preço</span>
+    <h2 class="h2 rv" style="margin-top:12px">Escolha o que o seu espaço precisa.</h2>
+    <div class="plans">
+      <div class="plan main rv"><span class="badge">O essencial</span>
+        <h3>Marcações online + site</h3>
+        <div class="v">370 €<small>pagamento único</small></div>
+        <ul class="list">
+          <li><span>Site com a sua marca, fotografias e avaliações</span></li>
+          <li><span>Marcação online e painel da equipa</span></li>
+          <li><span>Até 6 profissionais</span></li>
+          <li><span>Alojamento sem custo extra</span></li>
+          <li><span>Pronto em até 5 dias</span></li>
+        </ul>
+      </div>
+      <div class="plan rv" style="transition-delay:.1s">
+        <h3>Gestão financeira</h3>
+        <div class="v">+190 €<small>pagamento único</small></div>
+        <ul class="list">
+          <li><span>Caixa, contas, comissões e relatórios</span></li>
+          <li><span>Conciliação do extrato do banco</span></li>
+          <li><span>Assistente em conversa</span></li>
+        </ul>
+      </div>
+      <div class="plan rv" style="transition-delay:.2s">
+        <h3>Ligação à faturação</h3>
+        <div class="v">+90 €<small>pagamento único</small></div>
+        <ul class="list">
+          <li><span>Liga ao seu programa certificado (Moloni, InvoiceXpress, Vendus)</span></li>
+          <li><span>A fatura sai com um clique</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="terms rv">
+      <span>Sem mensalidade</span>
+      <span>Domínio à parte, cerca de 15 € por ano, em seu nome</span>
+      <span>Sinal de 100 € e o resto na entrega, ou metade e metade</span>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · passos e perguntas -->
+<section class="how">
+  <div class="wrap">
+    <span class="lbl rv">Como funciona</span>
+    <h2 class="h2 rv" style="margin-top:12px">Do primeiro contacto ao espaço a funcionar.</h2>
+    <div class="steps">
+      <div class="step rv"><span class="num">01</span><h3>Mostramos</h3><p>Uma demonstração com o nome e as fotografias do seu espaço.</p></div>
+      <div class="step rv" style="transition-delay:.08s"><span class="num">02</span><h3>Ajustamos</h3><p>Serviços, preços, horários e equipa, como já trabalha.</p></div>
+      <div class="step rv" style="transition-delay:.16s"><span class="num">03</span><h3>Vai para o ar</h3><p>Em até 5 dias, com o seu domínio e um código para cada pessoa.</p></div>
+      <div class="step rv" style="transition-delay:.24s"><span class="num">04</span><h3>Acompanhamos</h3><p>Ensinamos a equipa e ficamos por perto.</p></div>
+    </div>
+    <h2 class="h2 rv" style="margin-top:clamp(80px,10vw,130px);font-size:clamp(32px,4.2vw,56px)">Antes de decidir</h2>
+    <div class="faq">
+      <details><summary>Há mesmo mensalidade nenhuma?</summary><p>Nenhuma. Paga a aplicação uma vez. O único custo que se repete é o domínio (o endereço do site), cerca de 15 € por ano, pago diretamente à plataforma e em seu nome.</p></details>
+      <details><summary>Já uso outra agenda. Perco as minhas clientes?</summary><p>Não. Trazemos as suas clientes e o histórico para o painel novo, como fizemos com a Stela, que vinha de outra agenda.</p></details>
+      <details><summary>Funciona no telemóvel?</summary><p>Sim. O painel e o financeiro foram feitos para o telemóvel, e também abrem no computador.</p></details>
+      <details><summary>As mensagens de WhatsApp saem sozinhas?</summary><p>O painel deixa a mensagem já escrita (confirmação, lembrete, parabéns) e quem atende só toca em enviar, pelo WhatsApp do próprio espaço. A confirmação por e-mail sai sozinha.</p></details>
+      <details><summary>Emite faturas?</summary><p>Não. Em Portugal, a fatura só pode sair de um programa certificado pelas Finanças. Ligamos o sistema ao seu programa (Moloni, InvoiceXpress ou Vendus) por mais 90 €, e a fatura sai com um clique.</p></details>
+      <details><summary>E se tiver mais de 6 profissionais?</summary><p>Também fazemos: combinamos à parte, conforme o tamanho da equipa.</p></details>
+      <details><summary>Quantas clientes aguenta?</summary><p>Testámos 100 pessoas a marcar ao mesmo tempo, sem nenhum erro, e duas clientes nunca ficam com o mesmo horário.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · fecho -->
+<section class="close">
+  <div class="big" aria-hidden="true">24h</div>
+  <div class="wrap">
+    <h2 class="h2 rv">A agenda aberta <em>24 horas</em>. O seu telemóvel em silêncio.</h2>
+    <p class="rv">Preparamos uma demonstração com o nome e as fotografias do seu espaço, para ver qual é a melhor opção para si.</p>
+    <a class="cta cta-mint rv" href="https://wa.me/5541987815744?text=Ol%C3%A1!%20Quero%20ver%20a%20demonstra%C3%A7%C3%A3o%20com%20o%20meu%20espa%C3%A7o.">Pedir a minha demonstração →</a>
+  </div>
+</section>
+<footer><div class="wrap"><span>a.estrategista · Thaisa Siqueira</span><a href="https://sites.simthaisa.com/">Ver os sites que criámos →</a></div></footer>
+
+<script>
+(function(){
+ var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+ var clamp=function(v){return v<0?0:v>1?1:v};
+ function prog(el){var r=el.getBoundingClientRect(),h=el.offsetHeight-innerHeight;return h>0?clamp(-r.top/h):0}
+
+ /* frase palavra a palavra */
+ var say=$('#say');
+ (function split(node){[].slice.call(node.childNodes).forEach(function(n){
+  if(n.nodeType===3){var f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;if(/^\s+$/.test(t))f.appendChild(document.createTextNode(t));else{var s=document.createElement('span');s.className='w';s.textContent=t;f.appendChild(s)}});n.parentNode.replaceChild(f,n)}
+  else split(n)})})(say);
+ var words=$$('#say .w');
+
+ /* talão: 36 meses */
+ var M=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'],h='<h3>Agenda com mensalidade</h3><div class="sub">talão · a pagar todos os meses</div>';
+ for(var y=0;y<3;y++){h+='<div class="yr">'+(2027+y)+'</div>';for(var m=0;m<12;m++)h+='<div class="li"><span>'+M[m]+'</span><b>25,00 €</b></div>'}
+ h+='<div class="li"><span>…</span><b>…</b></div>';
+ var rc=$('#receipt');rc.innerHTML=h;
+
+ var night=$('#night'),clock=$('#clock'),hint=$('#hint'),sun=$('.sunrise'),stage=$('.n-stage'),ntf=$$('.ntf'),hd=$('#hd');
+ var bill=$('#conta'),tot=$('#tot'),stamp=$('#stamp'),voice=$('.voice'),close=$('.close');
+ var steps=$$('.a-step'),imgs=$$('.a-phone img'),atag=$('#atag');
+
+ function hhmm(p){var mins=23*60+Math.round(p*8*60);mins%=1440;var hh=Math.floor(mins/60),mm=mins%60;return (hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm}
+ function frame(){
+  var p=prog(night),pn=clamp(p/.72),ps=clamp((p-.72)/.24);
+  clock.textContent=hhmm(pn);
+  stage.style.setProperty('--p',pn);
+  ntf.forEach(function(n){n.classList.toggle('on',pn>=+n.dataset.at)});
+  sun.style.setProperty('--s',ps);
+  hint.style.opacity=p>.04?0:1;
+  var nb=night.getBoundingClientRect().bottom,vb=voice.getBoundingClientRect(),cb=close.getBoundingClientRect();
+  var dark=(nb>60&&ps<.6)||(vb.top<60&&vb.bottom>60)||(cb.top<60);
+  hd.classList.toggle('light',!dark);
+  var sr=say.getBoundingClientRect(),sp=clamp((innerHeight*.85-sr.top)/(sr.height+innerHeight*.35));
+  var k=Math.round(sp*words.length);words.forEach(function(w,i){w.classList.toggle('on',i<k)});
+  var cur=0;steps.forEach(function(s,i){if(s.getBoundingClientRect().top<innerHeight*.55)cur=i});
+  steps.forEach(function(s,i){s.classList.toggle('on',i===cur)});
+  imgs.forEach(function(im,i){im.classList.toggle('on',i===cur)});
+  atag.textContent=steps[cur].getAttribute('data-t');
+  var b=prog(bill),bb=clamp(b/.8);
+  rc.style.setProperty('--h',(rc.offsetHeight-innerHeight*.45)+'px');
+  bill.style.setProperty('--b',bb);rc.style.setProperty('--b',bb);
+  tot.textContent=(Math.max(1,Math.round(bb*36))*25).toLocaleString('pt-PT')+' €';
+  stamp.classList.toggle('on',b>.8);
+ }
+ if(!RM){var tk=false;addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(function(){frame();tk=false})}},{passive:true});addEventListener('resize',frame);frame()}
+ else{words.forEach(function(w){w.classList.add('on')});tot.textContent='900 €';stamp.classList.add('on');clock.textContent='07:00';hd.classList.add('light')}
+
+ if('IntersectionObserver' in window&&!RM){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});$$('.rv').forEach(function(el){io.observe(el)})}
+ else $$('.rv').forEach(function(el){el.classList.add('in')});
+})();
+</script>
+</body>
+</html>
