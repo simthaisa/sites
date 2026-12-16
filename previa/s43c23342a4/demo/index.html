@@ -106,7 +106,7 @@ document.addEventListener('click',function(e){var x=e.target.closest('[data-go]'
 addEventListener('popstate',function(){show(location.hash.slice(1),true)});
 show(location.hash.slice(1),true);
 setTimeout(function(){carrega(fs);carrega(fa)},1200);
-function nova(){try{fa.contentWindow.location.reload()}catch(_){fa.src='painel.html'}
+function nova(){try{if(fa.contentWindow.location.href==='about:blank')throw 0;fa.contentWindow.location.reload()}catch(_){fa.src=fa.dataset.src}
   if(b.dataset.v==='app')return;to.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){to.classList.remove('on')},6000)}
 var t0=Date.now();addEventListener('storage',function(e){if(Date.now()-t0<8000||!e.newValue||e.newValue===e.oldValue)return;if(e.key&&e.key.indexOf('demo_marc_')===0)nova()});
 function liga(f,sel,v){f.addEventListener('load',function(){try{f.contentDocument.addEventListener('click',function(e){
