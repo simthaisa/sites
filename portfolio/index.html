@@ -288,6 +288,22 @@ main{position:relative}
 .contact .contact-in{position:relative;z-index:1}
 .bloom{position:absolute;left:var(--bx,10%);top:0;width:260vmax;height:260vmax;border-radius:50%;background:var(--mint);transform:translate(-50%,-50%) scale(0);will-change:transform}
 @media (prefers-reduced-motion:reduce){.pen-hero{height:auto}.pen-sticky{position:relative;height:auto;padding-block:80px}.pen-real{clip-path:none}.pen-svg,.pen-cursor,.pen-label,.pen-bits,.scroll-hint{display:none}.pen-tilt{position:relative;left:auto;top:auto;transform:none!important;margin:0 auto}.bloom{transform:translate(-50%,-50%) scale(1)}}
+
+/* fileira com rolagem lateral */
+.rail{position:relative}
+.grid.row,.sgrid.row{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 2px 18px;scrollbar-width:none}
+.grid.row::-webkit-scrollbar,.sgrid.row::-webkit-scrollbar{display:none}
+.grid.row>*,.sgrid.row>*{flex:0 0 calc((100% - 48px)/3);scroll-snap-align:start}
+@media(max-width:900px){.grid.row>*,.sgrid.row>*{flex-basis:calc((100% - 24px)/2)}}
+@media(max-width:600px){.grid.row>*,.sgrid.row>*{flex-basis:86%}}
+.rail-b{position:absolute;top:38%;z-index:2;width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:var(--mint);font-size:24px;cursor:pointer;box-shadow:0 8px 20px rgba(14,73,97,.25);display:flex;align-items:center;justify-content:center;transition:opacity .2s}
+.rail-b.prev{left:-22px}.rail-b.next{right:-22px}
+.rail-b:disabled{opacity:0;pointer-events:none}
+.rail.all .rail-b{display:none}
+@media(max-width:700px){.rail-b{display:none}}
+.rail-foot{display:flex;justify-content:center;margin-top:14px}
+.rail-all{border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:12px 26px;font-weight:700;font-size:15px;cursor:pointer}
+.rail-all:hover{background:var(--ink);color:var(--mint)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -407,7 +423,8 @@ main{position:relative}
         <h2 class="sec-t" data-t="work_t"></h2>
         <div class="filters" id="filters"></div>
       </div>
-      <div class="grid" id="grid"></div>
+      <div class="rail" data-rail="grid"><button class="rail-b prev" type="button" aria-label="Previous">‹</button><div class="grid row" id="grid"></div><button class="rail-b next" type="button" aria-label="Next">›</button></div>
+      <div class="rail-foot"><button class="rail-all" type="button" data-for="grid"></button></div>
     </div>
   </section>
 
@@ -416,7 +433,8 @@ main{position:relative}
     <div class="wrap">
       <h2 class="sec-t" data-t="sites_t"></h2>
       <p class="sec-l" data-t="sites_l"></p>
-      <div class="sgrid" id="sgrid"></div>
+      <div class="rail" data-rail="sgrid"><button class="rail-b prev" type="button" aria-label="Previous">‹</button><div class="sgrid row" id="sgrid"></div><button class="rail-b next" type="button" aria-label="Next">›</button></div>
+      <div class="rail-foot"><button class="rail-all" type="button" data-for="sgrid"></button></div>
     </div>
   </section>
 
@@ -638,6 +656,26 @@ document.addEventListener('keydown',e=>{
 });
 const q=new URL(location).searchParams.get('lang');
 if(q==='en'||q==='pt'||q==='es'){setLang(q);$('#gate').hidden=true}else{setLang('en')}
+/* fileiras: 3 por vez, rolagem lateral e Ver todos */
+(function(){
+  const lab=()=>({en:['See all','Show less'],pt:['Ver todos','Ver menos'],es:['Ver todos','Ver menos']}[document.documentElement.lang.slice(0,2)]||['See all','Show less']);
+  function upd(r){const t=r.querySelector('.row,.grid,.sgrid');const p=r.querySelector('.prev'),n=r.querySelector('.next');if(!t||r.classList.contains('all'))return;
+    p.disabled=t.scrollLeft<=4;n.disabled=t.scrollLeft>=t.scrollWidth-t.clientWidth-4}
+  function labels(){document.querySelectorAll('.rail-all').forEach(b=>{const r=document.querySelector(`.rail[data-rail="${b.dataset.for}"]`);b.textContent=lab()[r.classList.contains('all')?1:0];
+    const t=r.querySelector('#'+b.dataset.for);b.parentNode.style.display=(t&&t.children.length>3)?'flex':'none'})}
+  document.querySelectorAll('.rail').forEach(r=>{const t=r.querySelector('#'+r.dataset.rail);
+    r.querySelector('.prev').addEventListener('click',()=>t.scrollBy({left:-t.clientWidth}));
+    r.querySelector('.next').addEventListener('click',()=>t.scrollBy({left:t.clientWidth}));
+    t.addEventListener('scroll',()=>requestAnimationFrame(()=>upd(r)));
+    new MutationObserver(()=>{t.scrollLeft=0;setTimeout(()=>{upd(r);labels()},30)}).observe(t,{childList:true});
+  });
+  document.querySelectorAll('.rail-all').forEach(b=>b.addEventListener('click',()=>{const r=document.querySelector(`.rail[data-rail="${b.dataset.for}"]`),t=r.querySelector('#'+b.dataset.for);
+    const all=!r.classList.contains('all');r.classList.toggle('all',all);t.classList.toggle('row',!all);t.scrollLeft=0;labels();upd(r);
+    if(!all)r.scrollIntoView({block:'center'});window.__rebuildThread&&window.__rebuildThread()}));
+  new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  setTimeout(()=>{labels();document.querySelectorAll('.rail').forEach(upd)},300);
+})();
+
 /* ===== Pen Tool hero + fio ===== */
 (function(){
   const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
