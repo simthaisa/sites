@@ -242,6 +242,52 @@ footer{padding:22px 0;font-size:13px;color:var(--ink-2);border-top:1px solid var
 .sv h3{font-size:20px;font-weight:800}
 .sv p{font-size:15px;color:var(--ink-2)}
 .sv ul{margin:0;padding-left:18px;font-size:14px;color:var(--ink-2);display:flex;flex-direction:column;gap:4px}
+
+/* ===== Pen Tool hero ===== */
+main{position:relative}
+.pen-hero{height:340vh;background:#F7FFF7;position:relative}
+.pen-sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;background:linear-gradient(180deg,#F7FFF7 0%,#EFFFEF 100%)}
+.pen-sticky::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(14,73,97,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(14,73,97,.06) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+.pen-grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-items:center;width:100%}
+.pen-hero .hero-copy{gap:20px}
+.pen-hero h1{font-size:clamp(38px,5vw,68px);font-weight:800;color:var(--ink)}
+.pen-hero p{font-size:clamp(16px,1.4vw,19px);color:var(--ink-2);max-width:52ch}
+.pen-stage{position:relative;height:min(78vh,640px);perspective:1400px}
+.pen-tilt{position:absolute;left:50%;top:50%;width:min(100%,calc(min(78vh,640px)*.82));aspect-ratio:460/560;transform-style:preserve-3d;will-change:transform}
+.pen-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pen-svg .s{fill:none;stroke:#0E4961;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pen-svg .s.thin{stroke-width:1.4;stroke:#2E5E72}
+.pen-svg .s.ghost{stroke-width:1.1;opacity:.35}
+.pen-svg .an{opacity:0;transition:opacity .25s}
+.pen-svg .an.on{opacity:1}
+.pen-svg .an line{stroke:#FE8E6E;stroke-width:1.3}
+.pen-svg .an circle{fill:#fff;stroke:#FE8E6E;stroke-width:1.6}
+.pen-svg .an rect{fill:#fff;stroke:#0E4961;stroke-width:1.8}
+.pen-real{position:absolute;inset:0;border-radius:3%;background:#fff;box-shadow:0 30px 70px rgba(14,73,97,.22);clip-path:inset(0 0 100% 0 round 14px);overflow:hidden}
+.pr-img{position:absolute;left:13%;top:10.7%;width:74%;height:46.4%;border-radius:12px;overflow:hidden;background:#9BFF9B}
+.pr-img img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.pr-name{position:absolute;left:13%;top:62%;font-weight:800;font-size:clamp(18px,2.1vw,30px);letter-spacing:-.03em;color:var(--ink);white-space:nowrap}
+.pr-role{position:absolute;left:13%;top:70.5%;font-size:clamp(11px,1.05vw,15px);color:var(--ink-2);width:74%}
+.pr-btn{position:absolute;left:13%;top:82.5%;height:7.9%;padding:0 6%;display:flex;align-items:center;border-radius:999px;background:var(--ink);color:var(--mint);font-weight:700;font-size:clamp(11px,1vw,14px)}
+.pen-bits{position:absolute;inset:0;pointer-events:none}
+.pen-bits i{position:absolute;width:14px;height:14px;border-radius:3px;will-change:transform,opacity}
+.pen-cursor{position:absolute;width:34px;height:34px;left:0;top:0;pointer-events:none;filter:drop-shadow(0 4px 8px rgba(14,73,97,.25));will-change:transform}
+.pen-label{position:absolute;left:0;top:0;font-size:11px;font-weight:700;background:var(--ink);color:var(--mint);padding:3px 8px;border-radius:6px;pointer-events:none;white-space:nowrap;will-change:transform}
+.scroll-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);transition:opacity .3s}
+.scroll-hint i{width:2px;height:34px;background:linear-gradient(var(--ink),transparent);animation:hint 1.6s ease-in-out infinite}
+@keyframes hint{0%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(.2);transform-origin:bottom}}
+@media(max-width:860px){.pen-grid{grid-template-columns:1fr}.pen-hero .hero-copy{order:2}.pen-stage{height:46vh}.pen-hero h1{font-size:34px}.pen-hero p{font-size:15px}.pen-hero{height:300vh}.pen-sticky{align-items:flex-start;padding-top:70px}.scroll-hint{display:none}}
+/* fio */
+.thread{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:3;overflow:visible}
+.thread path{fill:none;stroke:#FE8E6E;stroke-width:2.4;stroke-linecap:round}
+.thread .nd rect{fill:#fff;stroke:#FE8E6E;stroke-width:2;transition:fill .3s}
+.thread .nd.on rect{fill:#FE8E6E}
+@media(max-width:1180px){.thread{display:none}}
+/* bloom */
+.contact{position:relative;overflow:hidden;background:#fff}
+.contact .contact-in{position:relative;z-index:1}
+.bloom{position:absolute;left:var(--bx,10%);top:0;width:260vmax;height:260vmax;border-radius:50%;background:var(--mint);transform:translate(-50%,-50%) scale(0);will-change:transform}
+@media (prefers-reduced-motion:reduce){.pen-hero{height:auto}.pen-sticky{position:relative;height:auto;padding-block:80px}.pen-real{clip-path:none}.pen-svg,.pen-cursor,.pen-label,.pen-bits,.scroll-hint{display:none}.pen-tilt{position:relative;left:auto;top:auto;transform:none!important;margin:0 auto}.bloom{transform:translate(-50%,-50%) scale(1)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -281,18 +327,53 @@ footer{padding:22px 0;font-size:13px;color:var(--ink-2);border-top:1px solid var
 </header>
 
 <main id="top">
-  <section class="hero">
-    <div class="wrap hero-in">
-      <div class="hero-copy">
-        <span class="eyebrow"><i></i><span data-t="eyebrow"></span></span>
-        <h1 data-t="h1"></h1>
-        <p data-t="lead"></p>
-        <div class="hero-btns">
-          <a class="cta dark" href="#work" data-t="cta_work"></a>
-          <a class="cta light" href="https://wa.me/5541987815744" target="_blank" rel="noopener">WhatsApp</a>
+  <svg class="thread" id="thread" aria-hidden="true"><path id="threadPath"/><g id="threadNodes"></g></svg>
+  <section class="pen-hero" id="penHero">
+    <div class="pen-sticky">
+      <div class="wrap pen-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><i></i><span data-t="eyebrow"></span></span>
+          <h1 data-t="h1"></h1>
+          <p data-t="lead"></p>
+          <div class="hero-btns">
+            <a class="cta dark" href="#work" data-t="cta_work"></a>
+            <a class="cta light" href="https://wa.me/5541987815744" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </div>
+        <div class="pen-stage" id="penStage" aria-hidden="true">
+          <div class="pen-tilt" id="penTilt">
+            <div class="pen-real" id="penReal">
+              <div class="pr-img"><img src="foto-verde.jpg" alt=""></div>
+              <div class="pr-name">Thaisa Smokowicz</div>
+              <div class="pr-role" data-t="pr_role"></div>
+              <div class="pr-btn" data-t="cta_work"></div>
+            </div>
+            <svg class="pen-svg" id="penSvg" viewBox="0 0 460 560">
+              <defs><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/></filter></defs>
+              <g class="sk" id="penSk" filter="url(#rough)">
+                <path class="s" data-a="0.02" data-b="0.26" d="M40,30 H420 Q430,30 430,40 V520 Q430,530 420,530 H40 Q30,530 30,520 V40 Q30,30 40,30 Z"/>
+                <path class="s" data-a="0.26" data-b="0.36" d="M60,60 H400 V320 H60 Z"/>
+                <path class="s thin" data-a="0.36" data-b="0.40" d="M60,60 L400,320"/>
+                <path class="s thin" data-a="0.40" data-b="0.44" d="M400,60 L60,320"/>
+                <path class="s" data-a="0.44" data-b="0.48" d="M60,368 H330"/>
+                <path class="s thin" data-a="0.48" data-b="0.51" d="M60,402 H270"/>
+                <path class="s thin" data-a="0.51" data-b="0.54" d="M60,428 H300"/>
+                <path class="s" data-a="0.54" data-b="0.60" d="M82,462 H188 Q210,462 210,484 Q210,506 188,506 H82 Q60,506 60,484 Q60,462 82,462 Z"/>
+              </g>
+              <g class="anchors" id="penAnchors">
+                <g class="an" data-at="0.05"><line x1="30" y1="30" x2="30" y2="0"/><line x1="30" y1="30" x2="0" y2="30"/><circle cx="30" cy="0" r="3.5"/><circle cx="0" cy="30" r="3.5"/><rect x="25" y="25" width="10" height="10"/></g>
+                <g class="an" data-at="0.10"><line x1="430" y1="30" x2="460" y2="30"/><line x1="430" y1="30" x2="430" y2="0"/><circle cx="460" cy="30" r="3.5"/><circle cx="430" cy="0" r="3.5"/><rect x="425" y="25" width="10" height="10"/></g>
+                <g class="an" data-at="0.16"><line x1="430" y1="530" x2="430" y2="560"/><line x1="430" y1="530" x2="460" y2="530"/><circle cx="430" cy="560" r="3.5"/><circle cx="460" cy="530" r="3.5"/><rect x="425" y="525" width="10" height="10"/></g>
+                <g class="an" data-at="0.22"><line x1="30" y1="530" x2="0" y2="530"/><line x1="30" y1="530" x2="30" y2="560"/><circle cx="0" cy="530" r="3.5"/><circle cx="30" cy="560" r="3.5"/><rect x="25" y="525" width="10" height="10"/></g>
+              </g>
+            </svg>
+          </div>
+          <div class="pen-bits" id="penBits"></div>
+          <svg class="pen-cursor" id="penCursor" viewBox="0 0 40 40"><path d="M6 34 L12 18 L20 6 L28 18 L34 34 L20 26 Z" fill="#fff" stroke="#0E4961" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 6 V22" stroke="#0E4961" stroke-width="2"/><circle cx="20" cy="22" r="2.6" fill="#0E4961"/></svg>
+          <div class="pen-label" id="penLabel">Pen Tool</div>
         </div>
       </div>
-      <div class="hero-ph"><img src="foto-verde.jpg" alt="Thaisa Smokowicz"></div>
+      <div class="scroll-hint" id="scrollHint"><span data-t="scroll"></span><i></i></div>
     </div>
   </section>
 
@@ -378,6 +459,7 @@ footer{padding:22px 0;font-size:13px;color:var(--ink-2);border-top:1px solid var
   </section>
 
   <section class="contact" id="contact">
+    <div class="bloom" id="bloom"></div>
     <div class="wrap contact-in">
       <h2 data-t="contact_t"></h2>
       <div class="links">
@@ -413,7 +495,7 @@ const T={
   eyebrow:"Brand & graphic designer · Remote from Brazil",
   h1:'Brands with a <span class="mk">clear</span> point of view.',
   lead:"I'm Thaisa, a brand and graphic designer with 8+ years creating visual identities, presentations, campaigns, social media content and short-form videos for businesses in Brazil, Portugal and Spain.",
-  cta_work:"See my work",cta_contact:"Get in touch",
+  cta_work:"See my work",pr_role:"Brand, UX/UI & graphic designer",scroll:"Scroll",cta_contact:"Get in touch",
   work_t:"Selected work",all:"All",
   video_t:"Video editing",video_l:"Short-form videos I recorded or edited for social media: cuts without pauses, captions synced to speech, motion graphics and B-roll.",
   skills_t:"Skills",
@@ -429,7 +511,7 @@ const T={
   eyebrow:"Designer de marca e gráfica · Remoto do Brasil",
   h1:'Marcas com um ponto de vista <span class="mk">claro</span>.',
   lead:"Sou a Thaisa, designer de marca e gráfica com mais de 8 anos criando identidades visuais, apresentações, campanhas, conteúdo para redes sociais e vídeos curtos para negócios no Brasil, em Portugal e na Espanha.",
-  cta_work:"Ver projetos",cta_contact:"Falar comigo",
+  cta_work:"Ver projetos",pr_role:"Designer de marca, UX/UI e gráfica",scroll:"Role",cta_contact:"Falar comigo",
   work_t:"Projetos selecionados",all:"Todos",
   video_t:"Edição de vídeo",video_l:"Vídeos curtos que gravei ou editei para redes sociais: cortes sem pausas, legendas presas à fala, motion graphics e imagens de apoio.",
   skills_t:"Habilidades",
@@ -445,7 +527,7 @@ const T={
   eyebrow:"Diseñadora de marca y gráfica · Remoto desde Brasil",
   h1:'Marcas con un punto de vista <span class="mk">claro</span>.',
   lead:"Soy Thaisa, diseñadora de marca y gráfica con más de 8 años creando identidades visuales, presentaciones, campañas, contenido para redes sociales y videos cortos para negocios en Brasil, Portugal y España.",
-  cta_work:"Ver proyectos",cta_contact:"Hablemos",
+  cta_work:"Ver proyectos",pr_role:"Diseñadora de marca, UX/UI y gráfica",scroll:"Desliza",cta_contact:"Hablemos",
   work_t:"Proyectos seleccionados",all:"Todos",
   video_t:"Edición de video",video_l:"Videos cortos que grabé o edité para redes sociales: cortes sin pausas, subtítulos sincronizados con el habla, motion graphics e imágenes de apoyo.",
   skills_t:"Habilidades",hard:[],soft:[],
@@ -477,7 +559,7 @@ function renderFilters(){
   const cats=[...new Set(ITEMS.flatMap(it=>[L(it,'c'),...(X(it,'x')||[])]))];
   $('#filters').innerHTML=[['all',T[lang].all],...cats.map(c=>[c,c])].map(([k,v])=>`<button data-f="${esc(k)}" aria-pressed="${filt===k}">${esc(v)}</button>`).join('');
 }
-function renderGrid(){
+function renderGrid(){window.__rebuildThread&&window.__rebuildThread();
   const list=ITEMS.filter(it=>filt==='all'||L(it,'c')===filt||(X(it,'x')||[]).includes(filt));
   $('#grid').innerHTML=list.map(it=>`<button class="card" data-id="${esc(it.slug)}">
     <div class="ph">${it.cover?`<img src="${it.cover}" alt="" loading="lazy" style="object-position:${it.pos||'50% 50%'}">`:`<div class="ph-txt">${esc(L(it,'t'))}</div>`}</div>
@@ -556,6 +638,95 @@ document.addEventListener('keydown',e=>{
 });
 const q=new URL(location).searchParams.get('lang');
 if(q==='en'||q==='pt'||q==='es'){setLang(q);$('#gate').hidden=true}else{setLang('en')}
+/* ===== Pen Tool hero + fio ===== */
+(function(){
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hero=document.getElementById('penHero'),tilt=document.getElementById('penTilt'),real=document.getElementById('penReal'),
+        svg=document.getElementById('penSvg'),cur=document.getElementById('penCursor'),lab=document.getElementById('penLabel'),
+        stage=document.getElementById('penStage'),bitsBox=document.getElementById('penBits'),hint=document.getElementById('scrollHint'),
+        sk=document.getElementById('penSk');
+  [...svg.querySelectorAll('.s')].forEach(el=>{const g=el.cloneNode();g.setAttribute('class',el.getAttribute('class')+' ghost');g.setAttribute('transform','translate(1.6,-1.2) rotate(0.25 230 280)');el.parentNode.insertBefore(g,el)});
+  const paths=[...svg.querySelectorAll('.s')].map(el=>{const L=el.getTotalLength();el.style.strokeDasharray=L;el.style.strokeDashoffset=L;return{el,L,a:+el.dataset.a,b:+el.dataset.b}});
+  const anchors=[...svg.querySelectorAll('.an')];
+  const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), seg=(p,a,b)=>cl((p-a)/(b-a)), ease=t=>1-Math.pow(1-t,3);
+  // peças soltas que se alinham
+  const COLORS=['#9BFF9B','#FE8E6E','#0E4961','#9BFF9B','#0E4961','#FE8E6E'];
+  const targets=[[.065,.054],[.935,.054],[.935,.946],[.065,.946],[.5,.054],[.935,.5],[.5,.946],[.065,.5],[.13,.11],[.87,.57],[.13,.83],[.6,.66]];
+  const bits=targets.map((t,i)=>{const e=document.createElement('i');e.style.background=COLORS[i%COLORS.length];bitsBox.appendChild(e);
+    const ang=i*2.399,r=.55+.25*((i*7)%5)/5;return{e,t,ox:Math.cos(ang)*r,oy:Math.sin(ang)*r,rot:(i*53)%180}});
+  let mx=0,my=0,tmx=0,tmy=0;
+  stage.addEventListener('mousemove',e=>{const r=stage.getBoundingClientRect();tmx=(e.clientX-r.left)/r.width-.5;tmy=(e.clientY-r.top)/r.height-.5});
+  stage.addEventListener('mouseleave',()=>{tmx=0;tmy=0});
+  function heroP(){const r=hero.getBoundingClientRect();const tot=hero.offsetHeight-innerHeight;return cl(-r.top/tot)}
+  function frame(){
+    const p=RM?1:heroP();
+    mx+=(tmx-mx)*.08;my+=(tmy-my)*.08;
+    // desenho
+    let active=null;
+    paths.forEach(o=>{const k=seg(p,o.a,o.b);o.el.style.strokeDashoffset=o.L*(1-k);if(k>0&&k<1)active={o,k}});
+    anchors.forEach(a=>a.classList.toggle('on',p>=+a.dataset.at&&p<.86));
+    const sr=svg.getBoundingClientRect(),st=stage.getBoundingClientRect(),sc=sr.width/460;
+    let pt=null;
+    if(active){pt=active.o.el.getPointAtLength(active.o.L*active.k)}
+    else if(p<.02){pt={x:30,y:30}}
+    else if(p<.62){const last=[...paths].reverse().find(o=>p>=o.b)||paths[0];pt=last.el.getPointAtLength(last.L)}
+    if(pt&&p<.64){const x=sr.left-st.left+pt.x*sc,y=sr.top-st.top+pt.y*sc;
+      cur.style.opacity=1;lab.style.opacity=1;cur.style.transform=`translate(${x-17}px,${y-31}px)`;lab.style.transform=`translate(${x+14}px,${y+4}px)`}
+    else{cur.style.opacity=0;lab.style.opacity=0}
+    // 3D: começa inclinado, endireita ao virar real
+    const k3=ease(seg(p,.55,.86));
+    const rx=(1-k3)*16+my*-8, ry=(1-k3)*-20+mx*10, sc3=.92+.08*k3;
+    tilt.style.transform=`translate(-50%,-50%) rotateX(${rx}deg) rotateY(${ry}deg) scale(${sc3})`;
+    // vira real (de cima para baixo)
+    const kr=ease(seg(p,.6,.84));
+    real.style.clipPath=`inset(0 0 ${(1-kr)*100}% 0 round 14px)`;
+    sk.style.opacity=1-seg(p,.74,.88)*.92;
+    // peças
+    const kb=ease(seg(p,.5,.8)),fade=1-seg(p,.8,.9);
+    const tr=tilt.getBoundingClientRect();
+    bits.forEach(b=>{const tx=tr.left-st.left+b.t[0]*tr.width-7,ty=tr.top-st.top+b.t[1]*tr.height-7;
+      const fx=st.width*(.5+b.ox),fy=st.height*(.5+b.oy);
+      const x=fx+(tx-fx)*kb,y=fy+(ty-fy)*kb;
+      b.e.style.opacity=(p<.42?seg(p,.3,.42):1)*fade;b.e.style.transform=`translate(${x}px,${y}px) rotate(${b.rot*(1-kb)}deg)`});
+    hint.style.opacity=p>.9?0:1;
+    threadFrame();
+    requestAnimationFrame(frame);
+  }
+  // ---- fio coral com pontos de âncora ----
+  const th=document.getElementById('thread'),tp=document.getElementById('threadPath'),tn=document.getElementById('threadNodes'),bloom=document.getElementById('bloom'),contact=document.getElementById('contact');
+  let TL=0,nodes=[],y0=0,y1=1,X=40;
+  function buildThread(){
+    const main=document.querySelector('main'),mr=main.getBoundingClientRect(),top0=mr.top+scrollY;
+    th.setAttribute('height',main.offsetHeight);th.style.height=main.offsetHeight+'px';
+    const wrap=document.querySelector('#work .wrap');const wl=wrap?wrap.getBoundingClientRect().left:60;
+    X=Math.max(18,wl-34);
+    const heads=[...document.querySelectorAll('main section:not(.pen-hero) h2')];
+    nodes=heads.map(h=>({y:h.getBoundingClientRect().top+scrollY-top0+18}));
+    y0=hero.offsetHeight-40;const last=contact.offsetTop+40;y1=last;
+    let d=`M${X},${y0}`;let py=y0,side=1;
+    nodes.concat([{y:last}]).forEach(n=>{const mid=(py+n.y)/2;d+=` C${X+side*46},${py+ (mid-py)*.6} ${X-side*46},${n.y-(n.y-mid)*.6} ${X},${n.y}`;py=n.y;side*=-1});
+    tp.setAttribute('d',d);TL=tp.getTotalLength();tp.style.strokeDasharray=TL;tp.style.strokeDashoffset=TL;
+    tn.innerHTML=nodes.map(n=>`<g class="nd"><rect x="${X-6}" y="${n.y-6}" width="12" height="12"/></g>`).join('');
+    bloom.style.setProperty('--bx',X+'px');
+  }
+  function threadFrame(){
+    if(!TL)return;
+    const main=document.querySelector('main'),top0=main.getBoundingClientRect().top+scrollY;
+    const yView=scrollY+innerHeight*.62-top0;
+    const k=cl((yView-y0)/(y1-y0));
+    tp.style.strokeDashoffset=TL*(1-k);
+    [...tn.children].forEach((g,i)=>g.classList.toggle('on',yView>=nodes[i].y));
+    // bloom no contato
+    const cr=contact.getBoundingClientRect();const kb=ease(cl((innerHeight-cr.top)/(innerHeight*.9)));
+    bloom.style.transform=`translate(-50%,-50%) scale(${RM?1:kb})`;
+  }
+  addEventListener('resize',()=>{clearTimeout(window.__tb);window.__tb=setTimeout(buildThread,200)});
+  addEventListener('load',buildThread);
+  window.__rebuildThread=()=>setTimeout(buildThread,60);
+  setTimeout(buildThread,600);
+  requestAnimationFrame(frame);
+})();
+
 </script>
 </body>
 </html>
