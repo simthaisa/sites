@@ -205,7 +205,7 @@ footer{padding:22px 0;font-size:13px;color:var(--ink-2);border-top:1px solid var
 .tvid video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:22px;background:#111}
 .tvid b{display:block;margin-top:10px}.tvid span{font-size:14px;color:var(--ink-2)}
 .quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
-.q{border:1px solid var(--line);border-radius:20px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.q{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
 .q.more{display:none}
 .q-more{justify-self:start;border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:10px 20px;font-weight:700;font-size:14px;cursor:pointer}
 .q .st{color:#E0A100;letter-spacing:2px}
@@ -836,6 +836,14 @@ const GLYPHS={"en":{"w":6734,"h":3650,"glyphs":[{"d":"M641 858Q641 948 579.0 999
       });
       y1=py;tp.setAttribute('d',d);
     }
+    // gradiente salmão: mais escuro onde o fundo é escuro (texto claro), mais claro onde o fundo é claro
+    {const H=main.offsetHeight;let g=document.getElementById('thG');
+     if(!g){const defs=document.createElementNS('http://www.w3.org/2000/svg','defs');defs.innerHTML='<linearGradient id="thG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1"></linearGradient>';th.insertBefore(defs,th.firstChild);g=document.getElementById('thG')}
+     g.setAttribute('y2',H);const st=[];const add=(y,c)=>st.push([Math.min(1,Math.max(0,y/H)),c]);
+     const lum=c=>{const m=c.match(/\d+(\.\d+)?/g);if(!m||(m[3]!==undefined&&+m[3]===0))return 1;return (.299*m[0]+.587*m[1]+.114*m[2])/255};
+     [...main.querySelectorAll(':scope>section')].forEach(sec=>{const t=sec.getBoundingClientRect().top+scrollY-top0,h=sec.offsetHeight,dark=lum(getComputedStyle(sec).backgroundColor)<.35,e=Math.min(90,h*.15);
+       if(dark){add(t+e,'#C9472A');add(t+h-e,'#C9472A')}else{add(t+e,'#FFB39C');add(t+h/2,'#F27450');add(t+h-e,'#FFB39C')}});
+     g.innerHTML=st.map(([o,c])=>`<stop offset="${o}" stop-color="${c}"/>`).join('');tp.setAttribute('stroke','url(#thG)');tp.style.stroke='url(#thG)'}
     TL=tp.getTotalLength();tp.style.strokeDasharray=TL;tp.style.strokeDashoffset=TL;
     MAP=null;if(ZZ){const lenAt=y=>{let lo=0,hi=TL;for(let it=0;it<24;it++){const m=(lo+hi)/2;if(tp.getPointAtLength(m).y<y-.5)lo=m;else hi=m}return hi};
       MAP=[{y:y0,l:0}].concat(nodes.map(n=>({y:n.y,l:lenAt(n.y)})));MAP[MAP.length-1].l=TL;
