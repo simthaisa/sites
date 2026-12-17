@@ -792,7 +792,7 @@ const GLYPHS={"en":{"w":6734,"h":3650,"glyphs":[{"d":"M641 858Q641 948 579.0 999
         bloom=document.getElementById('bloom'),contact=document.getElementById('contact');
   let TL=0,nodes=[],y0=0,y1=1,X=40;
   function thX(){return th.getBoundingClientRect().left+X}
-  let ZZ=false;
+  let ZZ=false,MAP=null,SM=null;
   function buildThread(){
     const main=document.querySelector('main'),top0=main.getBoundingClientRect().top+scrollY;
     th.setAttribute('height',main.offsetHeight);th.style.height=main.offsetHeight+'px';
@@ -815,19 +815,35 @@ const GLYPHS={"en":{"w":6734,"h":3650,"glyphs":[{"d":"M641 858Q641 948 579.0 999
       const XL=Math.max(7,pad*.42),XR=W-XL;X=XL;
       const secs=heads.map(h=>h.closest('section')).concat([contact]);
       let d=`M${XL},${y0}`,side=0,py=y0;nodes=[];
+      const absT=el=>el.getBoundingClientRect().top+scrollY-top0, absB=el=>el.getBoundingClientRect().bottom+scrollY-top0;
       secs.forEach((sec,i)=>{
-        const st=sec.getBoundingClientRect().top+scrollY-top0;
+        const st=absT(sec);
         const first=sec.querySelector('.wrap')||sec;const fc=first.firstElementChild||first;
-        const ft=fc.getBoundingClientRect().top+scrollY-top0;
-        const a=Math.max(py+10,st+6),b=Math.max(a+30,ft-10);
-        const x0=side?XR:XL,x1=side?XL:XR;
-        d+=` L${x0},${a} C${x0},${a+(b-a)*.55} ${x1},${b-(b-a)*.55} ${x1},${b}`;
-        const ny=(i===secs.length-1&&ch)?ch.getBoundingClientRect().top+scrollY-top0+18:b+18;
+        const ft=absT(fc);
+        const prev=sec.previousElementSibling;let pb=st;
+        if(prev&&i>0){const pw=prev.querySelector('.wrap')||prev;const lc=pw.lastElementChild||pw;pb=Math.min(st,absB(lc))}
+        const a=Math.max(py+40,pb+6),b=Math.max(a+90,ft-6);
+        const x0=side?XR:XL,x1=side?XL:XR,inw=side?-1:1;
+        // trecho na margem: leve ondulação para dentro (sem chegar no texto)
+        const h=a-py;if(h>4){const w=Math.min(6,h*.02);d+=` C${x0+inw*w},${py+h*.35} ${x0+inw*w},${a-h*.35} ${x0},${a}`}
+        // travessia em S longo e suave
+        const hb=b-a;d+=` C${x0},${a+hb*.62} ${x1},${b-hb*.62} ${x1},${b}`;
+        const ny=(i===secs.length-1&&ch)?absT(ch)+18:b+18;
         d+=` L${x1},${ny}`;nodes.push({y:ny,x:x1});py=ny;side=1-side;
       });
       y1=py;tp.setAttribute('d',d);
     }
     TL=tp.getTotalLength();tp.style.strokeDasharray=TL;tp.style.strokeDashoffset=TL;
+    MAP=null;if(ZZ){const lenAt=y=>{let lo=0,hi=TL;for(let it=0;it<24;it++){const m=(lo+hi)/2;if(tp.getPointAtLength(m).y<y-.5)lo=m;else hi=m}return hi};
+      MAP=[{y:y0,l:0}].concat(nodes.map(n=>({y:n.y,l:lenAt(n.y)})));MAP[MAP.length-1].l=TL;
+      // suaviza a velocidade: média móvel larga sobre o mapa por trecho
+      const raw=y=>{if(y<=MAP[0].y)return 0;for(let i=1;i<MAP.length;i++){const A=MAP[i-1],B=MAP[i];if(y<=B.y)return A.l+(B.l-A.l)*(y-A.y)/Math.max(1,B.y-A.y)}return TL};
+      const Y0=MAP[0].y,Y1=MAP[MAP.length-1].y,STEP=8,WIN=420;SM={y0:Y0,step:STEP,v:[]};
+      const rv=[];for(let y=Y0-WIN;y<=Y1+WIN;y+=STEP)rv.push(raw(y));
+      const n=Math.round(WIN/STEP);let acc=0;for(let i=0;i<2*n+1&&i<rv.length;i++)acc+=rv[i];
+      for(let y=Y0,i=0;y<=Y1;y+=STEP,i++){SM.v.push(acc/(2*n+1));const o=i,ni=i+2*n+1;if(ni<rv.length){acc+=rv[ni]-rv[o]}}
+      SM.v[0]=0;
+    }
     tn.innerHTML=nodes.map(n=>`<g class="nd"><rect x="${n.x-5}" y="${n.y-5}" width="10" height="10"/></g>`).join('');
     bloom.style.setProperty('--bx',X+'px');
   }
@@ -837,7 +853,8 @@ const GLYPHS={"en":{"w":6734,"h":3650,"glyphs":[{"d":"M641 858Q641 948 579.0 999
     const yView=scrollY+innerHeight*.62-top0;
     const maxS=document.documentElement.scrollHeight-innerHeight;const yEnd=Math.min(y1,maxS+innerHeight*.62-top0);
     let k=cl((yView-y0)/Math.max(1,yEnd-y0));
-    if(ZZ){let lo=0,hi=TL,target=Math.min(yView,yEnd);for(let it=0;it<22;it++){const m=(lo+hi)/2;if(tp.getPointAtLength(m).y<target)lo=m;else hi=m}k=yView>=yEnd?1:cl(lo/TL)}
+    if(ZZ&&SM){const smAt=y=>{const f=(y-SM.y0)/SM.step;if(f<=0)return 0;const i=Math.floor(f),t=f-i;const A=SM.v[Math.min(i,SM.v.length-1)],B=SM.v[Math.min(i+1,SM.v.length-1)];return A+(B-A)*t};
+      const yy=Math.min(yView,yEnd),R=500;let L=smAt(yy);const r=cl((yy-(yEnd-R))/R);if(r>0){L+= (TL-smAt(yEnd))*r}k=cl(L/TL)}
     tp.style.strokeDashoffset=TL*(1-k);
 
     // caneta na ponta da linha
