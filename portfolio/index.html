@@ -825,12 +825,11 @@ const GLYPHS={"en":{"w":6734,"h":3650,"glyphs":[{"d":"M641 858Q641 948 579.0 999
         const ft=absT(fc);
         const prev=sec.previousElementSibling;let pb=st;
         if(prev&&i>0){const pw=prev.querySelector('.wrap')||prev;const lc=pw.lastElementChild||pw;pb=Math.min(st,absB(lc))}
-        const b=ft-6,span=Math.min(760,Math.max(260,(b-py)*.72)),a=Math.max(py+30,b-span);
+        const b=ft-6,a=py;
         const x0=side?XR:XL,x1=side?XL:XR,inw=side?-1:1;
         // trecho na margem: leve ondulação para dentro (sem chegar no texto)
-        const h=a-py;if(h>4){const w=Math.min(6,h*.02);d+=` C${x0+inw*w},${py+h*.35} ${x0+inw*w},${a-h*.35} ${x0},${a}`}
         // travessia em S longo e suave
-        const hb=b-a;d+=` C${x0},${a+hb*.36} ${x1},${b-hb*.36} ${x1},${b}`;
+        const hb=b-a;d+=` C${x0},${a+hb*.5} ${x1},${b-hb*.5} ${x1},${b}`;
         const ny=(i===secs.length-1&&ch)?absT(ch)+18:b+18;
         d+=` L${x1},${ny}`;nodes.push({y:ny,x:x1});py=ny;side=1-side;
       });
@@ -843,7 +842,7 @@ const GLYPHS={"en":{"w":6734,"h":3650,"glyphs":[{"d":"M641 858Q641 948 579.0 999
      const lum=c=>{const m=c.match(/\d+(\.\d+)?/g);if(!m||(m[3]!==undefined&&+m[3]===0))return 1;return (.299*m[0]+.587*m[1]+.114*m[2])/255};
      [...main.querySelectorAll(':scope>section')].forEach(sec=>{const t=sec.getBoundingClientRect().top+scrollY-top0,h=sec.offsetHeight,dark=lum(getComputedStyle(sec).backgroundColor)<.35,e=Math.min(90,h*.15);
        const L=lum(getComputedStyle(sec).backgroundColor);
-       const op=dark?.45:(L>.9?.3:.6);add(t+e,'#FE8E6E',op);add(t+h-e,'#FE8E6E',op)});
+       const op=dark?.22:(L>.9?.14:.3);add(t+e,'#FE8E6E',op);add(t+h-e,'#FE8E6E',op)});
      g.innerHTML=st.map(([o,c,op])=>`<stop offset="${o}" stop-color="${c}" stop-opacity="${op}"/>`).join('');tp.setAttribute('stroke','url(#thG)');tp.style.stroke='url(#thG)'}
     TL=tp.getTotalLength();tp.style.strokeDasharray=TL;tp.style.strokeDashoffset=TL;
     MAP=null;if(ZZ){const lenAt=y=>{let lo=0,hi=TL;for(let it=0;it<24;it++){const m=(lo+hi)/2;if(tp.getPointAtLength(m).y<y-.5)lo=m;else hi=m}return hi};
