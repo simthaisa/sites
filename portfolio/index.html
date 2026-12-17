@@ -9,6 +9,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
 <style>
@@ -247,7 +248,7 @@ footer{padding:22px 0;font-size:13px;color:var(--ink-2);border-top:1px solid var
 
 /* ===== Pen Tool hero ===== */
 main{position:relative}
-.pen-hero{height:340vh;background:#F7FFF7;position:relative}
+.pen-hero{height:240vh;background:#F7FFF7;position:relative}
 .pen-sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;background:linear-gradient(180deg,#F7FFF7 0%,#EFFFEF 100%)}
 .pen-sticky::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(14,73,97,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(14,73,97,.06) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
 .pen-grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-items:center;width:100%}
@@ -284,6 +285,8 @@ main{position:relative}
 .box-real{opacity:0}
 .box-cap{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);font-weight:700;font-size:clamp(15px,1.4vw,19px);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 18px;white-space:nowrap;opacity:0;box-shadow:0 10px 24px rgba(14,73,97,.1)}
 #threadPen{transition:opacity .2s}
+.box3d{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.has3d #penTilt,.has3d #penBits{display:none}
 /* fio */
 .thread{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:3;overflow:visible}
 .thread path{fill:none;stroke:#FE8E6E;stroke-width:2.4;stroke-linecap:round}
@@ -731,6 +734,7 @@ if(q==='en'||q==='pt'||q==='es'){setLang(q);$('#gate').hidden=true}else{setLang(
     else if(p<.02)pt={x:80,y:300};
     else{const last=[...paths].reverse().find(o=>p>=o.b)||paths[0];pt=last.el.getPointAtLength(last.L)}
     let x=sr.left-st.left+pt.x*sc,y=sr.top-st.top+pt.y*sc;
+    if(window.__box3d&&window.__box3d.ready){const r3=window.__box3d.update(p,mx,my,(T[lang]||T.en).box_word);if(r3){x=r3.x;y=r3.y}}
     const kg=ease(seg(p,.84,1));
     const th=document.getElementById('thread');
     const showThread=th&&getComputedStyle(th).display!=='none';
@@ -796,6 +800,151 @@ if(q==='en'||q==='pt'||q==='es'){setLang(q);$('#gate').hidden=true}else{setLang(
   window.__rebuildThread=()=>setTimeout(buildThread,60);
   setTimeout(buildThread,600);
   requestAnimationFrame(frame);
+})();
+
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+(function(){
+  const stage = document.getElementById('penStage');
+  if (!stage) return;
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { return; }
+  const cv = renderer.domElement; cv.className = 'box3d';
+  stage.insertBefore(cv, stage.firstChild);
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.35;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+  cam.position.set(5.4, 5.6, 6.8); cam.lookAt(0, 0.85, 0);
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xdff5e6, 1.7));
+  const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(4, 7, 5); key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 6; Object.assign(key.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4 });
+  scene.add(key);
+  const rim = new THREE.DirectionalLight(0xbfffd0, 0.6); rim.position.set(-5, 3, -4); scene.add(rim);
+  const glow = new THREE.PointLight(0x9BFF9B, 0, 6, 1.6); glow.position.set(0, 1.0, 0); scene.add(glow);
+
+  const shadowMat = new THREE.ShadowMaterial({ opacity: 0 }); const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), shadowMat);
+  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+
+  const W = 2.0, H = 1.55, D = 2.0, T = 0.06;
+  const root = new THREE.Group(); scene.add(root);
+  const mat = new THREE.MeshPhysicalMaterial({ color: 0xFFFFFF, roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.5, sheen: 0.3, sheenColor: new THREE.Color(0xdfffe4), transparent: true, opacity: 0 });
+  const matIn = new THREE.MeshStandardMaterial({ color: 0x0E4961, roughness: 0.8, transparent: true, opacity: 0 });
+  const panel = (w, h, d, x, y, z) => { const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 3, 0.025), mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; root.add(m); return m; };
+  panel(W, T, D, 0, T / 2, 0);
+  panel(W, H, T, 0, H / 2, D / 2 - T / 2); panel(W, H, T, 0, H / 2, -D / 2 + T / 2);
+  panel(T, H, D - 2 * T, W / 2 - T / 2, H / 2, 0); panel(T, H, D - 2 * T, -W / 2 + T / 2, H / 2, 0);
+  const inner = new THREE.Mesh(new THREE.PlaneGeometry(W - 2 * T, D - 2 * T), matIn); inner.rotation.x = -Math.PI / 2; inner.position.y = T + 0.002; root.add(inner);
+
+  // abas (dobradiças nas bordas de cima)
+  const flaps = [];
+  const mkFlap = (len, wid, px, pz, axis, sign) => {
+    const g = new THREE.Group(); g.position.set(px, H + (axis === 'z' ? 0.012 : 0), pz); root.add(g);
+    const geo = axis === 'x' ? new RoundedBoxGeometry(len, T * 0.8, wid, 3, 0.02) : new RoundedBoxGeometry(wid, T * 0.8, len, 3, 0.02);
+    const m = new THREE.Mesh(geo, mat); m.castShadow = true;
+    if (axis === 'x') m.position.set(0, 0, sign * -wid / 2); else m.position.set(sign * -wid / 2, 0, 0);
+    g.add(m); flaps.push({ g, axis, sign }); return g;
+  };
+  mkFlap(W, D / 2, 0, D / 2, 'x', 1); mkFlap(W, D / 2, 0, -D / 2, 'x', -1);
+  mkFlap(D, W / 2, W / 2, 0, 'z', 1); mkFlap(D, W / 2, -W / 2, 0, 'z', -1);
+
+  // arestas desenhadas pela caneta (ordem do traço)
+  const v = (x, y, z) => new THREE.Vector3(x, y, z);
+  const x0 = -W / 2, x1 = W / 2, z0 = -D / 2, z1 = D / 2;
+  const segs = [
+    [v(x0, H, z1), v(x1, H, z1)], [v(x1, H, z1), v(x1, H, z0)], [v(x1, H, z0), v(x0, H, z0)], [v(x0, H, z0), v(x0, H, z1)],
+    [v(x0, H, z1), v(x0, 0, z1)], [v(x0, 0, z1), v(x1, 0, z1)], [v(x1, 0, z1), v(x1, H, z1)],
+    [v(x1, 0, z1), v(x1, 0, z0)], [v(x1, 0, z0), v(x1, H, z0)],
+    [v(x0, H, 0), v(x1, H, 0)]
+  ];
+  const lens = segs.map(s => s[0].distanceTo(s[1])), total = lens.reduce((a, b) => a + b, 0);
+  const pos = new Float32Array(segs.length * 6);
+  const lgeo = new THREE.BufferGeometry(); lgeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const lmat = new THREE.LineBasicMaterial({ color: 0x0E4961, transparent: true, opacity: 1 });
+  const lines = new THREE.LineSegments(lgeo, lmat); root.add(lines);
+  const dots = new THREE.Group(); root.add(dots);
+  const dotGeo = new THREE.BoxGeometry(0.07, 0.07, 0.07), dotMat = new THREE.MeshBasicMaterial({ color: 0xFE8E6E, transparent: true });
+  const corners = [v(x0, H, z1), v(x1, H, z1), v(x1, H, z0), v(x0, H, z0), v(x0, 0, z1), v(x1, 0, z1), v(x1, 0, z0)];
+  const cornerAt = []; { let acc = 0; segs.forEach((s, i) => { acc += lens[i]; corners.forEach((c, j) => { if (cornerAt[j] === undefined && (c.distanceTo(s[1]) < 1e-3)) cornerAt[j] = acc / total; }); }); }
+  const dotMeshes = corners.map(c => { const m = new THREE.Mesh(dotGeo, dotMat); m.position.copy(c); m.visible = false; dots.add(m); return m; });
+
+  // palavra que sai da caixa
+  const wordCanvas = document.createElement('canvas'); wordCanvas.width = 1400; wordCanvas.height = 260;
+  const wctx = wordCanvas.getContext('2d'); const wtex = new THREE.CanvasTexture(wordCanvas); wtex.colorSpace = THREE.SRGBColorSpace; wtex.anisotropy = 4;
+  let lastWord = '';
+  function drawWord(txt) {
+    if (txt === lastWord) return; lastWord = txt;
+    wctx.clearRect(0, 0, 1400, 260); wctx.fillStyle = '#0E4961'; wctx.textAlign = 'center'; wctx.textBaseline = 'middle';
+    wctx.font = "700 150px Poppins, sans-serif"; wctx.fillText(txt, 700, 135); wtex.needsUpdate = true;
+  }
+  const word = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 0.63), new THREE.MeshBasicMaterial({ map: wtex, transparent: true, depthWrite: false }));
+  word.position.set(0, 0.3, 0); scene.add(word);
+
+  // confete
+  const N = 46, cGeo = new RoundedBoxGeometry(0.09, 0.09, 0.09, 2, 0.02);
+  const cMat = new THREE.MeshStandardMaterial({ roughness: 0.5, transparent: true });
+  const conf = new THREE.InstancedMesh(cGeo, cMat, N); scene.add(conf);
+  const cols = [0x9BFF9B, 0xFE8E6E, 0x0E4961, 0x9BFF9B, 0xFE8E6E];
+  const parts = Array.from({ length: N }, (_, i) => { conf.setColorAt(i, new THREE.Color(cols[i % cols.length]));
+    const a = Math.random() * Math.PI * 2, s = 0.6 + Math.random() * 1.4;
+    return { vx: Math.cos(a) * s, vz: Math.sin(a) * s, vy: 2.2 + Math.random() * 2.2, r: Math.random() * 6, x: (Math.random() - .5) * 1.4, z: (Math.random() - .5) * 1.4 }; });
+  conf.instanceColor.needsUpdate = true;
+  const dummy = new THREE.Object3D();
+
+  const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), seg = (p, a, b) => cl((p - a) / (b - a)), ease = t => 1 - Math.pow(1 - t, 3);
+  const backE = t => { const c = 1.5; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+  function resize() { const r = stage.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); cv.style.width = r.width + 'px'; cv.style.height = r.height + 'px'; cam.aspect = r.width / r.height; cam.fov = cam.aspect < 1.05 ? 40 : 30; cam.updateProjectionMatrix(); }
+  addEventListener('resize', resize); resize();
+  const tmp = new THREE.Vector3();
+
+  window.__box3d = {
+    ready: true,
+    update(p, mx, my, wordTxt) {
+      drawWord(wordTxt || 'Inesquecível');
+      // traço
+      const kd = seg(p, 0.02, 0.4); let left = kd * total, tip = null;
+      segs.forEach((s, i) => { const k = cl(left / lens[i]); left -= lens[i];
+        const e = s[0].clone().lerp(s[1], k); pos.set([s[0].x, s[0].y, s[0].z, e.x, e.y, e.z], i * 6);
+        if (k > 0 && k < 1) tip = e; });
+      if (!tip && kd > 0 && kd < 1) tip = segs[segs.length - 1][1];
+      if (kd <= 0) tip = segs[0][0];
+      lgeo.attributes.position.needsUpdate = true;
+      dotMeshes.forEach((m, j) => { m.visible = kd >= (cornerAt[j] || 1) && p < 0.6; });
+      // vira sólido
+      const ks = ease(seg(p, 0.38, 0.52)); mat.opacity = ks; matIn.opacity = ks; lmat.opacity = 1 - seg(p, 0.46, 0.56) * 0.72; lines.visible = p < 0.6;
+      mat.transparent = ks < 0.999; matIn.transparent = ks < 0.999; shadowMat.opacity = 0.14 * ks;
+      // abas abrem
+      const ko = backE(seg(p, 0.52, 0.66));
+      flaps.forEach(f => { const ang = ko * 2.6; if (f.axis === 'x') f.g.rotation.x = f.sign * ang; else f.g.rotation.z = -f.sign * ang; });
+      glow.intensity = seg(p, 0.55, 0.68) * 9;
+      // giro + mouse
+      const kr = ease(seg(p, 0, 0.66));
+      root.rotation.y = -0.55 + kr * 0.6 + mx * 0.35 + Math.sin(performance.now() / 2600) * 0.04;
+      root.rotation.x = my * 0.08;
+      // palavra
+      const kw = backE(seg(p, 0.62, 0.8)); word.position.set(0, 0.35 + kw * 2.25, 0); word.material.opacity = seg(p, 0.62, 0.66);
+      word.quaternion.copy(cam.quaternion);
+      // confete
+      const kc = seg(p, 0.64, 0.95), fade = 1 - seg(p, 0.88, 0.98); cMat.opacity = fade * (kc > 0 ? 1 : 0);
+      parts.forEach((q, i) => { const t = kc * 1.6;
+        dummy.position.set(q.x * 0.4 + q.vx * t, 1.2 + q.vy * t - 2.6 * t * t, q.z * 0.4 + q.vz * t);
+        dummy.rotation.set(q.r + t * 4, q.r * 2 + t * 3, 0); dummy.scale.setScalar(kc > 0 ? 1 : 0.0001); dummy.updateMatrix(); conf.setMatrixAt(i, dummy.matrix); });
+      conf.instanceMatrix.needsUpdate = true;
+      renderer.render(scene, cam);
+      if (!tip) return null;
+      tmp.copy(tip); root.localToWorld(tmp); tmp.project(cam);
+      const r = cv.getBoundingClientRect();
+      return { x: (tmp.x * 0.5 + 0.5) * r.width, y: (-tmp.y * 0.5 + 0.5) * r.height, drawing: kd > 0 && kd < 1 };
+    }
+  };
+  document.documentElement.classList.add('has3d');
 })();
 
 </script>
