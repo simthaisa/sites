@@ -245,6 +245,15 @@ footer{padding:22px 0;font-size:13px;color:var(--ink-2);border-top:1px solid var
 .sv h3{font-size:20px;font-weight:800}
 .sv p{font-size:15px;color:var(--ink-2)}
 .sv ul{margin:0;padding-left:18px;font-size:14px;color:var(--ink-2);display:flex;flex-direction:column;gap:4px}
+/* acordeão (+ / ×) em todas as telas */
+.sv-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;margin-top:30px;align-items:start}
+.sv{background:transparent;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:-1px;border-radius:0;padding:22px 2px;gap:8px;cursor:pointer;display:flex;flex-direction:column}
+.sv h3{font-size:24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.sv h3::after{content:"+";flex:0 0 36px;height:36px;border-radius:50%;background:var(--mint);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:600;transition:transform .25s}
+.sv:hover h3::after{transform:scale(1.08)}
+.sv.open h3::after{transform:rotate(45deg)}
+.sv:not(.open) p,.sv:not(.open) ul{display:none}
+@media(max-width:760px){.sv-grid{grid-template-columns:1fr;margin-top:22px}.sv-col+.sv-col .sv:first-child{border-top:0;margin-top:1px}.sv{padding:18px 2px}.sv b{font-size:12px}.sv h3{font-size:22px}.sv h3::after{flex-basis:32px;height:32px;font-size:22px}}
 
 /* ===== Pen Tool hero ===== */
 main{position:relative}
@@ -328,13 +337,6 @@ main{position:relative}
   .r{padding:18px 16px;border-radius:18px}
   .r b{font-size:38px;line-height:1}
   .r span{display:block;margin-top:8px;font-size:13px;line-height:1.35}
-  .sv-grid{gap:0;margin-top:22px;border-top:1px solid var(--line)}
-  .sv{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:18px 2px;gap:8px;cursor:pointer}
-  .sv b{font-size:12px}
-  .sv h3{font-size:22px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-  .sv h3::after{content:"+";flex:0 0 32px;height:32px;border-radius:50%;background:var(--mint);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600;transition:transform .25s}
-  .sv.open h3::after{transform:rotate(45deg)}
-  .sv:not(.open) p,.sv:not(.open) ul{display:none}
   .xs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-20px;padding:4px 20px 14px;scrollbar-width:none}
   .xs::-webkit-scrollbar{display:none}
   .xs>*{flex:0 0 80%;scroll-snap-align:center}
@@ -648,7 +650,7 @@ function renderExtra(){
   const XX=EXTRA;
   $('#sgrid').innerHTML=XX.sites.map(x=>`<a class="scard${x.app?' app':''}" href="${x.url}" target="_blank" rel="noopener"><div class="ph">${x.img?`<img src="${x.img}" alt="" loading="lazy">`:esc(X(x,'t'))}</div><div class="tx"><span class="cat">${esc(X(x,'c'))}</span><h3>${esc(X(x,'t'))}</h3><p>${esc(X(x,'d'))}</p><span class="uxui">${x.ux?{en:'UX/UI design and development',pt:'UX/UI design e desenvolvimento',es:'Diseño UX/UI y desarrollo'}[lang]:{en:'UI design and development',pt:'UI design e desenvolvimento',es:'Diseño UI y desarrollo'}[lang]}</span><span class="go">${{en:'Open',pt:'Abrir',es:'Abrir'}[lang]} ↗</span></div></a>`).join('');
   $('#agrid').innerHTML=XX.ads.map(x=>`<div class="ad"><span class="cat">${esc(X(x,'c'))}</span><h3>${esc(X(x,'t'))}</h3><div class="roas"><b>${esc(X(x,'roas'))}</b><span>${esc(T[lang].ad_roas)}</span></div><p>${esc(X(x,'n'))}</p></div>`).join('');
-  $('#svgrid').innerHTML=XX.svc.map((x,i)=>`<div class="sv${i===0?' open':''}"><b>0${i+1}</b><h3>${esc(X(x,'t'))}</h3><p>${esc(X(x,'d'))}</p><ul>${X(x,'l').map(li=>`<li>${esc(li)}</li>`).join('')}</ul></div>`).join('');
+  {const cards=XX.svc.map((x,i)=>`<div class="sv${i===0?' open':''}"><b>0${i+1}</b><h3>${esc(X(x,'t'))}</h3><p>${esc(X(x,'d'))}</p><ul>${X(x,'l').map(li=>`<li>${esc(li)}</li>`).join('')}</ul></div>`);const h=Math.ceil(cards.length/2);$('#svgrid').innerHTML=`<div class="sv-col">${cards.slice(0,h).join('')}</div><div class="sv-col">${cards.slice(h).join('')}</div>`}
   $('#rgrid').innerHTML=XX.results.map(r=>`<div class="r"><b>${r.n}</b><span>${esc(X(r,''))}</span></div>`).join('');
   $('#steps').innerHTML=XX.steps.map((s,i)=>`<div class="step"><b>0${i+1}</b><h3>${esc(X(s,'t'))}</h3><p>${esc(X(s,'d'))}</p></div>`).join('');
   $('#quotes').innerHTML=XX.quotes.map((q,i)=>`<div class="q${i>2?' more':''}"><span class="st">★★★★★</span><p>“${esc(X(q,''))}”</p><b>${esc(X(q,'w'))}</b></div>`).join('');
@@ -702,7 +704,7 @@ document.addEventListener('click',e=>{
   const qm=e.target.closest('.q-more');if(qm){document.querySelectorAll('.q.more').forEach(x=>x.classList.remove('more'));qm.remove();return}
   const g=e.target.closest('[data-go]');if(g){setLang(g.dataset.go);$('#gate').hidden=true;return}
   const l=e.target.closest('[data-lang]');if(l){setLang(l.dataset.lang);return}
-  const svx=e.target.closest('.sv');if(svx&&matchMedia('(max-width:760px)').matches){svx.classList.toggle('open');window.__rebuildThread&&window.__rebuildThread();return}
+  const svx=e.target.closest('.sv');if(svx){svx.classList.toggle('open');window.__rebuildThread&&window.__rebuildThread();return}
   const f=e.target.closest('[data-f]');if(f){filt=f.dataset.f;renderFilters();renderGrid();return}
   const c=e.target.closest('.card');if(c){openItem(c.dataset.id);return}
   if(e.target.id==='modal'||e.target.id==='m-close')closeItem();
