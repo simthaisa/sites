@@ -839,11 +839,12 @@ const GLYPHS={"en":{"w":6734,"h":3650,"glyphs":[{"d":"M641 858Q641 948 579.0 999
     // gradiente salmão: mais escuro onde o fundo é escuro (texto claro), mais claro onde o fundo é claro
     {const H=main.offsetHeight;let g=document.getElementById('thG');
      if(!g){const defs=document.createElementNS('http://www.w3.org/2000/svg','defs');defs.innerHTML='<linearGradient id="thG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1"></linearGradient>';th.insertBefore(defs,th.firstChild);g=document.getElementById('thG')}
-     g.setAttribute('y2',H);const st=[];const add=(y,c)=>st.push([Math.min(1,Math.max(0,y/H)),c]);
+     g.setAttribute('y2',H);const st=[];const add=(y,c,op)=>st.push([Math.min(1,Math.max(0,y/H)),c,op]);
      const lum=c=>{const m=c.match(/\d+(\.\d+)?/g);if(!m||(m[3]!==undefined&&+m[3]===0))return 1;return (.299*m[0]+.587*m[1]+.114*m[2])/255};
      [...main.querySelectorAll(':scope>section')].forEach(sec=>{const t=sec.getBoundingClientRect().top+scrollY-top0,h=sec.offsetHeight,dark=lum(getComputedStyle(sec).backgroundColor)<.35,e=Math.min(90,h*.15);
-       if(dark){add(t+e,'#C9472A');add(t+h-e,'#C9472A')}else{add(t+e,'#FFB39C');add(t+h/2,'#F27450');add(t+h-e,'#FFB39C')}});
-     g.innerHTML=st.map(([o,c])=>`<stop offset="${o}" stop-color="${c}"/>`).join('');tp.setAttribute('stroke','url(#thG)');tp.style.stroke='url(#thG)'}
+       const L=lum(getComputedStyle(sec).backgroundColor);
+       if(dark){add(t+e,'#7A2412',1);add(t+h-e,'#7A2412',1)}else if(L>.9){add(t+e,'#FE8E6E',.26);add(t+h-e,'#FE8E6E',.26)}else{add(t+e,'#F27450',.55);add(t+h-e,'#F27450',.55)}});
+     g.innerHTML=st.map(([o,c,op])=>`<stop offset="${o}" stop-color="${c}" stop-opacity="${op}"/>`).join('');tp.setAttribute('stroke','url(#thG)');tp.style.stroke='url(#thG)'}
     TL=tp.getTotalLength();tp.style.strokeDasharray=TL;tp.style.strokeDashoffset=TL;
     MAP=null;if(ZZ){const lenAt=y=>{let lo=0,hi=TL;for(let it=0;it<24;it++){const m=(lo+hi)/2;if(tp.getPointAtLength(m).y<y-.5)lo=m;else hi=m}return hi};
       MAP=[{y:y0,l:0}].concat(nodes.map(n=>({y:n.y,l:lenAt(n.y)})));MAP[MAP.length-1].l=TL;
