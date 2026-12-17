@@ -322,14 +322,6 @@ footer{padding:22px 0;font-size:13px;color:var(--ink-2);border-top:1px solid var
 
 
 
-  <section class="ai" id="ai">
-    <div class="wrap">
-      <h2 class="sec-t" data-t="ai_t"></h2>
-      <p class="sec-l" data-t="ai_l"></p>
-      <div class="aigrid" id="aigrid"></div>
-    </div>
-  </section>
-
   <section class="process" id="process">
     <div class="wrap">
       <h2 class="sec-t" data-t="proc_t"></h2>
@@ -479,7 +471,6 @@ function renderExtra(){
   const XX=EXTRA;
   $('#sgrid').innerHTML=XX.sites.map(x=>`<a class="scard${x.app?' app':''}" href="${x.url}" target="_blank" rel="noopener"><div class="ph">${x.img?`<img src="${x.img}" alt="" loading="lazy">`:esc(X(x,'t'))}</div><div class="tx"><span class="cat">${esc(X(x,'c'))}</span><h3>${esc(X(x,'t'))}</h3><p>${esc(X(x,'d'))}</p><span class="go">${{en:'Open',pt:'Abrir',es:'Abrir'}[lang]} ↗</span></div></a>`).join('');
   $('#agrid').innerHTML=XX.ads.map(x=>`<div class="ad"><span class="cat">${esc(X(x,'c'))}</span><h3>${esc(X(x,'t'))}</h3><div class="roas"><b>${esc(X(x,'roas'))}</b><span>${esc(T[lang].ad_roas)}</span></div><p>${esc(X(x,'n'))}</p></div>`).join('');
-  $('#aigrid').innerHTML=XX.ai.map((x,i)=>`<div class="aic"><b>0${i+1}</b><h3>${esc(X(x,'t'))}</h3><p>${esc(X(x,'d'))}</p></div>`).join('');
   $('#rgrid').innerHTML=XX.results.map(r=>`<div class="r"><b>${r.n}</b><span>${esc(X(r,''))}</span></div>`).join('');
   $('#steps').innerHTML=XX.steps.map((s,i)=>`<div class="step"><b>0${i+1}</b><h3>${esc(X(s,'t'))}</h3><p>${esc(X(s,'d'))}</p></div>`).join('');
   $('#quotes').innerHTML=XX.quotes.map(q=>`<div class="q"><span class="st">★★★★★</span><p>“${esc(X(q,''))}”</p><b>${esc(X(q,'w'))}</b></div>`).join('');
