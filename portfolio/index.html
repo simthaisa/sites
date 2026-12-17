@@ -256,7 +256,6 @@ footer{padding:22px 0;font-size:13px;color:var(--ink-2);border-top:1px solid var
     <nav>
       <a class="nl" href="#work" data-t="nav_work"></a>
       <a class="nl" href="#sites" data-t="nav_sites"></a>
-      <a class="nl" href="#video" data-t="nav_video"></a>
       
       <a class="nl" href="#about" data-t="nav_about"></a>
       <a class="nl" href="#contact" data-t="nav_contact"></a>
@@ -321,14 +320,6 @@ footer{padding:22px 0;font-size:13px;color:var(--ink-2);border-top:1px solid var
   </section>
 
 
-  <section class="video" id="video">
-    <div class="wrap">
-      <h2 class="sec-t" data-t="video_t"></h2>
-      <p class="sec-l" data-t="video_l"></p>
-      <div class="vgrid" id="reels"></div>
-      <div class="vwide" id="vwide"></div>
-    </div>
-  </section>
 
 
   <section class="ai" id="ai">
@@ -465,7 +456,7 @@ function setLang(l){filt='all';
   document.querySelectorAll('[data-t]').forEach(e=>{e.innerHTML=T[l][e.dataset.t]});
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
   $('#m-close').setAttribute('aria-label',T[l].close);
-  renderFilters();renderGrid();renderReels();renderExtra();
+  renderFilters();renderGrid();renderExtra();
   if(!$('#modal').hidden&&cur)openItem(cur,true);
   const u=new URL(location);u.searchParams.set('lang',l);history.replaceState(null,'',u);
 }
