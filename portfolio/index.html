@@ -742,7 +742,7 @@ if(q==='en'||q==='pt'||q==='es'){setLang(q);$('#gate').hidden=true}else{setLang(
     nodes=heads.map(h=>({y:h.getBoundingClientRect().top+scrollY-top0+18}));
     y0=hero.offsetHeight-40;const last=contact.offsetTop+40;y1=last;
     let d=`M${X},${y0}`;let py=y0,side=1;
-    nodes.concat([{y:last}]).forEach(n=>{const mid=(py+n.y)/2;d+=` C${X+side*46},${py+ (mid-py)*.6} ${X-side*46},${n.y-(n.y-mid)*.6} ${X},${n.y}`;py=n.y;side*=-1});
+    nodes.concat([{y:last}]).forEach(n=>{const h=n.y-py,mid=py+h/2,A=Math.min(46,h*.12),k=h*.28;d+=` C${X},${py+k} ${X+side*A},${mid-k} ${X+side*A},${mid} C${X+side*A},${mid+k} ${X},${n.y-k} ${X},${n.y}`;py=n.y;side*=-1});
     tp.setAttribute('d',d);TL=tp.getTotalLength();tp.style.strokeDasharray=TL;tp.style.strokeDashoffset=TL;
     tn.innerHTML=nodes.map(n=>`<g class="nd"><rect x="${X-6}" y="${n.y-6}" width="12" height="12"/></g>`).join('');
     bloom.style.setProperty('--bx',X+'px');
