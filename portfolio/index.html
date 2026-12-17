@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" translate="no" class="notranslate">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Thaisa Smokowicz — Portfolio</title>
 <meta name="description" content="Portfolio of Thaisa Smokowicz: brand design, visual identity, presentations, social media and video editing.">
@@ -353,6 +354,7 @@ main{position:relative}
   .quotes .q-more{display:none}
   .q p{font-size:15.5px}
   .about-ph{max-width:none}
+  main section .wrap>*{position:relative;z-index:4}
   .xs,.rail{position:relative;z-index:4}
 }
 /* fio */
@@ -823,12 +825,12 @@ const GLYPHS={"en":{"w":6734,"h":3650,"glyphs":[{"d":"M641 858Q641 948 579.0 999
         const ft=absT(fc);
         const prev=sec.previousElementSibling;let pb=st;
         if(prev&&i>0){const pw=prev.querySelector('.wrap')||prev;const lc=pw.lastElementChild||pw;pb=Math.min(st,absB(lc))}
-        const a=Math.max(py+40,pb+6),b=Math.max(a+90,ft-6);
+        const b=ft-6,span=Math.min(760,Math.max(260,(b-py)*.72)),a=Math.max(py+30,b-span);
         const x0=side?XR:XL,x1=side?XL:XR,inw=side?-1:1;
         // trecho na margem: leve ondulação para dentro (sem chegar no texto)
         const h=a-py;if(h>4){const w=Math.min(6,h*.02);d+=` C${x0+inw*w},${py+h*.35} ${x0+inw*w},${a-h*.35} ${x0},${a}`}
         // travessia em S longo e suave
-        const hb=b-a;d+=` C${x0},${a+hb*.62} ${x1},${b-hb*.62} ${x1},${b}`;
+        const hb=b-a;d+=` C${x0},${a+hb*.36} ${x1},${b-hb*.36} ${x1},${b}`;
         const ny=(i===secs.length-1&&ch)?absT(ch)+18:b+18;
         d+=` L${x1},${ny}`;nodes.push({y:ny,x:x1});py=ny;side=1-side;
       });
