@@ -197,15 +197,17 @@ footer{padding:22px 0;font-size:13px;color:var(--ink-2);border-top:1px solid var
 @media(max-width:1000px){.rgrid{grid-template-columns:1fr 1fr}}
 /* testimonials */
 .testi{padding-block:clamp(56px,8vw,96px)}
-.tgrid{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:28px;margin-top:34px;align-items:start}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(180px,250px)) 1fr;gap:28px;margin-top:34px;align-items:start}
 .tvid video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:22px;background:#111}
 .tvid b{display:block;margin-top:10px}.tvid span{font-size:14px;color:var(--ink-2)}
 .quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
 .q{border:1px solid var(--line);border-radius:20px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.q.more{display:none}
+.q-more{justify-self:start;border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:10px 20px;font-weight:700;font-size:14px;cursor:pointer}
 .q .st{color:#E0A100;letter-spacing:2px}
 .q p{font-size:15px}
 .q b{font-size:14px;color:var(--ink-2)}
-@media(max-width:800px){.tgrid{grid-template-columns:1fr}.tvid{max-width:300px}}
+@media(max-width:900px){.tgrid{grid-template-columns:1fr 1fr}.quotes{grid-column:1/-1}}
 /* feed */
 .feed-t{font-size:20px;font-weight:800}
 .feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
@@ -333,6 +335,7 @@ footer{padding:22px 0;font-size:13px;color:var(--ink-2);border-top:1px solid var
     <div class="wrap">
       <h2 class="sec-t" data-t="testi_t"></h2>
       <div class="tgrid">
+        <div class="tvid"><video src="v/depo-danilo.mp4" poster="v/depo-danilo.jpg" controls preload="none" playsinline></video><b>Danilo Fermino</b><span data-t="danilo_l"></span></div>
         <div class="tvid"><video src="https://sites.simthaisa.com/pub/depoimento-stela.mp4" poster="https://sites.simthaisa.com/pub/depoimento-stela.jpg" controls preload="none" playsinline></video><b>Stela Cristina</b><span data-t="stela_l"></span></div>
         <div class="quotes" id="quotes"></div>
       </div>
@@ -350,7 +353,7 @@ footer{padding:22px 0;font-size:13px;color:var(--ink-2);border-top:1px solid var
         <div class="facts">
           <div class="fact"><b>8+</b><span data-t="f1"></span></div>
           <div class="fact"><b>~15</b><span data-t="f2"></span></div>
-          <div class="fact"><b>PT · ES · US · BR</b><span data-t="f3"></span></div>
+          <div class="fact"><b>PT · ES · BR</b><span data-t="f3"></span></div>
         </div>
       </div>
     </div>
@@ -391,7 +394,7 @@ const T={
  en:{nav_work:"Work",nav_video:"Video",nav_skills:"Skills",nav_about:"About",nav_contact:"Contact",
   eyebrow:"Brand & graphic designer · Remote from Brazil",
   h1:'Brands with a <span class="mk">clear</span> point of view.',
-  lead:"I'm Thaisa, a brand and graphic designer with 8+ years creating visual identities, presentations, campaigns, social media content and short-form videos for businesses in Brazil, Portugal, Spain and the United States.",
+  lead:"I'm Thaisa, a brand and graphic designer with 8+ years creating visual identities, presentations, campaigns, social media content and short-form videos for businesses in Brazil, Portugal and Spain.",
   cta_work:"See my work",cta_contact:"Get in touch",
   work_t:"Selected work",all:"All",
   video_t:"Video editing",video_l:"Short-form videos I recorded or edited for social media: cuts without pauses, captions synced to speech, motion graphics and B-roll.",
@@ -403,11 +406,11 @@ const T={
   about_p2:"Today I run my own studio, a.estrategista, working remotely with small businesses abroad on brand strategy, design, content, video and websites, using AI tools to speed up production.",
   f1:"years in design and marketing",f2:"creatives led as Communication Coordinator",f3:"countries where my current clients are",
   contact_t:"Let's work together?",foot:"© Thaisa Smokowicz · Curitiba, Brazil · Remote (UTC-3)",
-  nav_sites:"Websites",sites_t:"Websites & booking apps",sites_l:"Custom websites I design and build, plus booking and client-management apps that business owners use on their phones.",res_t:"Results",proc_t:"How I work",testi_t:"What clients say",stela_l:"Aesthetics clinic, Portugal · video in Portuguese",cta_cv:"Download CV",ads_t:"Paid traffic results",ai_t:"AI & automation",ai_l:"I use AI every day to create faster without losing quality: from images and video to complete products.",ads_l:"Meta Ads campaigns I planned and managed for small businesses.",ad_in:"Ad spend",ad_out:"Sales",ad_roas:"in sales for every 1 invested in ads",close:"Close",swipe:"Swipe or use the arrows",prev:"Previous",next:"Next"},
+  nav_sites:"Websites",sites_t:"Websites & booking apps",sites_l:"Custom websites I design and build, plus booking and client-management apps that business owners use on their phones.",res_t:"Results",proc_t:"How I work",testi_t:"What clients say",stela_l:"Aesthetics clinic, Portugal · video in Portuguese",danilo_l:"Accountant for dentists · video in Portuguese",cta_cv:"Download CV",ads_t:"Paid traffic results",ai_t:"AI & automation",ai_l:"I use AI every day to create faster without losing quality: from images and video to complete products.",ads_l:"Meta Ads campaigns I planned and managed for small businesses.",ad_in:"Ad spend",ad_out:"Sales",ad_roas:"in sales for every 1 invested in ads",close:"Close",swipe:"Swipe or use the arrows",prev:"Previous",next:"Next"},
  pt:{nav_work:"Projetos",nav_video:"Vídeo",nav_skills:"Habilidades",nav_about:"Sobre",nav_contact:"Contato",
   eyebrow:"Designer de marca e gráfica · Remoto do Brasil",
   h1:'Marcas com um ponto de vista <span class="mk">claro</span>.',
-  lead:"Sou a Thaisa, designer de marca e gráfica com mais de 8 anos criando identidades visuais, apresentações, campanhas, conteúdo para redes sociais e vídeos curtos para negócios no Brasil, em Portugal, na Espanha e nos Estados Unidos.",
+  lead:"Sou a Thaisa, designer de marca e gráfica com mais de 8 anos criando identidades visuais, apresentações, campanhas, conteúdo para redes sociais e vídeos curtos para negócios no Brasil, em Portugal e na Espanha.",
   cta_work:"Ver projetos",cta_contact:"Falar comigo",
   work_t:"Projetos selecionados",all:"Todos",
   video_t:"Edição de vídeo",video_l:"Vídeos curtos que gravei ou editei para redes sociais: cortes sem pausas, legendas presas à fala, motion graphics e imagens de apoio.",
@@ -419,11 +422,11 @@ const T={
   about_p2:"Hoje tenho meu próprio estúdio, a a.estrategista, e trabalho remotamente com pequenos negócios no exterior em estratégia de marca, design, conteúdo, vídeo e sites, usando ferramentas de IA para acelerar a produção.",
   f1:"anos em design e marketing",f2:"criativos liderados como coordenadora de comunicação",f3:"países dos meus clientes atuais",
   contact_t:"Vamos trabalhar juntos?",foot:"© Thaisa Smokowicz · Curitiba, Brasil · Remoto (UTC-3)",
-  nav_sites:"Sites",sites_t:"Sites e sistemas de marcação",sites_l:"Sites sob medida que eu desenho e construo, e sistemas de marcação e gestão de clientes que os donos usam no celular.",res_t:"Resultados",proc_t:"Como eu trabalho",testi_t:"O que os clientes dizem",stela_l:"Clínica de estética, Portugal",cta_cv:"Baixar CV",ads_t:"Resultados de tráfego pago",ai_t:"IA e automação",ai_l:"Uso IA todo dia para criar mais rápido sem perder qualidade: de imagens e vídeos a produtos completos.",ads_l:"Campanhas de Meta Ads que planejei e gerenciei para pequenos negócios.",ad_in:"Investimento",ad_out:"Vendas",ad_roas:"em vendas para cada 1 investido em anúncios",close:"Fechar",swipe:"Deslize ou use as setas",prev:"Anterior",next:"Próxima"},
+  nav_sites:"Sites",sites_t:"Sites e sistemas de marcação",sites_l:"Sites sob medida que eu desenho e construo, e sistemas de marcação e gestão de clientes que os donos usam no celular.",res_t:"Resultados",proc_t:"Como eu trabalho",testi_t:"O que os clientes dizem",stela_l:"Clínica de estética, Portugal",danilo_l:"Contador dos dentistas",cta_cv:"Baixar CV",ads_t:"Resultados de tráfego pago",ai_t:"IA e automação",ai_l:"Uso IA todo dia para criar mais rápido sem perder qualidade: de imagens e vídeos a produtos completos.",ads_l:"Campanhas de Meta Ads que planejei e gerenciei para pequenos negócios.",ad_in:"Investimento",ad_out:"Vendas",ad_roas:"em vendas para cada 1 investido em anúncios",close:"Fechar",swipe:"Deslize ou use as setas",prev:"Anterior",next:"Próxima"},
  es:{nav_work:"Proyectos",nav_video:"Video",nav_skills:"Habilidades",nav_about:"Sobre mí",nav_contact:"Contacto",
   eyebrow:"Diseñadora de marca y gráfica · Remoto desde Brasil",
   h1:'Marcas con un punto de vista <span class="mk">claro</span>.',
-  lead:"Soy Thaisa, diseñadora de marca y gráfica con más de 8 años creando identidades visuales, presentaciones, campañas, contenido para redes sociales y videos cortos para negocios en Brasil, Portugal, España y Estados Unidos.",
+  lead:"Soy Thaisa, diseñadora de marca y gráfica con más de 8 años creando identidades visuales, presentaciones, campañas, contenido para redes sociales y videos cortos para negocios en Brasil, Portugal y España.",
   cta_work:"Ver proyectos",cta_contact:"Hablemos",
   work_t:"Proyectos seleccionados",all:"Todos",
   video_t:"Edición de video",video_l:"Videos cortos que grabé o edité para redes sociales: cortes sin pausas, subtítulos sincronizados con el habla, motion graphics e imágenes de apoyo.",
@@ -434,7 +437,7 @@ const T={
   f1:"años en diseño y marketing",f2:"creativos liderados como coordinadora de comunicación",f3:"países de mis clientes actuales",
   contact_t:"¿Trabajamos juntos?",foot:"© Thaisa Smokowicz · Curitiba, Brasil · Remoto (UTC-3)",
   nav_sites:"Sitios web",sites_t:"Sitios web y sistemas de reservas",sites_l:"Sitios a medida que diseño y construyo, y sistemas de reservas y gestión de clientes que los dueños usan desde el móvil.",
-  res_t:"Resultados",proc_t:"Cómo trabajo",testi_t:"Lo que dicen los clientes",stela_l:"Clínica de estética, Portugal · video en portugués",cta_cv:"Descargar CV",ads_t:"Resultados de tráfico pago",ai_t:"IA y automatización",ai_l:"Uso IA todos los días para crear más rápido sin perder calidad: de imágenes y videos a productos completos.",ads_l:"Campañas de Meta Ads que planifiqué y gestioné para pequeños negocios.",ad_in:"Inversión",ad_out:"Ventas",ad_roas:"en ventas por cada 1 invertido en anuncios",
+  res_t:"Resultados",proc_t:"Cómo trabajo",testi_t:"Lo que dicen los clientes",stela_l:"Clínica de estética, Portugal · video en portugués",danilo_l:"Contador de dentistas · video en portugués",cta_cv:"Descargar CV",ads_t:"Resultados de tráfico pago",ai_t:"IA y automatización",ai_l:"Uso IA todos los días para crear más rápido sin perder calidad: de imágenes y videos a productos completos.",ads_l:"Campañas de Meta Ads que planifiqué y gestioné para pequeños negocios.",ad_in:"Inversión",ad_out:"Ventas",ad_roas:"en ventas por cada 1 invertido en anuncios",
   close:"Cerrar",swipe:"Desliza o usa las flechas",prev:"Anterior",next:"Siguiente"}
 };
 let lang='en',filt='all';
@@ -473,7 +476,8 @@ function renderExtra(){
   $('#agrid').innerHTML=XX.ads.map(x=>`<div class="ad"><span class="cat">${esc(X(x,'c'))}</span><h3>${esc(X(x,'t'))}</h3><div class="roas"><b>${esc(X(x,'roas'))}</b><span>${esc(T[lang].ad_roas)}</span></div><p>${esc(X(x,'n'))}</p></div>`).join('');
   $('#rgrid').innerHTML=XX.results.map(r=>`<div class="r"><b>${r.n}</b><span>${esc(X(r,''))}</span></div>`).join('');
   $('#steps').innerHTML=XX.steps.map((s,i)=>`<div class="step"><b>0${i+1}</b><h3>${esc(X(s,'t'))}</h3><p>${esc(X(s,'d'))}</p></div>`).join('');
-  $('#quotes').innerHTML=XX.quotes.map(q=>`<div class="q"><span class="st">★★★★★</span><p>“${esc(X(q,''))}”</p><b>${esc(X(q,'w'))}</b></div>`).join('');
+  $('#quotes').innerHTML=XX.quotes.map((q,i)=>`<div class="q${i>2?' more':''}"><span class="st">★★★★★</span><p>“${esc(X(q,''))}”</p><b>${esc(X(q,'w'))}</b></div>`).join('');
+  if(XX.quotes.length>3)$('#quotes').insertAdjacentHTML('beforeend',`<button class="q-more" type="button">${{en:'See more',pt:'Ver mais',es:'Ver más'}[lang]}</button>`);
 }
 function feed(it){
   if(!it.feed||!it.feed.length)return '';
@@ -520,6 +524,7 @@ function initSliders(root){
 }
 function closeItem(){$('#modal').hidden=true;document.body.style.overflow='';$('#m-body').querySelectorAll('video').forEach(v=>v.pause());cur=null;lastFocus&&lastFocus.focus()}
 document.addEventListener('click',e=>{
+  const qm=e.target.closest('.q-more');if(qm){document.querySelectorAll('.q.more').forEach(x=>x.classList.remove('more'));qm.remove();return}
   const g=e.target.closest('[data-go]');if(g){setLang(g.dataset.go);$('#gate').hidden=true;return}
   const l=e.target.closest('[data-lang]');if(l){setLang(l.dataset.lang);return}
   const f=e.target.closest('[data-f]');if(f){filt=f.dataset.f;renderFilters();renderGrid();return}
