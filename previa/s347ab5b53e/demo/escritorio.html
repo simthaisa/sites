@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Escritório · Sofia Gonçalves · Demonstração</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F3F2;--card:#FBFAF8;--card2:#EDECEA;--line:rgba(164,140,100,.24);--navy:#13294B;--gold:#A48C64;--gold2:#C9A96A;--txt:#13294B;--soft:#7E776B;
+--ok:#3E7A5C;--ok-bg:rgba(62,122,92,.10);--late:#9A2D13;--late-bg:rgba(154,45,19,.08);--doing:#1D5491;--doing-bg:rgba(29,84,145,.09);color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--txt);font:400 15px/1.45 Jost,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+.serif{font-family:"Cormorant Garamond",serif}
+.faixa{background:#D7263D;color:#fff;text-align:center;padding:9px 16px;font:600 12.5px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.faixa b{font-weight:800;letter-spacing:.08em}
+.app{max-width:1080px;margin:0 auto;padding:14px 16px 40px}
+.demo{display:inline-flex;align-items:center;gap:6px;font:600 10.5px Jost;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);border:1px dashed var(--line);border-radius:99px;padding:4px 10px}
+header{display:flex;align-items:center;gap:10px;margin:12px 0 4px}
+.back{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px;border-radius:99px;border:1px solid var(--line);color:var(--navy);text-decoration:none;font:500 13px Jost;background:var(--card);white-space:nowrap}
+.back svg{width:15px;height:15px}
+header .demo{margin-left:auto}
+h1{font:500 36px/1 "Cormorant Garamond",serif;color:var(--navy);margin-top:10px}
+h1 em{color:var(--gold2);font-style:italic}
+.dt{color:var(--soft);font-size:13.5px;margin:4px 0 14px}
+/* resumo */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.tile{position:relative;display:flex;flex-direction:column;justify-content:flex-start;text-align:left;border:1px solid var(--line);border-radius:18px;padding:12px 12px 11px;background:linear-gradient(160deg,#FBFAF8,#EFEDEA);overflow:hidden}
+.tile:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--gold2)}
+.tile.r:before{background:#B6563F}.tile.b:before{background:#3E6AA3}
+.tile small{display:block;font:500 9.5px/1.25 Jost;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.tile b{display:block;font:500 30px/1 Jost;font-variant-numeric:tabular-nums;margin:8px 0 3px;color:var(--navy)}
+.tile span{display:block;font-size:12px;line-height:1.3;color:var(--soft)}
+/* separadores */
+.tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:5px;margin:0 0 14px;border-radius:99px;background:rgba(237,236,234,.94);backdrop-filter:blur(8px);border:1px solid var(--line)}
+.tabs button{border:0;background:none;border-radius:99px;padding:8px 2px;font:500 13px Jost;min-width:0;color:var(--soft);display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+.tabs button svg{width:15px;height:15px;flex:none}
+.tabs button.on{background:var(--navy);color:#fff}
+.tabs i{font-style:normal;font-size:10.5px;min-width:17px;height:17px;line-height:17px;border-radius:99px;background:#B6563F;color:#fff;padding:0 4px}
+section{display:none}section.on{display:block}
+h2{font:500 26px/1.15 "Cormorant Garamond",serif;color:var(--navy);margin:2px 2px 10px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+h2 small{font:400 13px Jost;color:var(--soft)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 14px;margin-bottom:9px;box-shadow:0 4px 16px rgba(19,41,75,.04)}
+.tag{display:inline-block;font:600 10.5px/1 Jost;letter-spacing:.05em;padding:4px 8px;border-radius:99px;background:var(--card2);color:var(--soft);white-space:nowrap}
+.tag.rv{background:rgba(201,169,106,.16);color:#8A6F3F}.tag.emp{background:rgba(19,41,75,.08);color:var(--navy)}.tag.irs{background:rgba(62,106,163,.10);color:#2E5688}
+.tag.ok{background:var(--ok-bg);color:var(--ok)}.tag.late{background:var(--late-bg);color:var(--late)}.tag.doing{background:var(--doing-bg);color:var(--doing)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:99px;padding:8px 14px;font:500 13px Jost;background:linear-gradient(135deg,#C9B08A,#A48C64);color:#fff;text-decoration:none;white-space:nowrap}
+.btn.lt{background:transparent;border:1px solid var(--line);color:var(--navy)}
+.btn.nv{background:var(--navy)}
+.btn svg{width:15px;height:15px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chips button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font:500 12.5px Jost;color:var(--soft)}
+.chips button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.search{position:relative;margin-bottom:10px}
+.search input{width:100%;height:42px;border-radius:99px;border:1px solid var(--line);background:var(--card);padding:0 14px 0 40px;font-size:14.5px;outline:none}
+.search input:focus{border-color:var(--gold2)}
+.search svg{position:absolute;left:14px;top:12px;width:17px;height:17px;color:var(--gold)}
+/* clientes */
+.clis{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.cli{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 13px}
+.av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--card2);color:var(--navy);font:500 17px "Cormorant Garamond",serif}
+.cli .tx{min-width:0;flex:1;display:block}
+.cli .tx b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cli .tx span{display:block;font-size:12.5px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cli .rt{text-align:right;flex:none;display:flex;flex-direction:column;align-items:flex-end}
+.cli .rt small{display:block;font-size:12px;color:var(--soft);margin-top:4px;font-variant-numeric:tabular-nums}
+.vazio{text-align:center;color:var(--soft);padding:24px 0;font-size:14px}
+/* documentos */
+.mes{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.dcards{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+.dc .top{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.dc .top b{font-weight:500;flex:1;min-width:0}
+.dc .top b span{display:block;font-size:12px;color:var(--soft);font-weight:400}
+.dlist{display:grid;gap:6px}
+.doc{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;background:#fff;padding:8px 10px;font-size:13.5px}
+.doc .ck{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid #C9B8A0;display:grid;place-items:center}
+.doc.rec .ck{background:var(--ok);border-color:var(--ok);color:#fff}
+.doc .ck svg{width:12px;height:12px;display:none}.doc.rec .ck svg{display:block}
+.doc .nm{flex:1;min-width:0}
+.doc.rec .nm{color:var(--soft)}
+.dc .ft{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;flex-wrap:wrap}
+.dc .ft small{color:var(--soft);font-size:12px}
+.dc.tudo{opacity:.82}
+/* prazos */
+.vt{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.vt .chips{margin:0}
+.ex{font-size:11.5px;color:var(--soft);border:1px dashed var(--line);border-radius:99px;padding:3px 9px;margin-left:auto}
+.kb{display:grid;grid-auto-flow:column;grid-auto-columns:84%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 6px;scrollbar-width:none}
+.kb::-webkit-scrollbar{display:none}
+.col{scroll-snap-align:start;background:var(--card2);border-radius:18px;padding:10px;min-height:120px}
+.col h3{display:flex;align-items:center;gap:8px;font:600 11px Jost;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:2px 4px 9px}
+.col h3 i{font-style:normal;margin-left:auto;font-size:11px;background:#fff;border-radius:99px;padding:2px 8px;letter-spacing:0;color:var(--navy)}
+.col h3:before{content:"";width:8px;height:8px;border-radius:50%;background:#B6563F}
+.col.c1 h3:before{background:#3E6AA3}.col.c2 h3:before{background:var(--ok)}
+.tk{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 11px;margin-bottom:7px}
+.tk .ob{font-weight:500;font-size:14px;line-height:1.3}
+.tk .cn{font-size:12.5px;color:var(--soft);margin-top:2px}
+.tk .rw{display:flex;align-items:center;gap:6px;margin-top:8px}
+.tk .dd{font-size:12px;color:var(--navy);font-variant-numeric:tabular-nums}
+.tk .dd.urg{color:var(--late);font-weight:600}
+.tk .mv{margin-left:auto;display:flex;gap:5px}
+.mv button{height:30px;border-radius:99px;border:1px solid var(--line);background:var(--card);font:500 12px Jost;color:var(--navy);padding:0 10px;white-space:nowrap}
+.mv button.ic{width:30px;padding:0}
+.mv button.go{background:var(--navy);color:#fff;border-color:var(--navy)}
+.cal{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
+.cal .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cal .hd b{font:500 22px "Cormorant Garamond",serif}
+.cal .hd button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--gold);font-size:20px;line-height:1}
+.gr{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.gr .dw{font:600 10px Jost;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);text-align:center;padding:4px 0}
+.gr button{aspect-ratio:1/1.05;border:1px solid transparent;background:none;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:6px;font:500 13.5px Jost;font-variant-numeric:tabular-nums;color:var(--navy)}
+.gr button.off{visibility:hidden}
+.gr button.hj{border-color:var(--gold2)}
+.gr button.sel{background:var(--navy);color:#fff}
+.gr .dots{display:flex;gap:2px;margin-top:4px}
+.gr .dots i{width:5px;height:5px;border-radius:50%;background:#B6563F}
+.gr .dots i.c1{background:#3E6AA3}.gr .dots i.c2{background:var(--ok)}
+.gr button.sel .dots i{box-shadow:0 0 0 1px #fff}
+.dia{margin-top:12px}
+.dia h4{font:500 18px "Cormorant Garamond",serif;margin:0 2px 8px}
+/* avenças */
+.atot{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.atot div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.atot small{display:block;font-size:11.5px;color:var(--soft)}
+.atot b{display:block;font:500 20px/1.2 Jost;font-variant-numeric:tabular-nums;margin-top:3px}
+.atot .p b{color:var(--ok)}.atot .d b{color:var(--late)}
+.prog{height:7px;border-radius:99px;background:var(--card2);overflow:hidden;margin:0 2px 14px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#C9B08A,#A48C64);border-radius:99px;transition:width .4s}
+.arow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.arow:first-child{border-top:0}
+.arow .tx{flex:1;min-width:0}
+.arow .tx b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arow .tx span{display:block;font-size:12.5px;color:var(--soft)}
+.arow .v{font:500 15px Jost;font-variant-numeric:tabular-nums;white-space:nowrap}
+.arow .ac{display:flex;gap:6px;align-items:center}
+.alist h3{font:600 11px Jost;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:4px 2px 4px}
+/* folha (ficha, WhatsApp) */
+.ov{position:fixed;inset:0;background:rgba(19,41,75,.32);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.ov.on{display:flex}
+.sh{width:100%;max-width:560px;max-height:88vh;overflow:auto;background:var(--bg);border-radius:22px 22px 0 0;padding:16px 18px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(19,41,75,.18)}
+.sh .hd{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
+.sh .hd h3{font:500 28px/1.05 "Cormorant Garamond",serif;flex:1;min-width:0}
+.sh .x{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:16px;color:var(--navy)}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.kv div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 11px;min-width:0}
+.kv small{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.kv b{display:block;font-weight:500;font-size:14px;margin-top:2px;overflow-wrap:anywhere}
+.kv .w{grid-column:1/-1}
+.sh h4{font:600 11px Jost;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:14px 2px 7px}
+.svc{display:flex;flex-wrap:wrap;gap:5px}
+.svc span{font-size:12.5px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 10px}
+.nota{background:#FFFDF7;border:1px solid rgba(201,169,106,.35);border-radius:14px;padding:10px 12px;font-size:14px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.msg{background:#fff;border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:11px 13px;font-size:14px;line-height:1.5;white-space:pre-line}
+.info{font-size:12.5px;color:var(--soft);margin-top:10px;line-height:1.45}
+.okm{display:flex;align-items:center;gap:8px;background:var(--ok-bg);color:var(--ok);border-radius:12px;padding:9px 12px;font-size:13.5px;margin-bottom:10px}
+.okm svg{width:16px;height:16px;flex:none}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;background:var(--navy);color:#fff;border-radius:99px;padding:10px 18px;font-size:13.5px;z-index:30;transition:.25s;pointer-events:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{margin-top:26px;padding:14px 4px 0;border-top:1px solid var(--line);font-size:12.5px;line-height:1.5;color:var(--soft)}
+footer b{color:var(--navy);font-weight:500}
+footer button{border:0;background:none;color:var(--gold);text-decoration:underline;font-size:12.5px;padding:0;margin-top:6px}
+@media(min-width:760px){
+ .app{padding:18px 28px 50px}
+ h1{font-size:48px}
+ .tiles{gap:12px}.tile{padding:16px 18px}.tile b{font-size:38px}.tile small{font-size:10.5px}.tile span{font-size:13px}
+ .tabs{max-width:620px}
+ .clis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dcards{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ .kb{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);grid-auto-columns:auto;overflow:visible;margin:0;padding:0}
+ .calw{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:start}
+ .dia{margin-top:0}
+ .alist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+ .ov{align-items:center}
+ .sh{border-radius:22px;max-height:86vh}
+}
+@media(max-width:520px){.tabs{grid-template-columns:1fr 1.25fr 1fr 1fr}.tabs button svg{display:none}.tabs button{font-size:12.5px;gap:4px}.tile span{font-size:11.5px}.tile b{font-size:28px}}
+@media(max-width:520px){.arow>.av{display:none}.arow .ac .btn{padding:7px 11px;font-size:12.5px}.arow .ac .btn svg{width:14px;height:14px}header{margin-top:4px}}
+@media(max-width:340px){.tabs button{font-size:11.5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="faixa" role="note">🔒 <b>ACESSO SÓ DA SOFIA</b><br>Só a dona do gabinete vê esta área: os clientes e a equipa não têm acesso.</div>
+<div class="app">
+ <header>
+  <a class="back" href="painel.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Agenda</a>
+  <span class="demo">Demonstração</span>
+ </header>
+ <h1>O seu <em>escritório</em></h1>
+ <p class="dt" id="dt"></p>
+
+ <div class="tiles" id="tiles"></div>
+
+ <nav class="tabs" id="tabs">
+  <button data-t="cl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.3c1.4.7 2.3 2.4 2.6 4.7"/></svg><span>Clientes</span></button>
+  <button data-t="dc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>Documentos</span></button>
+  <button data-t="pz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Prazos</span></button>
+  <button data-t="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 7.5A6 6 0 1 0 17.5 16.5"/><path d="M4 10.5h9M4 13.5h9"/></svg><span>Avenças</span></button>
+ </nav>
+
+ <section id="s-cl">
+  <h2>Clientes do gabinete <small id="ncl"></small></h2>
+  <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input id="q" type="search" placeholder="Pesquisar por nome, NIF ou atividade" autocomplete="off"></div>
+  <div class="chips" id="ftp"></div>
+  <div class="clis" id="clis"></div>
+ </section>
+
+ <section id="s-dc">
+  <h2>Documentos em falta <small id="ndc"></small></h2>
+  <div class="mes chips" id="mes"></div>
+  <div class="dcards" id="dcards"></div>
+ </section>
+
+ <section id="s-pz">
+  <h2>Prazos e tarefas <small id="npz"></small></h2>
+  <div class="vt"><div class="chips" id="vista"></div><span class="ex">Datas de exemplo</span></div>
+  <div id="pzv"></div>
+ </section>
+
+ <section id="s-av">
+  <h2>Avenças <small id="nav"></small></h2>
+  <div class="atot" id="atot"></div>
+  <div class="prog"><i id="aprog"></i></div>
+  <div class="alist" id="alist"></div>
+ </section>
+
+ <footer>
+  <b>O que esta área faz e o que não faz.</b> Organiza os clientes do gabinete, os documentos que faltam, os prazos e as avenças, e prepara os lembretes. <b>Não faz a contabilidade, não calcula impostos nem entrega declarações:</b> isso continua no programa certificado do gabinete. Os lembretes por e-mail saem sozinhos; no WhatsApp, a mensagem abre pronta e é só tocar em enviar.<br>
+  Demonstração com clientes, NIFs e valores fictícios. As alterações ficam só neste navegador.<br>
+  <button id="repor">Repor a demonstração</button>
+ </footer>
+</div>
+
+<div class="ov" id="ov"><div class="sh" id="sh"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+var HOJE=new Date();HOJE.setHours(12,0,0,0);
+var MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+var DOW=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+var DW=['seg','ter','qua','qui','sex','sáb','dom'];
+function add(n){var d=new Date(HOJE);d.setDate(d.getDate()+n);return d}
+function ds(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function pd(s){var a=s.split('-');return new Date(+a[0],a[1]-1,+a[2],12)}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+function dLong(d){return DOW[d.getDay()]+', '+d.getDate()+' de '+MES[d.getMonth()]}
+function dShort(d){return d.getDate()+' '+MES[d.getMonth()].slice(0,3)+'.'}
+function eur(v){return v.toLocaleString('pt-PT',{minimumFractionDigits:0,maximumFractionDigits:2})+' €'}
+function ini(n){var p=n.replace(/[,&.]/g,' ').split(/\s+/).filter(function(x){return x&&/^[A-ZÁÂÉÍÓÚÇ]/.test(x)});return (p[0]||'').charAt(0)+((p[1]||'').charAt(0))}
+var mPrev=new Date(HOJE.getFullYear(),HOJE.getMonth()-1,1,12),mCur=new Date(HOJE.getFullYear(),HOJE.getMonth(),1,12);
+var MK=[{k:'p',d:mPrev},{k:'c',d:mCur}];
+var TP={rv:'Recibos verdes',emp:'Empresa',irs:'Só IRS'};
+
+/* ---- clientes fictícios (NIFs fictícios: 29x/59x 000 0xx) ---- */
+var C=[
+ {id:'c1',n:'Marta Ribeiro',nif:'290 000 017',at:'Designer gráfica',tp:'rv',iva:'Isento (art. 53.º)',sv:['Contabilidade simplificada','Segurança Social','IRS anual'],av:45,tel:'912 000 101',em:'marta.ribeiro@exemplo.pt',nt:'Prefere receber tudo por e-mail. Envia as faturas de despesas em fotografia, quase sempre no fim do mês.'},
+ {id:'c2',n:'Tiago Fernandes',nif:'290 000 025',at:'Eletricista',tp:'rv',iva:'Trimestral',sv:['Contabilidade simplificada','IVA trimestral','Segurança Social','IRS anual'],av:60,tel:'913 000 202',em:'tiago.fernandes@exemplo.pt',nt:'Trabalha muito em obra: lembrar por WhatsApp, responde mais depressa.'},
+ {id:'c3',n:'Ana Lopes',nif:'290 000 033',at:'Explicadora',tp:'rv',iva:'Isento (art. 53.º)',sv:['Segurança Social','IRS anual'],av:35,tel:'914 000 303',em:'ana.lopes@exemplo.pt',nt:''},
+ {id:'c4',n:'Rui Machado',nif:'290 000 041',at:'Consultor informático',tp:'rv',iva:'Trimestral',sv:['Contabilidade simplificada','IVA trimestral','Segurança Social','IRS anual'],av:70,tel:'915 000 404',em:'rui.machado@exemplo.pt',nt:'Fatura a clientes no estrangeiro (autoliquidação): confirmar sempre o país do cliente.'},
+ {id:'c5',n:'Padaria São Dâmaso, Lda.',nif:'590 000 019',at:'Padaria e pastelaria',tp:'emp',iva:'Mensal',sv:['Contabilidade organizada','IVA mensal','Salários (4 pessoas)','IES','Modelo 22'],av:280,tel:'253 000 505',em:'geral@padaria-exemplo.pt',nt:'Contacto: D. Rosa (sócia-gerente). Inventário a 31 de dezembro.',sal:1},
+ {id:'c6',n:'Têxteis Penha, Lda.',nif:'590 000 027',at:'Confeção têxtil',tp:'emp',iva:'Mensal',sv:['Contabilidade organizada','IVA mensal','Salários (11 pessoas)','IES','Modelo 22'],av:420,tel:'253 000 606',em:'admin@texteis-exemplo.pt',nt:'Muita exportação: separar as faturas intracomunitárias.',sal:1},
+ {id:'c7',n:'Oliveira & Castro Arquitetos, Lda.',nif:'590 000 035',at:'Arquitetura',tp:'emp',iva:'Trimestral',sv:['Contabilidade organizada','IVA trimestral','IES','Modelo 22'],av:230,tel:'253 000 707',em:'estudio@arq-exemplo.pt',nt:''},
+ {id:'c8',n:'Café Toural, Unip. Lda.',nif:'590 000 043',at:'Café e snack-bar',tp:'emp',iva:'Trimestral',sv:['Contabilidade organizada','IVA trimestral','Salários (2 pessoas)','IES','Modelo 22'],av:190,tel:'253 000 808',em:'cafe.toural@exemplo.pt',nt:'Entrega os talões da caixa em papel, ao sábado.',sal:1},
+ {id:'c9',n:'Berço Imóveis, Lda.',nif:'590 000 051',at:'Mediação imobiliária',tp:'emp',iva:'Trimestral',sv:['Contabilidade organizada','IVA trimestral','IES','Modelo 22'],av:210,tel:'253 000 909',em:'geral@berco-exemplo.pt',nt:'Comissões pagas aos consultores: pedir os recibos verdes deles todos os meses.'},
+ {id:'c10',n:'Beatriz Sousa',nif:'290 000 058',at:'Terapeuta da fala',tp:'rv',iva:'Isento (art. 9.º)',sv:['Contabilidade simplificada','Segurança Social','IRS anual'],av:50,tel:'916 000 110',em:'beatriz.sousa@exemplo.pt',nt:'Trabalha em duas clínicas: recibos para as duas entidades.'},
+ {id:'c11',n:'Joana e Pedro Salgado',nif:'290 000 066',at:'Trabalhadores por conta de outrem',tp:'irs',iva:'—',sv:['IRS conjunto'],av:0,pv:'Por declaração',tel:'917 000 111',em:'salgado.familia@exemplo.pt',nt:'Querem simular IRS conjunto e separado antes de entregar.'},
+ {id:'c12',n:'Manuel Costa',nif:'290 000 074',at:'Reformado, com rendas',tp:'irs',iva:'—',sv:['IRS anual','Rendas (categoria F)'],av:0,pv:'Por declaração',tel:'918 000 112',em:'manuel.costa@exemplo.pt',nt:'Prefere vir ao escritório. Trazer os recibos de renda em janeiro.'}
+];
+var CI={};C.forEach(function(c){CI[c.id]=c});
+function docsDe(c){
+ if(c.tp==='irs')return [];
+ if(c.tp==='rv')return c.iva.indexOf('53')>=0?['Faturas-recibo emitidas','Extrato bancário']:['Faturas-recibo emitidas','Faturas de despesas','Extrato bancário'];
+ var L=['Faturas de venda','Faturas de compra','Extratos bancários'];if(c.sal)L.push('Horas e faltas (salários)');return L}
+/* em falta no início: [cliente, mês, índice do documento] */
+var FALTA0={'c2|p|1':1,'c2|p|2':1,'c5|p|1':1,'c9|p|0':1,'c9|p|1':1,'c9|p|2':1,'c8|p|3':1,'c1|p|1':1,
+ 'c1|c|0':1,'c1|c|1':1,'c2|c|0':1,'c2|c|1':1,'c2|c|2':1,'c3|c|0':1,'c4|c|1':1,'c5|c|0':1,'c5|c|1':1,'c5|c|2':1,'c5|c|3':1,'c6|c|1':1,'c6|c|2':1,'c7|c|2':1,'c8|c|0':1,'c8|c|1':1,'c8|c|2':1,'c8|c|3':1,'c9|c|0':1,'c9|c|1':1,'c9|c|2':1,'c10|c|0':1,'c10|c|2':1};
+function T0(){var d=function(n){return ds(add(n))};return [
+ {id:'t1',c:'c5',o:'IVA mensal · declaração periódica',d:d(3),s:1},
+ {id:'t2',c:'c6',o:'IVA mensal · declaração periódica',d:d(3),s:0},
+ {id:'t3',c:'c8',o:'Retenções na fonte',d:d(2),s:0},
+ {id:'t4',c:'c6',o:'Salários · processar o mês',d:d(1),s:1},
+ {id:'t5',c:'c5',o:'Salários · processar o mês',d:d(8),s:0},
+ {id:'t6',c:'c8',o:'Salários · processar o mês',d:d(8),s:0},
+ {id:'t7',c:'c7',o:'IVA trimestral · reunir documentos',d:d(6),s:0},
+ {id:'t8',c:'c9',o:'IVA trimestral · reunir documentos',d:d(11),s:0},
+ {id:'t9',c:'c2',o:'Segurança Social · declaração trimestral',d:d(4),s:0},
+ {id:'t10',c:'c5',o:'Inventário de fim de ano',d:d(14),s:0},
+ {id:'t11',c:'c11',o:'IRS · pedir lista de despesas',d:d(22),s:0},
+ {id:'t12',c:'c12',o:'IRS · recibos de renda do ano',d:d(27),s:0},
+ {id:'t13',c:'c6',o:'IES · preparar dossiê',d:d(40),s:0},
+ {id:'t14',c:'c7',o:'Modelo 22 · preparar dossiê',d:d(46),s:0},
+ {id:'t15',c:'c4',o:'Segurança Social · declaração trimestral',d:d(-9),s:2},
+ {id:'t16',c:'c3',o:'Segurança Social · declaração trimestral',d:d(-9),s:2},
+ {id:'t17',c:'c1',o:'Segurança Social · declaração trimestral',d:d(-1),s:2},
+ {id:'t18',c:'c10',o:'IRS · simulação para a cliente',d:d(-3),s:2},
+ {id:'t19',c:'c6',o:'Retenções na fonte',d:d(-6),s:2},
+ {id:'t20',c:'c9',o:'Recibos dos consultores · conferir',d:d(0),s:1}]}
+var PAGO0={c1:-12,c3:-14,c5:-10,c6:-9,c7:-15,c10:-8,c4:-2};
+
+var KEY='escritorio-sofia-demo-1',S;
+function novo(){return {f:JSON.parse(JSON.stringify(FALTA0)),t:T0(),p:(function(){var o={};Object.keys(PAGO0).forEach(function(k){o[k]=ds(add(PAGO0[k]))});return o})(),lem:{},m:ds(mCur)}}
+try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
+if(!S||S.m!==ds(mCur))S=novo();
+function guardar(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+var $=function(id){return document.getElementById(id)};
+var UI={t:'cl',f:'',q:'',m:'p',v:'k',cm:new Date(mCur),sd:ds(HOJE)};
+var ICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
+var IWA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/><path d="M9.2 8.8c.3 2.6 2.4 4.9 5.6 5.8l1.1-1.3-1.8-1-1 .8c-1-.5-1.9-1.4-2.4-2.4l.8-1-1-1.8z"/></svg>';
+var IML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg>';
+
+/* ---- contas ---- */
+function faltas(cid,m){var c=CI[cid];return docsDe(c).map(function(n,i){return {n:n,i:i,f:!!S.f[cid+'|'+m+'|'+i]}})}
+function nFalta(cid,m){return faltas(cid,m).filter(function(x){return x.f}).length}
+function cliFalta(m){return C.filter(function(c){return nFalta(c.id,m)>0})}
+function semana(){var d=new Date(HOJE),w=(d.getDay()+6)%7;var a=add(-w),b=add(6-w);return [ds(a),ds(b)]}
+function pzSemana(){var w=semana();return S.t.filter(function(t){return t.s<2&&t.d>=w[0]&&t.d<=w[1]})}
+function avOk(){return C.filter(function(c){return c.av>0})}
+function porReceber(){return avOk().filter(function(c){return !S.p[c.id]})}
+
+/* ---- resumo ---- */
+function tiles(){var cf=cliFalta('c').length+0,cfp=cliFalta('p').length,pw=pzSemana(),pr=porReceber(),tot=pr.reduce(function(s,c){return s+c.av},0);
+ $('tiles').innerHTML='<button class="tile r" data-go="dc"><small>Documentos em falta</small><b>'+cfp+'</b><span>'+(cfp==1?'cliente':'clientes')+' · '+MES[mPrev.getMonth()]+'</span></button>'+
+ '<button class="tile b" data-go="pz"><small>Prazos esta semana</small><b>'+pw.length+'</b><span>'+(pw.length==1?'tarefa':'tarefas')+' até domingo</span></button>'+
+ '<button class="tile" data-go="av"><small>Avenças por receber</small><b>'+pr.length+'</b><span>'+eur(tot)+' · '+MES[mCur.getMonth()]+'</span></button>';
+ [].forEach.call(document.querySelectorAll('[data-go]'),function(b){b.onclick=function(){tab(b.dataset.go)}});
+ var n=cfp;var bt=document.querySelector('.tabs [data-t="dc"]');var i=bt.querySelector('i');if(n){if(!i){i=document.createElement('i');bt.appendChild(i)}i.textContent=n}else if(i)i.remove()}
+
+/* ---- clientes ---- */
+function rClientes(){
+ var F=[['','Todos'],['rv','Recibos verdes'],['emp','Empresas'],['irs','Só IRS']];
+ $('ftp').innerHTML=F.map(function(f){var n=f[0]?C.filter(function(c){return c.tp===f[0]}).length:C.length;return '<button data-f="'+f[0]+'" class="'+(UI.f===f[0]?'on':'')+'">'+f[1]+' · '+n+'</button>'}).join('');
+ [].forEach.call($('ftp').children,function(b){b.onclick=function(){UI.f=b.dataset.f;rClientes()}});
+ var q=UI.q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s/g,'');
+ var L=C.filter(function(c){if(UI.f&&c.tp!==UI.f)return false;if(!q)return true;return (c.n+c.nif+c.at).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s/g,'').indexOf(q)>=0});
+ $('ncl').textContent=C.length+' clientes · '+eur(avOk().reduce(function(s,c){return s+c.av},0))+' por mês em avenças';
+ $('clis').innerHTML=L.length?L.map(function(c){var nf=nFalta(c.id,'p')+nFalta(c.id,'c');return '<button class="cli" data-c="'+c.id+'"><span class="av">'+ini(c.n)+'</span><span class="tx"><b>'+c.n+'</b><span>'+c.at+' · IVA '+c.iva.toLowerCase()+'</span></span><span class="rt"><span class="tag '+c.tp+'">'+TP[c.tp]+'</span><small>'+(c.av?eur(c.av)+'/mês':c.pv)+'</small></span></button>'}).join(''):'<div class="vazio">Nenhum cliente encontrado.</div>';
+ [].forEach.call(document.querySelectorAll('#clis .cli'),function(b){b.onclick=function(){ficha(b.dataset.c)}})}
+
+/* ---- documentos ---- */
+function rDocs(){
+ $('mes').innerHTML=MK.map(function(m){var n=cliFalta(m.k).length;return '<button data-m="'+m.k+'" class="'+(UI.m===m.k?'on':'')+'">'+cap(MES[m.d.getMonth()])+(n?' · '+n+' em falta':' · completo')+'</button>'}).join('');
+ [].forEach.call($('mes').children,function(b){b.onclick=function(){UI.m=b.dataset.m;rDocs()}});
+ var m=UI.m,L=C.filter(function(c){return docsDe(c).length}),cf=cliFalta(m);
+ L.sort(function(a,b){return nFalta(b.id,m)-nFalta(a.id,m)});
+ $('ndc').textContent=cf.length+' '+(cf.length==1?'cliente':'clientes')+' com documentos em falta';
+ $('dcards').innerHTML=L.map(function(c){var F=faltas(c.id,m),n=F.filter(function(x){return x.f}).length,lk=S.lem[c.id+'|'+m];
+  return '<div class="card dc'+(n?'':' tudo')+'"><div class="top"><span class="av">'+ini(c.n)+'</span><b>'+c.n+'<span>'+TP[c.tp]+' · '+c.at+'</span></b>'+(n?'<span class="tag late">'+n+' em falta</span>':'<span class="tag ok">Tudo recebido</span>')+'</div>'+
+  '<div class="dlist">'+F.map(function(x){return '<button class="doc'+(x.f?'':' rec')+'" data-k="'+c.id+'|'+m+'|'+x.i+'"><span class="ck">'+ICK+'</span><span class="nm">'+x.n+'</span><span class="tag '+(x.f?'late':'ok')+'">'+(x.f?'Falta':'Recebido')+'</span></button>'}).join('')+'</div>'+
+  (n?'<div class="ft"><small>'+(lk?'Lembrete enviado '+lk:'Toque num documento quando chegar.')+'</small><button class="btn" data-lem="'+c.id+'">'+IML+'Enviar lembrete</button></div>':'')+'</div>'}).join('');
+ [].forEach.call(document.querySelectorAll('#dcards .doc'),function(b){b.onclick=function(){var k=b.dataset.k;if(S.f[k])delete S.f[k];else S.f[k]=1;guardar();var rec=!S.f[k];toast(rec?'Marcado como recebido':'Marcado como em falta');tudo()}});
+ [].forEach.call(document.querySelectorAll('[data-lem]'),function(b){b.onclick=function(){lembrete(b.dataset.lem,UI.m)}})}
+function lembrete(cid,m){var c=CI[cid],F=faltas(cid,m).filter(function(x){return x.f}),mn=MES[(m==='p'?mPrev:mCur).getMonth()];
+ var txt='Olá'+(c.tp==='emp'?'':' '+c.n.split(' ')[0])+'! Aqui é a Sofia Gonçalves, da contabilidade. Para fechar '+mn+' ainda faltam:\n'+F.map(function(x){return '• '+x.n}).join('\n')+'\nPode enviar por aqui ou para o e-mail do gabinete. Obrigada!';
+ S.lem[cid+'|'+m]='hoje às '+new Date().toTimeString().slice(0,5);guardar();
+ sheet('<div class="hd"><h3>Lembrete a '+c.n+'</h3><button class="x" data-x aria-label="Fechar">✕</button></div>'+
+ '<div class="okm">'+ICK+'Lembrete enviado por e-mail para '+c.em+'</div>'+
+ '<h4>Mensagem</h4><div class="msg">'+txt+'</div>'+
+ '<div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(txt)+'">'+IWA+'Abrir no WhatsApp</a><button class="btn lt" data-x>Fechar</button></div>'+
+ '<p class="info">O e-mail sai sozinho. O WhatsApp não envia mensagens sem a Sofia: abre a conversa com o texto já escrito e só falta tocar em enviar.</p>');
+ toast('Lembrete enviado por e-mail');tudo(true)}
+
+/* ---- prazos ---- */
+var EST=['Por fazer','Em curso','Entregue'];
+function urg(t){if(t.s===2)return false;var d=(pd(t.d)-HOJE)/864e5;return d<=3}
+function tkHtml(t){var c=CI[t.c],d=pd(t.d),dd=(d-HOJE)/864e5,txt=dd===0?'Hoje':dd===1?'Amanhã':dShort(d);
+ return '<div class="tk"><div class="ob">'+t.o+'</div><div class="cn">'+c.n+'</div><div class="rw"><span class="dd'+(urg(t)?' urg':'')+'">'+(t.s===2?'Entregue · ':'')+txt+'</span><span class="mv">'+
+ (t.s>0?'<button class="ic" data-mv="'+t.id+'" data-d="-1" aria-label="Voltar a '+EST[t.s-1]+'">←</button>':'')+
+ (t.s<2?'<button class="go" data-mv="'+t.id+'" data-d="1">'+(t.s===0?'Começar':'Entregue')+' →</button>':'')+'</span></div></div>'}
+function bindMv(){[].forEach.call(document.querySelectorAll('[data-mv]'),function(b){b.onclick=function(){var t=S.t.find(function(x){return x.id===b.dataset.mv});t.s=Math.max(0,Math.min(2,t.s+ +b.dataset.d));guardar();toast(t.o.split(' · ')[0]+' · '+CI[t.c].n.split(',')[0]+' → '+EST[t.s]);tudo()}})}
+function rPrazos(){
+ $('vista').innerHTML=[['k','Quadro'],['c','Calendário']].map(function(v){return '<button data-v="'+v[0]+'" class="'+(UI.v===v[0]?'on':'')+'">'+v[1]+'</button>'}).join('');
+ [].forEach.call($('vista').children,function(b){b.onclick=function(){UI.v=b.dataset.v;rPrazos()}});
+ var pw=pzSemana();$('npz').textContent=pw.length+' esta semana';
+ if(UI.v==='k'){
+  $('pzv').innerHTML='<div class="kb">'+[0,1,2].map(function(s){var L=S.t.filter(function(t){return t.s===s}).sort(function(a,b){return s===2?(a.d<b.d?1:-1):(a.d<b.d?-1:1)});
+   return '<div class="col c'+s+'"><h3>'+EST[s]+'<i>'+L.length+'</i></h3>'+(L.length?L.map(tkHtml).join(''):'<div class="vazio">Nada aqui.</div>')+'</div>'}).join('')+'</div>';
+ }else{
+  var y=UI.cm.getFullYear(),mo=UI.cm.getMonth(),first=new Date(y,mo,1,12),off=(first.getDay()+6)%7,nd=new Date(y,mo+1,0).getDate(),h='';
+  for(var i=0;i<off;i++)h+='<button class="off" tabindex="-1"></button>';
+  for(var d=1;d<=nd;d++){var k=ds(new Date(y,mo,d,12)),T=S.t.filter(function(t){return t.d===k});
+   h+='<button data-d="'+k+'" class="'+(k===ds(HOJE)?'hj ':'')+(k===UI.sd?'sel':'')+'">'+d+(T.length?'<span class="dots">'+T.slice(0,3).map(function(t){return '<i class="c'+t.s+'"></i>'}).join('')+'</span>':'')+'</button>'}
+  var sd=pd(UI.sd),TL=S.t.filter(function(t){return t.d===UI.sd});
+  $('pzv').innerHTML='<div class="calw"><div class="cal"><div class="hd"><button id="cp" aria-label="Mês anterior">‹</button><b>'+cap(MES[mo])+' '+y+'</b><button id="cn" aria-label="Mês seguinte">›</button></div><div class="gr">'+DW.map(function(w){return '<span class="dw">'+w+'</span>'}).join('')+h+'</div></div>'+
+  '<div class="dia"><h4>'+cap(dLong(sd))+'</h4>'+(TL.length?TL.map(tkHtml).join(''):'<div class="card vazio">Sem prazos neste dia.</div>')+'</div></div>';
+  $('cp').onclick=function(){UI.cm=new Date(y,mo-1,1,12);rPrazos()};$('cn').onclick=function(){UI.cm=new Date(y,mo+1,1,12);rPrazos()};
+  [].forEach.call(document.querySelectorAll('.gr button[data-d]'),function(b){b.onclick=function(){UI.sd=b.dataset.d;rPrazos()}})}
+ bindMv()}
+
+/* ---- avenças ---- */
+function rAv(){var A=avOk(),tot=A.reduce(function(s,c){return s+c.av},0),pr=porReceber(),dv=pr.reduce(function(s,c){return s+c.av},0),pg=tot-dv;
+ $('nav').textContent=cap(MES[mCur.getMonth()])+' '+mCur.getFullYear();
+ $('atot').innerHTML='<div><small>Total do mês</small><b>'+eur(tot)+'</b></div><div class="p"><small>Recebido</small><b>'+eur(pg)+'</b></div><div class="d"><small>Por receber</small><b>'+eur(dv)+'</b></div>';
+ $('aprog').style.width=Math.round(pg/tot*100)+'%';
+ var D=A.filter(function(c){return !S.p[c.id]}),P=A.filter(function(c){return S.p[c.id]}).sort(function(a,b){return S.p[a.id]<S.p[b.id]?1:-1});
+ $('alist').innerHTML='<div class="card"><h3>Por receber · '+D.length+'</h3>'+(D.length?D.map(function(c){return '<div class="arow"><span class="av">'+ini(c.n)+'</span><div class="tx"><b>'+c.n+'</b><span>'+eur(c.av)+' · '+cap(MES[mCur.getMonth()])+'</span></div><div class="ac"><button class="btn lt" data-lp="'+c.id+'">'+IWA+'Lembrar</button><button class="btn nv" data-pg="'+c.id+'" aria-label="Marcar como pago">Pago</button></div></div>'}).join(''):'<div class="vazio">Todas as avenças do mês estão pagas.</div>')+'</div>'+
+ '<div class="card"><h3>Pagas · '+P.length+'</h3>'+P.map(function(c){return '<div class="arow"><span class="av">'+ini(c.n)+'</span><div class="tx"><b>'+c.n+'</b><span>Pago a '+pd(S.p[c.id]).toLocaleDateString('pt-PT')+'</span></div><span class="v">'+eur(c.av)+'</span><button class="btn lt" data-un="'+c.id+'" aria-label="Desfazer pagamento" style="padding:6px 9px">↺</button></div>'}).join('')+'</div>';
+ [].forEach.call(document.querySelectorAll('[data-pg]'),function(b){b.onclick=function(){S.p[b.dataset.pg]=ds(HOJE);guardar();toast('Avença de '+CI[b.dataset.pg].n.split(',')[0]+' paga');tudo()}});
+ [].forEach.call(document.querySelectorAll('[data-un]'),function(b){b.onclick=function(){delete S.p[b.dataset.un];guardar();tudo()}});
+ [].forEach.call(document.querySelectorAll('[data-lp]'),function(b){b.onclick=function(){lembrarPag(b.dataset.lp)}})}
+function lembrarPag(cid){var c=CI[cid],mn=MES[mCur.getMonth()];
+ var txt='Olá'+(c.tp==='emp'?'':' '+c.n.split(' ')[0])+'! Aqui é a Sofia Gonçalves, da contabilidade. Só para lembrar a avença de '+mn+' ('+eur(c.av)+'). Se já pagou, ignore esta mensagem. Obrigada!';
+ sheet('<div class="hd"><h3>Lembrar pagamento</h3><button class="x" data-x aria-label="Fechar">✕</button></div><p style="color:var(--soft);margin:-6px 0 10px">'+c.n+' · '+eur(c.av)+'</p><h4>Mensagem</h4><div class="msg">'+txt+'</div>'+
+ '<div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(txt)+'">'+IWA+'Abrir no WhatsApp</a><button class="btn lt" data-x>Fechar</button></div><p class="info">O WhatsApp abre com o texto pronto; só falta tocar em enviar.</p>')}
+
+/* ---- ficha ---- */
+function ficha(cid){var c=CI[cid],P=S.t.filter(function(t){return t.c===cid&&t.s<2}).sort(function(a,b){return a.d<b.d?-1:1}),F=faltas(cid,'p'),G=faltas(cid,'c');
+ var docs=function(L,m){return L.map(function(x){return '<button class="doc'+(x.f?'':' rec')+'" data-k="'+cid+'|'+m+'|'+x.i+'"><span class="ck">'+ICK+'</span><span class="nm">'+x.n+'</span><span class="tag '+(x.f?'late':'ok')+'">'+(x.f?'Falta':'Recebido')+'</span></button>'}).join('')};
+ sheet('<div class="hd"><span class="av" style="width:48px;height:48px;font-size:20px">'+ini(c.n)+'</span><h3>'+c.n+'<br><span class="tag '+c.tp+'" style="margin-top:6px">'+TP[c.tp]+'</span></h3><button class="x" data-x aria-label="Fechar">✕</button></div>'+
+ '<div class="kv"><div><small>NIF</small><b>'+c.nif+'</b></div><div><small>Regime de IVA</small><b>'+c.iva+'</b></div><div class="w"><small>Atividade</small><b>'+c.at+'</b></div>'+
+ '<div><small>Avença</small><b>'+(c.av?eur(c.av)+' por mês':c.pv)+'</b></div><div><small>'+cap(MES[mCur.getMonth()])+'</small><b>'+(c.av?(S.p[cid]?'<span class="tag ok">Pago</span>':'<span class="tag late">Por pagar</span>'):'—')+'</b></div>'+
+ '<div><small>'+(/^9/.test(c.tel)?'Telemóvel':'Telefone')+'</small><b>'+c.tel+'</b></div><div><small>E-mail</small><b>'+c.em+'</b></div></div>'+
+ '<h4>Serviços contratados</h4><div class="svc">'+c.sv.map(function(s){return '<span>'+s+'</span>'}).join('')+'</div>'+
+ (F.length?'<h4>Documentos de '+MES[mPrev.getMonth()]+'</h4><div class="dlist">'+docs(F,'p')+'</div><h4>Documentos de '+MES[mCur.getMonth()]+'</h4><div class="dlist">'+docs(G,'c')+'</div>':'')+
+ '<h4>Próximos prazos</h4>'+(P.length?P.map(tkHtml).join(''):'<div class="nota" style="background:var(--card)">Sem prazos em aberto.</div>')+
+ (c.nt?'<h4>Notas</h4><div class="nota">'+c.nt+'</div>':'')+
+ '<p class="info">NIF, contactos e valores fictícios (demonstração).</p>');
+ var sh=$('sh');[].forEach.call(sh.querySelectorAll('.doc'),function(b){b.onclick=function(){var k=b.dataset.k;if(S.f[k])delete S.f[k];else S.f[k]=1;guardar();toast(S.f[k]?'Marcado como em falta':'Marcado como recebido');tudo(true);var st=sh.scrollTop;ficha(cid);sh.scrollTop=st}});
+ [].forEach.call(sh.querySelectorAll('[data-mv]'),function(b){b.onclick=function(){var t=S.t.find(function(x){return x.id===b.dataset.mv});t.s=Math.max(0,Math.min(2,t.s+ +b.dataset.d));guardar();toast(t.o.split(' · ')[0]+' → '+EST[t.s]);tudo(true);var st=sh.scrollTop;ficha(cid);sh.scrollTop=st}})}
+
+/* ---- folha e aviso ---- */
+function sheet(h){$('sh').innerHTML=h;$('ov').classList.add('on');$('sh').scrollTop=0;document.body.style.overflow='hidden';
+ [].forEach.call($('sh').querySelectorAll('[data-x]'),function(b){b.onclick=fecha})}
+function fecha(){$('ov').classList.remove('on');document.body.style.overflow=''}
+$('ov').onclick=function(e){if(e.target===this)fecha()};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')fecha()});
+var tt;function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},2200)}
+
+function tab(t){UI.t=t;[].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.classList.toggle('on',b.dataset.t===t)});
+ [].forEach.call(document.querySelectorAll('section'),function(s){s.classList.toggle('on',s.id==='s-'+t)});
+ try{history.replaceState(null,'','#'+t)}catch(e){}
+ var tb=$('tabs');if(tb.getBoundingClientRect().top<0)tb.scrollIntoView({block:'start'})}
+function tudo(semFicha){tiles();rClientes();rDocs();rPrazos();rAv()}
+[].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.onclick=function(){tab(b.dataset.t)}});
+$('q').oninput=function(){UI.q=this.value;rClientes()};
+$('repor').onclick=function(){S=novo();guardar();tudo();toast('Demonstração reposta')};
+$('dt').textContent=cap(dLong(HOJE))+' · Gabinete em Guimarães';
+tudo();var h=(location.hash||'').slice(1);tab(['cl','dc','pz','av'].indexOf(h)>=0?h:'cl');
+})();
+</script>
+</body>
+</html>
