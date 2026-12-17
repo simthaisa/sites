@@ -253,7 +253,7 @@ main{position:relative}
 .pen-hero h1{font-size:clamp(38px,5vw,68px);font-weight:800;color:var(--ink)}
 .pen-hero p{font-size:clamp(16px,1.4vw,19px);color:var(--ink-2);max-width:52ch}
 .pen-stage{position:relative;height:min(78vh,640px);perspective:1400px}
-.pen-tilt{position:absolute;left:50%;top:50%;width:min(100%,calc(min(78vh,640px)*.82));aspect-ratio:460/560;transform-style:preserve-3d;will-change:transform}
+.pen-tilt{position:absolute;left:50%;top:46%;width:min(100%,calc(min(78vh,640px)*.82));aspect-ratio:460/560;transform-style:preserve-3d;will-change:transform}
 .pen-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .pen-svg .s{fill:none;stroke:#0E4961;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .pen-svg .s.thin{stroke-width:1.4;stroke:#2E5E72}
@@ -277,6 +277,11 @@ main{position:relative}
 .scroll-hint i{width:2px;height:34px;background:linear-gradient(var(--ink),transparent);animation:hint 1.6s ease-in-out infinite}
 @keyframes hint{0%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(.2);transform-origin:bottom}}
 @media(max-width:860px){.pen-grid{grid-template-columns:1fr}.pen-hero .hero-copy{order:2}.pen-stage{height:46vh}.pen-tilt{width:min(84%,calc(44vh*.82))}.pen-hero h1{font-size:34px}.pen-hero p{font-size:15px}.pen-hero{height:300vh}.pen-sticky{align-items:flex-start;padding-top:70px}.scroll-hint{display:none}}
+
+.pen-svg .bw{font:800 64px/1 'Poppins',sans-serif;fill:#0E4961;letter-spacing:-2px}
+.box-real{opacity:0}
+.box-cap{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);font-weight:700;font-size:clamp(15px,1.4vw,19px);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 18px;white-space:nowrap;opacity:0;box-shadow:0 10px 24px rgba(14,73,97,.1)}
+#threadPen{transition:opacity .2s}
 /* fio */
 .thread{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:3;overflow:visible}
 .thread path{fill:none;stroke:#FE8E6E;stroke-width:2.4;stroke-linecap:round}
@@ -343,7 +348,7 @@ main{position:relative}
 </header>
 
 <main id="top">
-  <svg class="thread" id="thread" aria-hidden="true"><path id="threadPath"/><g id="threadNodes"></g></svg>
+  <svg class="thread" id="thread" aria-hidden="true"><path id="threadPath"/><g id="threadNodes"></g><g id="threadPen" opacity="0"><g transform="translate(-20,-6)"><path d="M6 34 L12 18 L20 6 L28 18 L34 34 L20 26 Z" fill="#fff" stroke="#0E4961" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 6 V22" stroke="#0E4961" stroke-width="2"/><circle cx="20" cy="22" r="2.6" fill="#0E4961"/></g></g></svg>
   <section class="pen-hero" id="penHero">
     <div class="pen-sticky">
       <div class="wrap pen-grid">
@@ -358,35 +363,53 @@ main{position:relative}
         </div>
         <div class="pen-stage" id="penStage" aria-hidden="true">
           <div class="pen-tilt" id="penTilt">
-            <div class="pen-real" id="penReal">
-              <div class="pr-img"><img src="foto-verde.jpg" alt=""></div>
-              <div class="pr-name">Thaisa Smokowicz</div>
-              <div class="pr-role" data-t="pr_role"></div>
-              <div class="pr-btn" data-t="cta_work"></div>
-            </div>
             <svg class="pen-svg" id="penSvg" viewBox="0 0 460 560">
-              <defs><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/></filter></defs>
+              <defs>
+                <filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/></filter>
+                <clipPath id="aboveRim"><path d="M-200,-400 H660 V300 H380 L230,370 L80,300 H-200 Z"/></clipPath>
+                <linearGradient id="gL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9BFF9B"/><stop offset="1" stop-color="#7DF57D"/></linearGradient>
+                <linearGradient id="gR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7DF57D"/><stop offset="1" stop-color="#5FE35F"/></linearGradient>
+              </defs>
+              <!-- versão real (pintada) -->
+              <g class="box-real" id="boxReal">
+                <ellipse cx="230" cy="528" rx="170" ry="22" fill="rgba(14,73,97,.14)"/>
+                <path d="M80,300 L230,230 L200,140 L52,212 Z" fill="#DFFFE0" stroke="#0E4961" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M230,230 L380,300 L408,212 L260,140 Z" fill="#CFFBD0" stroke="#0E4961" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M80,300 L230,230 L380,300 L230,370 Z" fill="#0E4961"/>
+                <path d="M96,300 L230,238 L364,300 L230,362 Z" fill="#0B3A4E"/>
+              </g>
+              <g clip-path="url(#aboveRim)"><g id="boxWord"><text class="bw" x="230" y="360" text-anchor="middle" data-t="box_word"></text></g></g>
+              <g class="box-real" id="boxReal2">
+                <path d="M80,300 L230,370 L230,520 L80,450 Z" fill="url(#gL)" stroke="#0E4961" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M230,370 L380,300 L380,450 L230,520 Z" fill="url(#gR)" stroke="#0E4961" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M80,300 L230,370 L196,420 L42,346 Z" fill="#B8FFB8" stroke="#0E4961" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M230,370 L380,300 L420,346 L266,420 Z" fill="#A6F7A6" stroke="#0E4961" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M150,410 L190,429" stroke="#0E4961" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+              </g>
+              <!-- esboço -->
               <g class="sk" id="penSk" filter="url(#rough)">
-                <path class="s" data-a="0.02" data-b="0.26" d="M40,30 H420 Q430,30 430,40 V520 Q430,530 420,530 H40 Q30,530 30,520 V40 Q30,30 40,30 Z"/>
-                <path class="s" data-a="0.26" data-b="0.36" d="M60,60 H400 V320 H60 Z"/>
-                <path class="s thin" data-a="0.36" data-b="0.40" d="M60,60 L400,320"/>
-                <path class="s thin" data-a="0.40" data-b="0.44" d="M400,60 L60,320"/>
-                <path class="s" data-a="0.44" data-b="0.48" d="M60,368 H330"/>
-                <path class="s thin" data-a="0.48" data-b="0.51" d="M60,402 H270"/>
-                <path class="s thin" data-a="0.51" data-b="0.54" d="M60,428 H300"/>
-                <path class="s" data-a="0.54" data-b="0.60" d="M82,462 H188 Q210,462 210,484 Q210,506 188,506 H82 Q60,506 60,484 Q60,462 82,462 Z"/>
+                <path class="s" data-a="0.02" data-b="0.14" d="M80,300 L230,370 L380,300"/>
+                <path class="s" data-a="0.14" data-b="0.24" d="M80,300 L80,450 L230,520 L380,450 L380,300"/>
+                <path class="s" data-a="0.24" data-b="0.29" d="M230,370 L230,520"/>
+                <path class="s" data-a="0.29" data-b="0.36" d="M80,300 L230,230 L380,300"/>
+                <path class="s thin" data-a="0.36" data-b="0.42" d="M80,300 L52,212 L200,140 L230,230"/>
+                <path class="s thin" data-a="0.42" data-b="0.48" d="M230,230 L260,140 L408,212 L380,300"/>
+                <path class="s thin" data-a="0.48" data-b="0.53" d="M80,300 L42,346 L196,420 L230,370"/>
+                <path class="s thin" data-a="0.53" data-b="0.58" d="M230,370 L266,420 L420,346 L380,300"/>
               </g>
               <g class="anchors" id="penAnchors">
-                <g class="an" data-at="0.05"><line x1="30" y1="30" x2="30" y2="0"/><line x1="30" y1="30" x2="0" y2="30"/><circle cx="30" cy="0" r="3.5"/><circle cx="0" cy="30" r="3.5"/><rect x="25" y="25" width="10" height="10"/></g>
-                <g class="an" data-at="0.10"><line x1="430" y1="30" x2="460" y2="30"/><line x1="430" y1="30" x2="430" y2="0"/><circle cx="460" cy="30" r="3.5"/><circle cx="430" cy="0" r="3.5"/><rect x="425" y="25" width="10" height="10"/></g>
-                <g class="an" data-at="0.16"><line x1="430" y1="530" x2="430" y2="560"/><line x1="430" y1="530" x2="460" y2="530"/><circle cx="430" cy="560" r="3.5"/><circle cx="460" cy="530" r="3.5"/><rect x="425" y="525" width="10" height="10"/></g>
-                <g class="an" data-at="0.22"><line x1="30" y1="530" x2="0" y2="530"/><line x1="30" y1="530" x2="30" y2="560"/><circle cx="0" cy="530" r="3.5"/><circle cx="30" cy="560" r="3.5"/><rect x="25" y="525" width="10" height="10"/></g>
+                <g class="an" data-at="0.03"><rect x="75" y="295" width="10" height="10"/></g>
+                <g class="an" data-at="0.08"><line x1="230" y1="370" x2="196" y2="354"/><line x1="230" y1="370" x2="264" y2="354"/><circle cx="196" cy="354" r="3.5"/><circle cx="264" cy="354" r="3.5"/><rect x="225" y="365" width="10" height="10"/></g>
+                <g class="an" data-at="0.13"><rect x="375" y="295" width="10" height="10"/></g>
+                <g class="an" data-at="0.19"><rect x="225" y="515" width="10" height="10"/></g>
+                <g class="an" data-at="0.33"><line x1="230" y1="230" x2="196" y2="246"/><line x1="230" y1="230" x2="264" y2="246"/><circle cx="196" cy="246" r="3.5"/><circle cx="264" cy="246" r="3.5"/><rect x="225" y="225" width="10" height="10"/></g>
               </g>
             </svg>
           </div>
           <div class="pen-bits" id="penBits"></div>
           <svg class="pen-cursor" id="penCursor" viewBox="0 0 40 40"><path d="M6 34 L12 18 L20 6 L28 18 L34 34 L20 26 Z" fill="#fff" stroke="#0E4961" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 6 V22" stroke="#0E4961" stroke-width="2"/><circle cx="20" cy="22" r="2.6" fill="#0E4961"/></svg>
           <div class="pen-label" id="penLabel">Pen Tool</div>
+          <div class="box-cap" id="boxCap" data-t="box_cap"></div>
         </div>
       </div>
       <div class="scroll-hint" id="scrollHint"><span data-t="scroll"></span><i></i></div>
@@ -513,7 +536,7 @@ const T={
   eyebrow:"Brand & graphic designer · Remote from Brazil",
   h1:'Brands with a <span class="mk">clear</span> point of view.',
   lead:"I'm Thaisa, a brand and graphic designer with 8+ years creating visual identities, presentations, campaigns, social media content and short-form videos for businesses in Brazil, Portugal and Spain.",
-  cta_work:"See my work",pr_role:"Brand, UX/UI & graphic designer",scroll:"Scroll",cta_contact:"Get in touch",
+  cta_work:"See my work",pr_role:"Brand, UX/UI & graphic designer",box_word:"Unforgettable",box_cap:"Let's think outside the box?",scroll:"Scroll",cta_contact:"Get in touch",
   work_t:"Selected work",all:"All",
   video_t:"Video editing",video_l:"Short-form videos I recorded or edited for social media: cuts without pauses, captions synced to speech, motion graphics and B-roll.",
   skills_t:"Skills",
@@ -529,7 +552,7 @@ const T={
   eyebrow:"Designer de marca e gráfica · Remoto do Brasil",
   h1:'Marcas com um ponto de vista <span class="mk">claro</span>.',
   lead:"Sou a Thaisa, designer de marca e gráfica com mais de 8 anos criando identidades visuais, apresentações, campanhas, conteúdo para redes sociais e vídeos curtos para negócios no Brasil, em Portugal e na Espanha.",
-  cta_work:"Ver projetos",pr_role:"Designer de marca, UX/UI e gráfica",scroll:"Role",cta_contact:"Falar comigo",
+  cta_work:"Ver projetos",pr_role:"Designer de marca, UX/UI e gráfica",box_word:"Inesquecível",box_cap:"Vamos pensar fora da caixa?",scroll:"Role",cta_contact:"Falar comigo",
   work_t:"Projetos selecionados",all:"Todos",
   video_t:"Edição de vídeo",video_l:"Vídeos curtos que gravei ou editei para redes sociais: cortes sem pausas, legendas presas à fala, motion graphics e imagens de apoio.",
   skills_t:"Habilidades",
@@ -545,7 +568,7 @@ const T={
   eyebrow:"Diseñadora de marca y gráfica · Remoto desde Brasil",
   h1:'Marcas con un punto de vista <span class="mk">claro</span>.',
   lead:"Soy Thaisa, diseñadora de marca y gráfica con más de 8 años creando identidades visuales, presentaciones, campañas, contenido para redes sociales y videos cortos para negocios en Brasil, Portugal y España.",
-  cta_work:"Ver proyectos",pr_role:"Diseñadora de marca, UX/UI y gráfica",scroll:"Desliza",cta_contact:"Hablemos",
+  cta_work:"Ver proyectos",pr_role:"Diseñadora de marca, UX/UI y gráfica",box_word:"Inolvidable",box_cap:"¿Pensamos fuera de la caja?",scroll:"Desliza",cta_contact:"Hablemos",
   work_t:"Proyectos seleccionados",all:"Todos",
   video_t:"Edición de video",video_l:"Videos cortos que grabé o edité para redes sociales: cortes sin pausas, subtítulos sincronizados con el habla, motion graphics e imágenes de apoyo.",
   skills_t:"Habilidades",hard:[],soft:[],
@@ -679,82 +702,89 @@ if(q==='en'||q==='pt'||q==='es'){setLang(q);$('#gate').hidden=true}else{setLang(
 /* ===== Pen Tool hero + fio ===== */
 (function(){
   const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const hero=document.getElementById('penHero'),tilt=document.getElementById('penTilt'),real=document.getElementById('penReal'),
-        svg=document.getElementById('penSvg'),cur=document.getElementById('penCursor'),lab=document.getElementById('penLabel'),
-        stage=document.getElementById('penStage'),bitsBox=document.getElementById('penBits'),hint=document.getElementById('scrollHint'),
-        sk=document.getElementById('penSk');
+  const hero=document.getElementById('penHero'),tilt=document.getElementById('penTilt'),svg=document.getElementById('penSvg'),
+        cur=document.getElementById('penCursor'),lab=document.getElementById('penLabel'),stage=document.getElementById('penStage'),
+        bitsBox=document.getElementById('penBits'),hint=document.getElementById('scrollHint'),sk=document.getElementById('penSk'),
+        real=[document.getElementById('boxReal'),document.getElementById('boxReal2')],word=document.getElementById('boxWord'),cap=document.getElementById('boxCap');
   [...svg.querySelectorAll('.s')].forEach(el=>{const g=el.cloneNode();g.setAttribute('class',el.getAttribute('class')+' ghost');g.setAttribute('transform','translate(1.6,-1.2) rotate(0.25 230 280)');el.parentNode.insertBefore(g,el)});
   const paths=[...svg.querySelectorAll('.s')].map(el=>{const L=el.getTotalLength();el.style.strokeDasharray=L;el.style.strokeDashoffset=L;return{el,L,a:+el.dataset.a,b:+el.dataset.b}});
   const anchors=[...svg.querySelectorAll('.an')];
-  const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), seg=(p,a,b)=>cl((p-a)/(b-a)), ease=t=>1-Math.pow(1-t,3);
-  // peças soltas que se alinham
-  const COLORS=['#9BFF9B','#FE8E6E','#0E4961','#9BFF9B','#0E4961','#FE8E6E'];
-  const targets=[[.065,.054],[.935,.054],[.935,.946],[.065,.946],[.5,.054],[.935,.5],[.5,.946],[.065,.5],[.13,.11],[.87,.57],[.13,.83],[.6,.66]];
-  const bits=targets.map((t,i)=>{const e=document.createElement('i');e.style.background=COLORS[i%COLORS.length];bitsBox.appendChild(e);
-    const ang=i*2.399,r=.55+.25*((i*7)%5)/5;return{e,t,ox:Math.cos(ang)*r,oy:Math.sin(ang)*r,rot:(i*53)%180}});
+  const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), seg=(p,a,b)=>cl((p-a)/(b-a)), ease=t=>1-Math.pow(1-t,3), back=t=>{const c=1.6;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+  const COLORS=['#9BFF9B','#FE8E6E','#0E4961','#FE8E6E','#9BFF9B','#0E4961'];
+  const bits=Array.from({length:16},(_,i)=>{const e=document.createElement('i');e.style.background=COLORS[i%COLORS.length];bitsBox.appendChild(e);
+    const ang=-Math.PI/2+(i/15-.5)*2.6,r=.28+.22*((i*7)%5)/5;return{e,ang,r,rot:(i*53)%360}});
   let mx=0,my=0,tmx=0,tmy=0;
   stage.addEventListener('mousemove',e=>{const r=stage.getBoundingClientRect();tmx=(e.clientX-r.left)/r.width-.5;tmy=(e.clientY-r.top)/r.height-.5});
   stage.addEventListener('mouseleave',()=>{tmx=0;tmy=0});
-  function heroP(){const r=hero.getBoundingClientRect();const tot=hero.offsetHeight-innerHeight;return cl(-r.top/tot)}
+  const heroP=()=>{const r=hero.getBoundingClientRect();const tot=hero.offsetHeight-innerHeight;return cl(-r.top/tot)};
   function frame(){
     const p=RM?1:heroP();
     mx+=(tmx-mx)*.08;my+=(tmy-my)*.08;
-    // desenho
     let active=null;
     paths.forEach(o=>{const k=seg(p,o.a,o.b);o.el.style.strokeDashoffset=o.L*(1-k);if(k>0&&k<1)active={o,k}});
-    anchors.forEach(a=>a.classList.toggle('on',p>=+a.dataset.at&&p<.86));
+    anchors.forEach(a=>a.classList.toggle('on',p>=+a.dataset.at&&p<.66));
     const sr=svg.getBoundingClientRect(),st=stage.getBoundingClientRect(),sc=sr.width/460;
+    // caneta: desenha, depois sai da caixa e vai para a linha
     let pt=null;
-    if(active){pt=active.o.el.getPointAtLength(active.o.L*active.k)}
-    else if(p<.02){pt={x:30,y:30}}
-    else if(p<.62){const last=[...paths].reverse().find(o=>p>=o.b)||paths[0];pt=last.el.getPointAtLength(last.L)}
-    if(pt&&p<.64){const x=sr.left-st.left+pt.x*sc,y=sr.top-st.top+pt.y*sc;
-      cur.style.opacity=1;lab.style.opacity=1;cur.style.transform=`translate(${x-17}px,${y-31}px)`;lab.style.transform=`translate(${x+14}px,${y+4}px)`}
-    else{cur.style.opacity=0;lab.style.opacity=0}
-    // 3D: começa inclinado, endireita ao virar real
-    const k3=ease(seg(p,.55,.86));
-    const rx=(1-k3)*16+my*-8, ry=(1-k3)*-20+mx*10, sc3=.92+.08*k3;
-    tilt.style.transform=`translate(-50%,-50%) rotateX(${rx}deg) rotateY(${ry}deg) scale(${sc3})`;
-    // vira real (de cima para baixo)
-    const kr=ease(seg(p,.6,.84));
-    real.style.clipPath=`inset(0 0 ${(1-kr)*100}% 0 round 14px)`;
-    sk.style.opacity=1-seg(p,.74,.88)*.92;
-    // peças
-    const kb=ease(seg(p,.5,.8)),fade=1-seg(p,.8,.9);
-    const tr=tilt.getBoundingClientRect();
-    bits.forEach(b=>{const tx=tr.left-st.left+b.t[0]*tr.width-7,ty=tr.top-st.top+b.t[1]*tr.height-7;
-      const fx=st.width*(.5+b.ox),fy=st.height*(.5+b.oy);
-      const x=fx+(tx-fx)*kb,y=fy+(ty-fy)*kb;
-      b.e.style.opacity=(p<.42?seg(p,.3,.42):1)*fade;b.e.style.transform=`translate(${x}px,${y}px) rotate(${b.rot*(1-kb)}deg)`});
+    if(active)pt=active.o.el.getPointAtLength(active.o.L*active.k);
+    else if(p<.02)pt={x:80,y:300};
+    else{const last=[...paths].reverse().find(o=>p>=o.b)||paths[0];pt=last.el.getPointAtLength(last.L)}
+    let x=sr.left-st.left+pt.x*sc,y=sr.top-st.top+pt.y*sc;
+    const kg=ease(seg(p,.84,1));
+    const th=document.getElementById('thread');
+    const showThread=th&&getComputedStyle(th).display!=='none';
+    if(kg>0&&showThread){const tx=thX()-st.left, ty=innerHeight*.62-st.top;x=x+(tx-x)*kg;y=y+(ty-y)*kg}
+    const hide=showThread?p>=.995:p>.8;
+    cur.style.opacity=hide?0:1;lab.style.opacity=(hide||p>.84)?0:1;
+    cur.style.transform=`translate(${x-17}px,${y-5}px) rotate(${kg*180}deg)`;lab.style.transform=`translate(${x+14}px,${y+10}px)`;
+    // 3D + mouse
+    const k3=ease(seg(p,.55,.8));
+    tilt.style.transform=`translate(-50%,-50%) rotateX(${(1-k3)*14+my*-8}deg) rotateY(${(1-k3)*-18+mx*12}deg) scale(${.94+.06*k3})`;
+    // vira real
+    const kr=ease(seg(p,.58,.72));real.forEach(r=>r.style.opacity=kr);sk.style.opacity=1-seg(p,.62,.74)*.95;
+    // palavra sai da caixa
+    const kw=back(seg(p,.68,.84));word.setAttribute('transform',`translate(0,${-kw*230})`);word.style.opacity=seg(p,.68,.72);
+    cap.style.opacity=seg(p,.8,.86);cap.style.transform=`translateX(-50%) translateY(${(1-seg(p,.8,.86))*10}px)`;
+    // confete saindo da caixa
+    const kb=ease(seg(p,.7,.92)),fa=seg(p,.7,.73)*(1-seg(p,.9,.97));
+    const ox=sr.left-st.left+230*sc,oy=sr.top-st.top+300*sc;
+    bits.forEach(b=>{const d=b.r*Math.min(st.width,st.height)*kb;b.e.style.opacity=fa;
+      b.e.style.transform=`translate(${ox+Math.cos(b.ang)*d*1.3-7}px,${oy+Math.sin(b.ang)*d-7+kb*kb*40}px) rotate(${b.rot*kb}deg)`});
     hint.style.opacity=p>.9?0:1;
-    threadFrame();
+    threadFrame(p);
     requestAnimationFrame(frame);
   }
-  // ---- fio coral com pontos de âncora ----
-  const th=document.getElementById('thread'),tp=document.getElementById('threadPath'),tn=document.getElementById('threadNodes'),bloom=document.getElementById('bloom'),contact=document.getElementById('contact');
+  // ---- fio coral, desenhado pela caneta ----
+  const th=document.getElementById('thread'),tp=document.getElementById('threadPath'),tn=document.getElementById('threadNodes'),pen=document.getElementById('threadPen'),
+        bloom=document.getElementById('bloom'),contact=document.getElementById('contact');
   let TL=0,nodes=[],y0=0,y1=1,X=40;
+  function thX(){return th.getBoundingClientRect().left+X}
   function buildThread(){
-    const main=document.querySelector('main'),mr=main.getBoundingClientRect(),top0=mr.top+scrollY;
+    const main=document.querySelector('main'),top0=main.getBoundingClientRect().top+scrollY;
     th.setAttribute('height',main.offsetHeight);th.style.height=main.offsetHeight+'px';
     const wrap=document.querySelector('#work .wrap');const wl=wrap?wrap.getBoundingClientRect().left:60;
     X=Math.max(18,wl-34);
     const heads=[...document.querySelectorAll('main section:not(.pen-hero) h2')];
     nodes=heads.map(h=>({y:h.getBoundingClientRect().top+scrollY-top0+18}));
-    y0=hero.offsetHeight-40;const last=contact.offsetTop+40;y1=last;
+    y0=hero.offsetHeight-innerHeight*.38;const last=contact.offsetTop+40;y1=last;
     let d=`M${X},${y0}`;let py=y0,side=1;
     nodes.concat([{y:last}]).forEach(n=>{const h=n.y-py,mid=py+h/2,A=Math.min(46,h*.12),k=h*.28;d+=` C${X},${py+k} ${X+side*A},${mid-k} ${X+side*A},${mid} C${X+side*A},${mid+k} ${X},${n.y-k} ${X},${n.y}`;py=n.y;side*=-1});
     tp.setAttribute('d',d);TL=tp.getTotalLength();tp.style.strokeDasharray=TL;tp.style.strokeDashoffset=TL;
     tn.innerHTML=nodes.map(n=>`<g class="nd"><rect x="${X-6}" y="${n.y-6}" width="12" height="12"/></g>`).join('');
     bloom.style.setProperty('--bx',X+'px');
   }
-  function threadFrame(){
+  function threadFrame(p){
     if(!TL)return;
     const main=document.querySelector('main'),top0=main.getBoundingClientRect().top+scrollY;
     const yView=scrollY+innerHeight*.62-top0;
     const k=cl((yView-y0)/(y1-y0));
     tp.style.strokeDashoffset=TL*(1-k);
     [...tn.children].forEach((g,i)=>g.classList.toggle('on',yView>=nodes[i].y));
-    // bloom no contato
+    // caneta na ponta da linha
+    const L=TL*k,a=tp.getPointAtLength(L),b=tp.getPointAtLength(Math.max(0,L-2));
+    const ang=Math.atan2(a.y-b.y,a.x-b.x)*180/Math.PI-90;
+    pen.setAttribute('transform',`translate(${a.x},${a.y}) rotate(${(isNaN(ang)||L<2)?180:ang+180})`);
+    pen.setAttribute('opacity',(p>=.995&&k<.995)?1:0);
     const cr=contact.getBoundingClientRect();const kb=ease(cl((innerHeight-cr.top)/(innerHeight*.9)));
     bloom.style.transform=`translate(-50%,-50%) scale(${RM?1:kb})`;
   }
