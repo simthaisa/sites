@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thaisa Smokowicz — Portfolio</title>
+<meta name="description" content="Portfolio of Thaisa Smokowicz: brand design, visual identity, presentations and social media.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--mint:#9BFF9B;--mint-2:#7DF57D;--coral:#FE8E6E;--ink:#0E4961;--ink-2:#2E5E72;--line:#E3DCCF;--soft:#F6FFF6;--paper:#fff;--font:'Poppins',ui-sans-serif,system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--ink)}
+h1,h2,h3{margin:0;letter-spacing:-.03em;line-height:1.1;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:clamp(20px,5vw,64px)}
+.mk{background:linear-gradient(transparent 58%,var(--mint) 58%,var(--mint) 92%,transparent 92%);padding:0 4px}
+button{font-family:var(--font)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+
+/* gate */
+.gate{position:fixed;inset:0;z-index:50;background:var(--mint);display:flex;align-items:center;justify-content:center;padding:24px;overflow:hidden}
+.gate .blob{position:absolute;border-radius:50%;pointer-events:none}
+.gate .b1{width:620px;height:620px;right:-160px;top:-200px;background:radial-gradient(circle,rgba(255,255,255,.8),rgba(255,255,255,0) 70%)}
+.gate .b2{width:480px;height:480px;left:-180px;bottom:-220px;background:radial-gradient(circle,rgba(254,142,110,.4),rgba(254,142,110,0) 70%)}
+.gate-in{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px;max-width:640px}
+.gate .who{font-weight:600;font-size:15px;background:#fff;border-radius:999px;padding:8px 18px}
+.gate h1{font-size:clamp(34px,6vw,64px);font-weight:800;color:var(--ink)}
+.gate p{color:var(--ink-2);font-size:clamp(16px,2vw,19px)}
+.gate-btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.gbtn{min-height:62px;min-width:210px;padding:0 30px;border-radius:999px;border:0;font-weight:700;font-size:18px;cursor:pointer;transition:transform .15s}
+.gbtn:hover{transform:translateY(-2px)}
+.gbtn.en{background:var(--ink);color:var(--mint)}
+.gbtn.pt{background:#fff;color:var(--ink)}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:18px;padding-block:14px}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.02em;text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:22px;align-items:center;font-size:15px;font-weight:500}
+.hd nav a{text-decoration:none}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{border:0;background:transparent;color:var(--ink);font-weight:600;font-size:12px;padding:6px 10px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--mint)}
+@media(max-width:700px){.hd nav .nl{display:none}}
+
+/* hero */
+.hero{background:var(--mint)}
+.hero-in{padding-block:clamp(56px,9vw,110px);display:flex;flex-direction:column;gap:22px;max-width:900px}
+.eyebrow{align-self:flex-start;background:#fff;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;display:inline-flex;gap:10px;align-items:center}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:#2FCF6B}
+.hero h1{font-size:clamp(38px,6vw,76px);font-weight:800}
+.hero p{font-size:clamp(17px,1.6vw,20px);color:var(--ink-2);max-width:62ch}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:rgba(255,255,255,.7);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+
+/* grid */
+.work{padding-block:clamp(56px,8vw,96px)}
+.work-hd{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.work h2{font-size:clamp(30px,4vw,48px);font-weight:800}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--mint);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px}
+.card{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#fff;cursor:pointer;text-align:left;padding:0;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;color:var(--ink)}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(14,73,97,.12)}
+.card .ph{aspect-ratio:4/3;background:var(--soft);overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .ph img{transform:scale(1.04)}
+.card .tx{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px}
+.cat{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--coral)}
+.card h3{font-size:20px;font-weight:700}
+.card p{font-size:15px;color:var(--ink-2)}
+
+/* about */
+.about{background:#111;color:#fff}
+.about-in{padding-block:clamp(56px,8vw,96px);display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start}
+.about h2{font-size:clamp(28px,3.6vw,44px);font-weight:800;color:#fff}
+.about p{color:#d7e6ec;font-size:17px}
+.about .mk{color:var(--ink)}
+.facts{display:grid;gap:14px}
+.fact{border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:16px 20px}
+.fact b{display:block;font-size:22px;color:var(--mint)}
+.fact span{font-size:14px;color:#c8d6dc}
+@media(max-width:800px){.about-in{grid-template-columns:1fr}}
+
+/* contact */
+.contact{background:var(--mint)}
+.contact-in{padding-block:clamp(56px,8vw,96px);display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+.contact h2{font-size:clamp(30px,4.4vw,54px);font-weight:800}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+.cta{display:inline-flex;align-items:center;min-height:56px;padding:0 26px;border-radius:999px;font-weight:700;text-decoration:none}
+.cta.dark{background:var(--ink);color:var(--mint)}
+.cta.light{background:#fff;color:var(--ink)}
+footer{padding:22px 0;font-size:13px;color:var(--ink-2);border-top:1px solid var(--line)}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:40;background:rgba(10,30,40,.55);display:flex;justify-content:center;align-items:flex-start;overflow-y:auto;padding:clamp(0px,3vw,40px)}
+.sheet{background:#fff;width:100%;max-width:1040px;border-radius:28px;overflow:hidden;position:relative}
+.close{position:sticky;top:14px;float:right;margin:14px 14px 0 0;z-index:2;width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:var(--mint);font-size:24px;cursor:pointer}
+.sh-hd{padding:clamp(26px,4vw,48px);padding-bottom:20px;display:flex;flex-direction:column;gap:12px}
+.sh-hd h3{font-size:clamp(26px,3.4vw,40px);font-weight:800}
+.sh-hd p{color:var(--ink-2);font-size:17px;max-width:70ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{background:var(--soft);border:1px solid #d6f5d6;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
+.gal{display:flex;flex-direction:column;gap:14px;padding:0 clamp(14px,3vw,48px) clamp(26px,4vw,48px)}
+.gal img{width:100%;border-radius:16px;background:var(--soft)}
+.orig{font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-t">
+  <i class="blob b1"></i><i class="blob b2"></i>
+  <div class="gate-in">
+    <span class="who">Thaisa Smokowicz · Portfolio</span>
+    <h1 id="gate-t">Choose your language<br>Escolha o idioma</h1>
+    <p>Brand design, visual identity, presentations and social media.<br>Design de marca, identidade visual, apresentações e redes sociais.</p>
+    <div class="gate-btns">
+      <button class="gbtn en" data-go="en">English</button>
+      <button class="gbtn pt" data-go="pt">Português</button>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap hd">
+    <a class="logo" href="#top">Thaisa Smokowicz</a>
+    <nav>
+      <a class="nl" href="#work" data-t="nav_work"></a>
+      <a class="nl" href="#about" data-t="nav_about"></a>
+      <a class="nl" href="#contact" data-t="nav_contact"></a>
+      <span class="lang" role="group" aria-label="Language">
+        <button data-lang="en" aria-pressed="true">EN</button>
+        <button data-lang="pt" aria-pressed="false">PT</button>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-in">
+      <span class="eyebrow"><i></i><span data-t="eyebrow"></span></span>
+      <h1 data-t="h1"></h1>
+      <p data-t="lead"></p>
+      <div class="chips" id="chips"></div>
+    </div>
+  </section>
+
+  <section class="work" id="work">
+    <div class="wrap">
+      <div class="work-hd">
+        <h2 data-t="work_t"></h2>
+        <div class="filters" id="filters"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap about-in">
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <h2 data-t="about_t"></h2>
+        <p data-t="about_p1"></p>
+        <p data-t="about_p2"></p>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>8+</b><span data-t="f1"></span></div>
+        <div class="fact"><b>~15</b><span data-t="f2"></span></div>
+        <div class="fact"><b>PT · ES · US · BR</b><span data-t="f3"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap contact-in">
+      <h2 data-t="contact_t"></h2>
+      <div class="links">
+        <a class="cta dark" href="mailto:thaisasica@gmail.com">thaisasica@gmail.com</a>
+        <a class="cta light" href="https://www.linkedin.com/in/simthaisa" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="cta light" href="https://www.behance.net/simthaisa" target="_blank" rel="noopener">Behance</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap" data-t="foot"></div></footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="m-t">
+    <button class="close" id="m-close" aria-label="Close">×</button>
+    <div class="sh-hd">
+      <span class="cat" id="m-cat"></span>
+      <h3 id="m-t"></h3>
+      <p id="m-p"></p>
+      <div class="tags" id="m-tags"></div>
+    </div>
+    <div class="gal" id="m-gal"></div>
+  </div>
+</div>
+
+<script>
+const ITEMS=[{"id": "orconsil-contabilidade", "ce": "Branding", "cp": "Branding", "te": "Orconsil Accounting — Rebrand", "tp": "Orconsil Contabilidade — Rebranding", "se": "A full rebrand that balances tradition with a modern language.", "sp": "Rebranding completo que equilibra tradição e linguagem moderna.", "le": "Orconsil Digital Accounting went through a complete rebrand to mark a new phase of the company. After analysing the market, competitors and the CEOs' vision, I rebuilt the visual identity keeping the brand's traditional roots while updating it to reach new audiences. I also defined a consistent tone of voice built on innovation, trust and closeness, and rolled the new identity out to every touchpoint, from social media to internal and sales materials.", "lp": "A Orconsil Contabilidade Digital passou por uma reformulação completa da identidade visual para marcar uma nova fase. Depois de analisar o mercado, os concorrentes e a visão dos CEOs, reestruturei a identidade mantendo a veia tradicional da marca e atualizando-a para alcançar novos públicos. Também defini um tom de voz consistente (inovação, confiança e proximidade) e apliquei a nova identidade em todos os pontos de contato, das redes sociais aos materiais internos e comerciais.", "tge": ["Visual identity", "Tone of voice", "Social media", "Sales materials"], "tgp": ["Identidade visual", "Tom de voz", "Redes sociais", "Materiais comerciais"], "cover": "https://static.wixstatic.com/media/7fb3ee_35531897873e441eac2c069b8ac39685~mv2.jpg/v1/fit/w_900,h_900,q_85/7fb3ee_35531897873e441eac2c069b8ac39685~mv2.jpg", "imgs": ["https://static.wixstatic.com/media/7fb3ee_35531897873e441eac2c069b8ac39685~mv2.jpg/v1/fit/w_1600,h_1600,q_85/7fb3ee_35531897873e441eac2c069b8ac39685~mv2.jpg", "https://static.wixstatic.com/media/7fb3ee_3aa539054f1c4b12b81f2cf072cde6a1~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_3aa539054f1c4b12b81f2cf072cde6a1~mv2.png", "https://static.wixstatic.com/media/7fb3ee_ad05ce176fb145ab8b702f69dd97dada~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_ad05ce176fb145ab8b702f69dd97dada~mv2.png", "https://static.wixstatic.com/media/7fb3ee_c7dfef4ef64b4475bede3ab3f2baf516~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_c7dfef4ef64b4475bede3ab3f2baf516~mv2.png", "https://static.wixstatic.com/media/7fb3ee_e781c1b11b9d44d7887d8272e8ad4701~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_e781c1b11b9d44d7887d8272e8ad4701~mv2.png"], "orig": "https://www.simthaisa.com/projects/orconsil-contabilidade"}, {"id": "design-de-apresenta%C3%A7%C3%A3o", "ce": "Presentation design", "cp": "Design de apresentação", "te": "Orconsil Group — Corporate Presentation", "tp": "Grupo Orconsil — Apresentação Institucional", "se": "Storytelling and slide design for the group's corporate deck.", "sp": "Roteiro e design da apresentação institucional do grupo.", "le": "I created the complete corporate presentation for the Orconsil Group. My work went from the strategic storyline (defining the narrative and the structure of the message) to the final slide design, keeping the visual identity professional, clear and cohesive and turning complex data into engaging slides that are easy for the audience to absorb.", "lp": "Desenvolvi a apresentação institucional completa do Grupo Orconsil, desde o roteiro estratégico (storytelling), definindo a narrativa e a estrutura da mensagem, até o design final dos slides. Garanti uma identidade profissional, clara e coesa, transformando dados complexos em slides envolventes e fáceis de assimilar.", "tge": ["Storytelling", "Slide design", "Data visualization"], "tgp": ["Storytelling", "Design de slides", "Visualização de dados"], "cover": "https://static.wixstatic.com/media/7fb3ee_85dc9389984542c1a481a552a8ac523d~mv2.jpg/v1/fit/w_900,h_900,q_85/7fb3ee_85dc9389984542c1a481a552a8ac523d~mv2.jpg", "imgs": ["https://static.wixstatic.com/media/7fb3ee_85dc9389984542c1a481a552a8ac523d~mv2.jpg/v1/fit/w_1600,h_1600,q_85/7fb3ee_85dc9389984542c1a481a552a8ac523d~mv2.jpg", "https://static.wixstatic.com/media/7fb3ee_313b7fd751484620a5037ed964735318~mv2.jpg/v1/fit/w_1600,h_1600,q_85/7fb3ee_313b7fd751484620a5037ed964735318~mv2.jpg", "https://static.wixstatic.com/media/7fb3ee_4e62705276494ea2ad9a28e7736c33fc~mv2.jpg/v1/fit/w_1600,h_1600,q_85/7fb3ee_4e62705276494ea2ad9a28e7736c33fc~mv2.jpg", "https://static.wixstatic.com/media/7fb3ee_a59d52a6990548d992e6c80fb19be68d~mv2.jpg/v1/fit/w_1600,h_1600,q_85/7fb3ee_a59d52a6990548d992e6c80fb19be68d~mv2.jpg", "https://static.wixstatic.com/media/7fb3ee_b3c514a7331f49efa567e9a0a8c86068~mv2.jpg/v1/fit/w_1600,h_1600,q_85/7fb3ee_b3c514a7331f49efa567e9a0a8c86068~mv2.jpg", "https://static.wixstatic.com/media/7fb3ee_00fb4ee1a6964b9e94a38a145523244d~mv2.jpg/v1/fit/w_1600,h_1600,q_85/7fb3ee_00fb4ee1a6964b9e94a38a145523244d~mv2.jpg", "https://static.wixstatic.com/media/7fb3ee_dfa4a8eeeb664cf6a0534dec283e1112~mv2.jpg/v1/fit/w_1600,h_1600,q_85/7fb3ee_dfa4a8eeeb664cf6a0534dec283e1112~mv2.jpg", "https://static.wixstatic.com/media/7fb3ee_7c8ab1365d1f43bfab99fc8c91805919~mv2.jpg/v1/fit/w_1600,h_1600,q_85/7fb3ee_7c8ab1365d1f43bfab99fc8c91805919~mv2.jpg", "https://static.wixstatic.com/media/7fb3ee_2038149fb73249d594078eee64d9c8f2~mv2.jpg/v1/fit/w_1600,h_1600,q_85/7fb3ee_2038149fb73249d594078eee64d9c8f2~mv2.jpg", "https://static.wixstatic.com/media/7fb3ee_2f299ecb87824fab965ca0948a7f1f87~mv2.jpg/v1/fit/w_1600,h_1600,q_85/7fb3ee_2f299ecb87824fab965ca0948a7f1f87~mv2.jpg"], "orig": "https://www.simthaisa.com/projects/design-de-apresenta%C3%A7%C3%A3o"}, {"id": "flow---contabilidade-e-bpo-financeiro", "ce": "Branding", "cp": "Branding", "te": "Flow Accounting — Rebrand", "tp": "Flow Contabilidade — Rebranding", "se": "Turning a technical B2B service into a clear, human brand.", "sp": "Um serviço técnico B2B transformado numa marca clara e humana.", "le": "Flow was a young, restless accounting firm without a narrative that showed who it really was. I led the rebrand: brand personality and archetypes, positioning, logo, visual identity, tone of voice, website, social media content, an institutional video and merchandise. The new identity broke the visual sameness of the sector and connected the firm with a younger, digital audience, while SEO started bringing organic clients.", "lp": "A Flow era uma contabilidade jovem e inquieta, ainda sem uma narrativa que mostrasse quem ela era. Conduzi o rebranding: personalidade e arquétipos, posicionamento, logotipo, identidade visual, tom de voz, site, conteúdo para redes sociais, vídeo institucional e camiseta. A nova identidade rompeu a mesmice visual do setor e conectou a marca a um público mais jovem e digital, com SEO trazendo clientes orgânicos.", "tge": ["Rebrand", "Website", "Social media", "Video"], "tgp": ["Rebranding", "Site", "Redes sociais", "Vídeo"], "cover": "https://static.wixstatic.com/media/7fb3ee_094f73844476488b956a8425af3ea96f~mv2.jpg/v1/fit/w_900,h_900,q_85/7fb3ee_094f73844476488b956a8425af3ea96f~mv2.jpg", "imgs": ["https://static.wixstatic.com/media/7fb3ee_094f73844476488b956a8425af3ea96f~mv2.jpg/v1/fit/w_1600,h_1600,q_85/7fb3ee_094f73844476488b956a8425af3ea96f~mv2.jpg", "https://static.wixstatic.com/media/7fb3ee_6ef134a87c2f40bb86647c5eec68bb7a~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_6ef134a87c2f40bb86647c5eec68bb7a~mv2.png", "https://static.wixstatic.com/media/7fb3ee_1b9b2f7dfdf64fd0a19500c2b7ac604a~mv2.jpg/v1/fit/w_1600,h_1600,q_85/7fb3ee_1b9b2f7dfdf64fd0a19500c2b7ac604a~mv2.jpg"], "orig": "https://www.simthaisa.com/projects/flow---contabilidade-e-bpo-financeiro"}, {"id": "parada-social---evento", "ce": "Event & campaign", "cp": "Evento e campanha", "te": "Parada Social — Full Event Communication", "tp": "Parada Social — Comunicação do Evento", "se": "End-to-end communication for a community-service event with 500 volunteers.", "sp": "Comunicação completa de um evento social com 500 voluntários.", "le": "Parada Social is a full day of community service run by a non-profit on a limited budget. I delivered the whole communication operation: visual identity applied to every touchpoint, printed materials (banners, flyers, posters), signage and venue decoration, invitation press kits for authorities and partners, a complete digital campaign with dozens of pre- and post-event posts, paid traffic, volunteer recruitment, and partnerships with the city hall, the RPC TV network and a team of photographers and videomakers.", "lp": "A Parada Social é um dia inteiro de serviço comunitário, feito por uma organização social com recursos limitados. Entreguei toda a operação de comunicação: identidade visual em todos os pontos de contato, impressos (banners, flyers, cartazes), sinalização e ambientação, press kits-convite para autoridades e parceiros, campanha digital com dezenas de conteúdos antes e depois do evento, tráfego pago, captação de voluntários e parcerias com a Prefeitura, a RPC e uma equipe de fotógrafos e videomakers.", "tge": ["Event identity", "Print", "Digital campaign", "Paid traffic"], "tgp": ["Identidade do evento", "Impressos", "Campanha digital", "Tráfego pago"], "cover": "https://static.wixstatic.com/media/7fb3ee_837cb5cec1bb4c859acf16e0b8a7bf2a~mv2.jpg/v1/fit/w_900,h_900,q_85/7fb3ee_837cb5cec1bb4c859acf16e0b8a7bf2a~mv2.jpg", "imgs": ["https://static.wixstatic.com/media/7fb3ee_837cb5cec1bb4c859acf16e0b8a7bf2a~mv2.jpg/v1/fit/w_1600,h_1600,q_85/7fb3ee_837cb5cec1bb4c859acf16e0b8a7bf2a~mv2.jpg", "https://static.wixstatic.com/media/7fb3ee_766adbd819784c39a99bdcd217ae8fe2~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_766adbd819784c39a99bdcd217ae8fe2~mv2.png", "https://static.wixstatic.com/media/7fb3ee_e8a00063263146b6a9fc038863adcca1~mv2.jpg/v1/fit/w_1600,h_1600,q_85/7fb3ee_e8a00063263146b6a9fc038863adcca1~mv2.jpg", "https://static.wixstatic.com/media/7fb3ee_72d4729d85bb4e849166d196c1e05fa2~mv2.jpg/v1/fit/w_1600,h_1600,q_85/7fb3ee_72d4729d85bb4e849166d196c1e05fa2~mv2.jpg", "https://static.wixstatic.com/media/7fb3ee_eae4c7273d8741c181a7ce3713789db1~mv2.jpg/v1/fit/w_1600,h_1600,q_85/7fb3ee_eae4c7273d8741c181a7ce3713789db1~mv2.jpg", "https://static.wixstatic.com/media/7fb3ee_8b195ebb93564fc093a3c1a588e4bb39~mv2.jpg/v1/fit/w_1600,h_1600,q_85/7fb3ee_8b195ebb93564fc093a3c1a588e4bb39~mv2.jpg", "https://static.wixstatic.com/media/7fb3ee_c7dccf83b1bf417a938b6177452fbd73~mv2.jpg/v1/fit/w_1600,h_1600,q_85/7fb3ee_c7dccf83b1bf417a938b6177452fbd73~mv2.jpg", "https://static.wixstatic.com/media/7fb3ee_582beab6b229446bb1502861d114433d~mv2.jpg/v1/fit/w_1600,h_1600,q_85/7fb3ee_582beab6b229446bb1502861d114433d~mv2.jpg", "https://static.wixstatic.com/media/7fb3ee_a3c2d6b71840482d972a0fc67900e0ff~mv2.jpg/v1/fit/w_1600,h_1600,q_85/7fb3ee_a3c2d6b71840482d972a0fc67900e0ff~mv2.jpg", "https://static.wixstatic.com/media/7fb3ee_7f3c7a38c62d410898e09e53362d1590~mv2.jpg/v1/fit/w_1600,h_1600,q_85/7fb3ee_7f3c7a38c62d410898e09e53362d1590~mv2.jpg"], "orig": "https://www.simthaisa.com/projects/parada-social---evento"}, {"id": "danilo-fermino", "ce": "Personal branding", "cp": "Marca pessoal", "te": "Danilo Fermino — Personal Brand Architecture", "tp": "Danilo Fermino — Arquitetura de Marca Pessoal", "se": "Positioning, tone of voice, identity and a growth plan for social media.", "sp": "Posicionamento, tom de voz, identidade e plano de crescimento nas redes.", "le": "An initial personal-brand structure designed to support growth, authority and conversion. I defined the positioning, value proposition, core narrative and tone of voice, then built the visual identity and communication guidelines as one system. I also organised his digital presence (profile, audience journey, key touchpoints), designed landing pages and created the social media and growth plan with goals, metrics, content pillars and the main funnel.", "lp": "Uma estruturação inicial de marca pessoal pensada para crescimento, autoridade e conversão. Defini posicionamento, proposta de valor, narrativa central e tom de voz, e depois a identidade visual e as diretrizes de comunicação como um sistema. Também organizei a presença digital (perfil, jornada do público, pontos de contato), criei landing pages e o plano de social media e growth com objetivos, métricas, pilares de conteúdo e funil.", "tge": ["Positioning", "Visual identity", "Landing pages", "Social media plan"], "tgp": ["Posicionamento", "Identidade visual", "Landing pages", "Plano de social media"], "cover": "https://static.wixstatic.com/media/7fb3ee_db78ab5fe4a7440bad64aa6d51c87249~mv2.jpg/v1/fit/w_900,h_900,q_85/7fb3ee_db78ab5fe4a7440bad64aa6d51c87249~mv2.jpg", "imgs": ["https://static.wixstatic.com/media/7fb3ee_db78ab5fe4a7440bad64aa6d51c87249~mv2.jpg/v1/fit/w_1600,h_1600,q_85/7fb3ee_db78ab5fe4a7440bad64aa6d51c87249~mv2.jpg", "https://static.wixstatic.com/media/7fb3ee_e5638c46002646759fee7cc081ff5396~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_e5638c46002646759fee7cc081ff5396~mv2.png", "https://static.wixstatic.com/media/7fb3ee_48dd82cfd0274042858161218dc2cf2f~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_48dd82cfd0274042858161218dc2cf2f~mv2.png", "https://static.wixstatic.com/media/7fb3ee_e28f66e0c7764191bc9227fd8f9ede33~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_e28f66e0c7764191bc9227fd8f9ede33~mv2.png", "https://static.wixstatic.com/media/7fb3ee_bd01466e9b3e4c6bbac6ebcd7d84ffa0~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_bd01466e9b3e4c6bbac6ebcd7d84ffa0~mv2.png", "https://static.wixstatic.com/media/7fb3ee_13ca3e9fccad4bd2a54507da90f9f260~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_13ca3e9fccad4bd2a54507da90f9f260~mv2.png", "https://static.wixstatic.com/media/7fb3ee_c06ec151d5e44b6ebe2e95a244ddaa68~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_c06ec151d5e44b6ebe2e95a244ddaa68~mv2.png", "https://static.wixstatic.com/media/7fb3ee_f715c179011749a1a7104fd18a1559c1~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_f715c179011749a1a7104fd18a1559c1~mv2.png", "https://static.wixstatic.com/media/7fb3ee_8b47ee93590c44fd975c6388d5a044d6~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_8b47ee93590c44fd975c6388d5a044d6~mv2.png", "https://static.wixstatic.com/media/7fb3ee_aac57fc7d0724e3ba40f0b5bb2e6ff3a~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_aac57fc7d0724e3ba40f0b5bb2e6ff3a~mv2.png"], "orig": "https://www.simthaisa.com/projects/danilo-fermino"}, {"id": "psiqu%C3%AA-de-bicho", "ce": "Branding", "cp": "Branding", "te": "Psiquê de Bicho — Pet Daycare Branding", "tp": "Psiquê de Bicho — Branding de Creche para Pets", "se": "Translating the bond between pet and owner into a brand.", "sp": "A troca de energia entre tutor e pet traduzida em marca.", "le": "A daycare and hotel for pets created by a veterinarian. Most brands in this niche use animal faces in their logos, so the goal was a visual language that values the emotional bond between owner and pet and stands apart. Scope: visual identity, logo, website, positioning, tone of voice, social media and content, institutional video, icons and illustrations, plus improvements to the sales and customer-service process.", "lp": "Creche e hotel para pets criados por uma médica veterinária. Quase todas as marcas do nicho usam rostos de animais no logo, então o objetivo foi uma linguagem visual que valorizasse o vínculo emocional entre tutor e pet e se diferenciasse. Escopo: identidade visual, logotipo, site, posicionamento, tom de voz, redes sociais e conteúdo, vídeo institucional, iconografia e ilustrações, e melhoria no processo de venda e atendimento.", "tge": ["Visual identity", "Website", "Illustration", "Video"], "tgp": ["Identidade visual", "Site", "Ilustração", "Vídeo"], "cover": "https://static.wixstatic.com/media/7fb3ee_e660763613044550a935765aa0bf6057~mv2.jpg/v1/fit/w_900,h_900,q_85/7fb3ee_e660763613044550a935765aa0bf6057~mv2.jpg", "imgs": ["https://static.wixstatic.com/media/7fb3ee_e660763613044550a935765aa0bf6057~mv2.jpg/v1/fit/w_1600,h_1600,q_85/7fb3ee_e660763613044550a935765aa0bf6057~mv2.jpg", "https://static.wixstatic.com/media/7fb3ee_99d14c7790e8449b9d49d42c7875d891~mv2.jpg/v1/fit/w_1600,h_1600,q_85/7fb3ee_99d14c7790e8449b9d49d42c7875d891~mv2.jpg", "https://static.wixstatic.com/media/7fb3ee_2f90888a8b7e4df3b50c08f84a925982~mv2.jpg/v1/fit/w_1600,h_1600,q_85/7fb3ee_2f90888a8b7e4df3b50c08f84a925982~mv2.jpg", "https://static.wixstatic.com/media/7fb3ee_7eacc0dd8032492fad2d19f0213891a0~mv2.jpg/v1/fit/w_1600,h_1600,q_85/7fb3ee_7eacc0dd8032492fad2d19f0213891a0~mv2.jpg", "https://static.wixstatic.com/media/7fb3ee_2668f00acda04d92b2c4b77f8866d3c9~mv2.jpg/v1/fit/w_1600,h_1600,q_85/7fb3ee_2668f00acda04d92b2c4b77f8866d3c9~mv2.jpg", "https://static.wixstatic.com/media/7fb3ee_c3ee13f9257a4b7bab9352c89ff0b3de~mv2.jpg/v1/fit/w_1600,h_1600,q_85/7fb3ee_c3ee13f9257a4b7bab9352c89ff0b3de~mv2.jpg"], "orig": "https://www.simthaisa.com/projects/psiqu%C3%AA-de-bicho"}, {"id": "barbara-augusta-psic%C3%B3loga", "ce": "Branding", "cp": "Branding", "te": "Barbara Augusta, Psychologist — Visual Identity", "tp": "Barbara Augusta Psicóloga — Identidade Visual", "se": "Music as a metaphor for a human, non-robotic therapy brand.", "sp": "A música como metáfora para uma marca de terapia humana.", "le": "Patients look for someone they feel comfortable opening up to online, without coldness. The concept uses music as a metaphor for organising life experiences (everyone has a connection with music), linked to her CBT approach. Scope: visual identity, logo, website, positioning, tone of voice, social media and content, business cards and photography direction.", "lp": "Os pacientes procuram alguém com quem se sintam à vontade para se abrir online, sem frieza. O conceito usa a música como metáfora para organizar as vivências (todo mundo tem alguma conexão com música), ligada à abordagem TCC dela. Escopo: identidade visual, logotipo, site, posicionamento, tom de voz, redes sociais e conteúdo, cartão de visitas e direção de fotografia.", "tge": ["Concept", "Visual identity", "Website"], "tgp": ["Conceito", "Identidade visual", "Site"], "cover": "https://static.wixstatic.com/media/7fb3ee_8e7cf6ccb27b4c5b9f15a0448451a258~mv2.jpg/v1/fit/w_900,h_900,q_85/7fb3ee_8e7cf6ccb27b4c5b9f15a0448451a258~mv2.jpg", "imgs": ["https://static.wixstatic.com/media/7fb3ee_8e7cf6ccb27b4c5b9f15a0448451a258~mv2.jpg/v1/fit/w_1600,h_1600,q_85/7fb3ee_8e7cf6ccb27b4c5b9f15a0448451a258~mv2.jpg", "https://static.wixstatic.com/media/7fb3ee_82d2fac7ee964045961cbbfacec273a1~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_82d2fac7ee964045961cbbfacec273a1~mv2.png", "https://static.wixstatic.com/media/7fb3ee_8d5a0c7586a8434d9eff09f0d93ddc03~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_8d5a0c7586a8434d9eff09f0d93ddc03~mv2.png", "https://static.wixstatic.com/media/7fb3ee_747435e1d4a54cba872e2a85e68aa7d6~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_747435e1d4a54cba872e2a85e68aa7d6~mv2.png", "https://static.wixstatic.com/media/7fb3ee_32fa2fb297664ffa8d33e329734a6e56~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_32fa2fb297664ffa8d33e329734a6e56~mv2.png", "https://static.wixstatic.com/media/7fb3ee_aca67423dd1044e5b1907ab713ccadbf~mv2.jpg/v1/fit/w_1600,h_1600,q_85/7fb3ee_aca67423dd1044e5b1907ab713ccadbf~mv2.jpg", "https://static.wixstatic.com/media/7fb3ee_6900b3c30c8f47538409d1133a7357a3~mv2.jpg/v1/fit/w_1600,h_1600,q_85/7fb3ee_6900b3c30c8f47538409d1133a7357a3~mv2.jpg", "https://static.wixstatic.com/media/7fb3ee_c6f3555317f44b839b1eb0decf8e6cff~mv2.jpg/v1/fit/w_1600,h_1600,q_85/7fb3ee_c6f3555317f44b839b1eb0decf8e6cff~mv2.jpg", "https://static.wixstatic.com/media/7fb3ee_7421f0b4f4be4171899b74c9cbbd01c1~mv2.jpg/v1/fit/w_1600,h_1600,q_85/7fb3ee_7421f0b4f4be4171899b74c9cbbd01c1~mv2.jpg", "https://static.wixstatic.com/media/7fb3ee_a3cd2f2404b84c48b83c60bcfcf90261~mv2.jpg/v1/fit/w_1600,h_1600,q_85/7fb3ee_a3cd2f2404b84c48b83c60bcfcf90261~mv2.jpg"], "orig": "https://www.simthaisa.com/projects/barbara-augusta-psic%C3%B3loga"}, {"id": "chamados-para-fora---event-visual-identity-%26-design", "ce": "Event identity", "cp": "Identidade de evento", "te": "Chamados para Fora — Event Visual Identity", "tp": "Chamados para Fora — Identidade Visual de Evento", "se": "A visual system that guided communication before, during and after the event.", "sp": "Um sistema visual que guiou a comunicação antes, durante e depois do evento.", "le": "I designed the whole project, from the identity to the details, turning the concept into a consistent visual system that guided communication before, during and after the event and gave participants a sense of community. It includes seamless social media posts.", "lp": "Assinei todo o design do projeto, da identidade aos detalhes, transformando o conceito num sistema visual consistente que guiou a comunicação antes, durante e depois do evento e trouxe senso de comunidade aos participantes. Inclui posts seamless para redes sociais.", "tge": ["Event identity", "Social media"], "tgp": ["Identidade de evento", "Redes sociais"], "cover": "https://static.wixstatic.com/media/7fb3ee_bfed9535816d4a40ac394405f2477206~mv2.png/v1/fit/w_900,h_900,q_85/7fb3ee_bfed9535816d4a40ac394405f2477206~mv2.png", "imgs": ["https://static.wixstatic.com/media/7fb3ee_bfed9535816d4a40ac394405f2477206~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_bfed9535816d4a40ac394405f2477206~mv2.png", "https://static.wixstatic.com/media/7fb3ee_e782bb1fb03a41d5aca4a84da994a9b9~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_e782bb1fb03a41d5aca4a84da994a9b9~mv2.png", "https://static.wixstatic.com/media/7fb3ee_f1f3e4b83b7e483596cb7a5e44ce001d~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_f1f3e4b83b7e483596cb7a5e44ce001d~mv2.png", "https://static.wixstatic.com/media/7fb3ee_78a02555bd444510abc380800d09ee86~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_78a02555bd444510abc380800d09ee86~mv2.png", "https://static.wixstatic.com/media/7fb3ee_2dfee810cd26412b9ccc4d055cbbcf6b~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_2dfee810cd26412b9ccc4d055cbbcf6b~mv2.png"], "orig": "https://www.simthaisa.com/projects/chamados-para-fora---event-visual-identity-%26-design"}, {"id": "carrossel-de-fotos-para-instagram-(evento)", "ce": "Social media", "cp": "Redes sociais", "te": "Seamless Instagram Carousels", "tp": "Carrosséis Seamless para Instagram", "se": "Continuous carousels designed as one canvas for higher engagement.", "sp": "Carrosséis contínuos criados numa só tela para mais engajamento.", "le": "My process for seamless carousels: I design the whole carousel as a single canvas so text, photos and graphics flow without breaks; I place lines, shapes and text across the slide edges to create the illusion of one continuous layout that carries the story; then I slice it precisely into individual images and publish them in order, keeping the audience swiping.", "lp": "Meu processo de carrossel seamless: crio o carrossel inteiro numa única tela, para textos, fotos e grafismos fluírem sem quebras; posiciono linhas, formas e textos cruzando as bordas de cada slide, criando a ilusão de um layout contínuo que sustenta o storytelling; depois fatio com precisão em imagens individuais e publico na ordem certa, mantendo o público deslizando.", "tge": ["Instagram", "Carousel", "Storytelling"], "tgp": ["Instagram", "Carrossel", "Storytelling"], "cover": "https://static.wixstatic.com/media/7fb3ee_5b46c8e3b5004b5eae1d1afacf500a10~mv2.png/v1/fit/w_900,h_900,q_85/7fb3ee_5b46c8e3b5004b5eae1d1afacf500a10~mv2.png", "imgs": ["https://static.wixstatic.com/media/7fb3ee_5b46c8e3b5004b5eae1d1afacf500a10~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_5b46c8e3b5004b5eae1d1afacf500a10~mv2.png", "https://static.wixstatic.com/media/7fb3ee_f2233cffc57e48228d5630c7c453f9a5~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_f2233cffc57e48228d5630c7c453f9a5~mv2.png", "https://static.wixstatic.com/media/7fb3ee_8afcc21c1edc47dfa70fa76d0a1c725f~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_8afcc21c1edc47dfa70fa76d0a1c725f~mv2.png", "https://static.wixstatic.com/media/7fb3ee_96cf56e5b16a46cf9a36d6f9670c57dd~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_96cf56e5b16a46cf9a36d6f9670c57dd~mv2.png", "https://static.wixstatic.com/media/7fb3ee_0bdd934bf5c64b10ae1bd759b891e101~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_0bdd934bf5c64b10ae1bd759b891e101~mv2.png", "https://static.wixstatic.com/media/7fb3ee_4e087db2b7034170a7087fe1574fa986~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_4e087db2b7034170a7087fe1574fa986~mv2.png", "https://static.wixstatic.com/media/7fb3ee_b872e24b0ac74e20a18f8a432b3c6a2d~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_b872e24b0ac74e20a18f8a432b3c6a2d~mv2.png", "https://static.wixstatic.com/media/7fb3ee_a6fca31596764955817e0b223924af06~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_a6fca31596764955817e0b223924af06~mv2.png", "https://static.wixstatic.com/media/7fb3ee_6640929980f04ace8593c7a7df38cba7~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_6640929980f04ace8593c7a7df38cba7~mv2.png", "https://static.wixstatic.com/media/7fb3ee_fd214afc122a45eeb8ce0ee9e8ce4be9~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_fd214afc122a45eeb8ce0ee9e8ce4be9~mv2.png"], "orig": "https://www.simthaisa.com/projects/carrossel-de-fotos-para-instagram-(evento)"}, {"id": "zafira---joias-finas", "ce": "Visual identity", "cp": "Identidade visual", "te": "Zafira Fine Jewelry — Visual Identity", "tp": "Zafira Joias Finas — Identidade Visual", "se": "A sophisticated, fluid logo with a touch of mystery.", "sp": "Um logotipo sofisticado e fluido, com um toque de mistério.", "le": "An identity that balances classic sophistication with mystery and magic. The logo uses a high-contrast serif and a continuous stroke that wraps the letters, like metal wire or the outline of a gemstone, while 'JOIAS' sits below in a fine sans-serif. The brand attributes (powerful, seductive, classic, enveloping) guide its communication.", "lp": "Uma identidade que equilibra sofisticação clássica com mistério e magia. O logotipo usa uma serifada de alto contraste e um traço contínuo que envolve as letras, como fios de metal ou o contorno de uma pedra preciosa, com 'JOIAS' abaixo numa sem serifa fina. Os atributos da marca (poderosa, sedutora, clássica, envolvente) guiam a comunicação.", "tge": ["Logo", "Visual identity"], "tgp": ["Logotipo", "Identidade visual"], "cover": "https://static.wixstatic.com/media/7fb3ee_116afa9a260f420ea0924399802aeb1f~mv2.jpg/v1/fit/w_900,h_900,q_85/7fb3ee_116afa9a260f420ea0924399802aeb1f~mv2.jpg", "imgs": ["https://static.wixstatic.com/media/7fb3ee_116afa9a260f420ea0924399802aeb1f~mv2.jpg/v1/fit/w_1600,h_1600,q_85/7fb3ee_116afa9a260f420ea0924399802aeb1f~mv2.jpg", "https://static.wixstatic.com/media/7fb3ee_f1bbd49433ef4908ae0e642b0f96b962~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_f1bbd49433ef4908ae0e642b0f96b962~mv2.png", "https://static.wixstatic.com/media/7fb3ee_369a4942796f40399869329682e9eadd~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_369a4942796f40399869329682e9eadd~mv2.png", "https://static.wixstatic.com/media/7fb3ee_b1f34c0729d9498898c349fc3dd9232e~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_b1f34c0729d9498898c349fc3dd9232e~mv2.png", "https://static.wixstatic.com/media/7fb3ee_612b24b561c74306a90a54946057c341~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_612b24b561c74306a90a54946057c341~mv2.png", "https://static.wixstatic.com/media/7fb3ee_2e8d2359e7ed4ddfaefa2f8a180246ad~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_2e8d2359e7ed4ddfaefa2f8a180246ad~mv2.png", "https://static.wixstatic.com/media/7fb3ee_afcdbc9991c846b9aed3ec186d5cc9a7~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_afcdbc9991c846b9aed3ec186d5cc9a7~mv2.png", "https://static.wixstatic.com/media/7fb3ee_fded990f7f9e47cc8f4c014d0b3f712a~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_fded990f7f9e47cc8f4c014d0b3f712a~mv2.png"], "orig": "https://www.simthaisa.com/projects/zafira---joias-finas"}, {"id": "cafeteria-e-emp%C3%B3rio-mad%C3%AD", "ce": "Visual identity", "cp": "Identidade visual", "te": "Madí Coffee Shop — Identity and Storefront", "tp": "Cafeteria Madí — Identidade Visual e Fachada", "se": "A fresh coffee identity that avoids brown and celebrates coffee's origins.", "sp": "Uma identidade de café fresca, fugindo do marrom e celebrando a origem.", "le": "A modern, striking identity focused on the origins of coffee (the leaf, the bean, before roasting) and on the culture of pairing coffee with food. It is serious and relaxed at the same time, recalls the memory of stacked cups, and was applied to the storefront.", "lp": "Uma identidade moderna e marcante, focada nas origens do café (a folha, o grão, antes da torra) e na cultura do acompanhamento. É séria e descontraída ao mesmo tempo, resgata a memória das xícaras empilhadas e foi aplicada na fachada.", "tge": ["Visual identity", "Storefront"], "tgp": ["Identidade visual", "Fachada"], "cover": "https://static.wixstatic.com/media/7fb3ee_934ebae747964832a074ef5c31e2be84~mv2.png/v1/fit/w_900,h_900,q_85/7fb3ee_934ebae747964832a074ef5c31e2be84~mv2.png", "imgs": ["https://static.wixstatic.com/media/7fb3ee_934ebae747964832a074ef5c31e2be84~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_934ebae747964832a074ef5c31e2be84~mv2.png", "https://static.wixstatic.com/media/7fb3ee_2891fae8745745079e6b49e7903e8582~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_2891fae8745745079e6b49e7903e8582~mv2.png", "https://static.wixstatic.com/media/7fb3ee_fda45523cca2464eb11b9782fcda684e~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_fda45523cca2464eb11b9782fcda684e~mv2.png", "https://static.wixstatic.com/media/7fb3ee_0625ffd34ea0465daaef10f5815fb948~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_0625ffd34ea0465daaef10f5815fb948~mv2.png", "https://static.wixstatic.com/media/7fb3ee_d6ffa767854d46e09743e9a2d7a35e51~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_d6ffa767854d46e09743e9a2d7a35e51~mv2.png"], "orig": "https://www.simthaisa.com/projects/cafeteria-e-emp%C3%B3rio-mad%C3%AD"}, {"id": "moiselle-vene---identidade-visual", "ce": "Branding", "cp": "Branding", "te": "Moiselle Vene — Beauty Studio Branding", "tp": "Moiselle Vene — Branding de Centro de Estética", "se": "Elegance with friendship and comfort, away from unreachable beauty.", "sp": "Elegância com amizade e acolhimento, longe da beleza inalcançável.", "le": "A beauty studio whose clients feel empowered and become friends with the owners. Using Design Thinking, the challenge was to express elegance while conveying friendship, comfort and real, individual beauty. Scope: visual identity, logo, positioning, institutional video, business cards and flyers.", "lp": "Um centro de estética onde as clientes se sentem empoderadas e viram amigas das donas. Com Design Thinking, o desafio foi expressar elegância e ao mesmo tempo amizade, acolhimento e beleza real e individual. Escopo: identidade visual, logotipo, posicionamento, vídeo institucional, cartão de visitas e flyer.", "tge": ["Design thinking", "Visual identity", "Video"], "tgp": ["Design thinking", "Identidade visual", "Vídeo"], "cover": "https://static.wixstatic.com/media/7fb3ee_32999a4c54ec41bf8ac00c62b6df2c91~mv2.jpg/v1/fit/w_900,h_900,q_85/7fb3ee_32999a4c54ec41bf8ac00c62b6df2c91~mv2.jpg", "imgs": ["https://static.wixstatic.com/media/7fb3ee_32999a4c54ec41bf8ac00c62b6df2c91~mv2.jpg/v1/fit/w_1600,h_1600,q_85/7fb3ee_32999a4c54ec41bf8ac00c62b6df2c91~mv2.jpg", "https://static.wixstatic.com/media/7fb3ee_36b96aac62cc42098b928103667cac47~mv2.jpg/v1/fit/w_1600,h_1600,q_85/7fb3ee_36b96aac62cc42098b928103667cac47~mv2.jpg", "https://static.wixstatic.com/media/7fb3ee_fbceb0b9fbc1454189245967a2dfcf85~mv2.jpg/v1/fit/w_1600,h_1600,q_85/7fb3ee_fbceb0b9fbc1454189245967a2dfcf85~mv2.jpg"], "orig": "https://www.simthaisa.com/projects/moiselle-vene---identidade-visual"}, {"id": "yamm-grill", "ce": "Visual identity", "cp": "Identidade visual", "te": "Yamm Grill — Visual Identity", "tp": "Yamm Grill — Identidade Visual", "se": "Gourmet, rustic barbecue with a modern, outgoing look.", "sp": "Churrasco gourmet e rústico com uma estética moderna e extrovertida.", "le": "Visual identity, logo and brand positioning for a gourmet barbecue restaurant, mixing a rustic feel with a modern, outgoing style.", "lp": "Identidade visual, logotipo e posicionamento para um churrasco gourmet, misturando o rústico com uma estética moderna e extrovertida.", "tge": ["Logo", "Visual identity"], "tgp": ["Logotipo", "Identidade visual"], "cover": "https://static.wixstatic.com/media/7fb3ee_f1404d940aa349aeafa36fe14a3ebf39~mv2.png/v1/fit/w_900,h_900,q_85/7fb3ee_f1404d940aa349aeafa36fe14a3ebf39~mv2.png", "imgs": ["https://static.wixstatic.com/media/7fb3ee_f1404d940aa349aeafa36fe14a3ebf39~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_f1404d940aa349aeafa36fe14a3ebf39~mv2.png", "https://static.wixstatic.com/media/7fb3ee_6a136cc231054ff8bc8ba3b37cb047b3~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_6a136cc231054ff8bc8ba3b37cb047b3~mv2.png", "https://static.wixstatic.com/media/7fb3ee_f7eebf00ef3c4d84b141a2f2be89455d~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_f7eebf00ef3c4d84b141a2f2be89455d~mv2.png", "https://static.wixstatic.com/media/7fb3ee_32cb72703f8641598bbc08b2e3ca07f4~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_32cb72703f8641598bbc08b2e3ca07f4~mv2.png", "https://static.wixstatic.com/media/7fb3ee_4b11e51f8eaa484b8d11712b87bd4498~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_4b11e51f8eaa484b8d11712b87bd4498~mv2.png", "https://static.wixstatic.com/media/7fb3ee_b75385df3531413eb4e32c6ef32f6b0f~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_b75385df3531413eb4e32c6ef32f6b0f~mv2.png", "https://static.wixstatic.com/media/7fb3ee_5e2a03a40c97461c826bba12c2ebe4e6~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_5e2a03a40c97461c826bba12c2ebe4e6~mv2.png", "https://static.wixstatic.com/media/7fb3ee_e8328f840a244c37b07631dad03729de~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_e8328f840a244c37b07631dad03729de~mv2.png", "https://static.wixstatic.com/media/7fb3ee_fb9d4563375f472297b0ffea768cd785~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_fb9d4563375f472297b0ffea768cd785~mv2.png", "https://static.wixstatic.com/media/7fb3ee_30f394eaa43946a2bb87adf7ccfcb0bc~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_30f394eaa43946a2bb87adf7ccfcb0bc~mv2.png"], "orig": "https://www.simthaisa.com/projects/yamm-grill"}, {"id": "terra-vita-mercatto", "ce": "Visual identity", "cp": "Identidade visual", "te": "Terra Vita Mercatto — Visual Identity", "tp": "Terra Vita Mercatto — Identidade Visual", "se": "Celebrating Brazil's Northeast with vibrant colours and illustrated patterns.", "sp": "O Nordeste brasileiro em cores vibrantes e grafismos ilustrados.", "le": "A visual identity that celebrates Brazil's Northeast with a vibrant palette and illustrated patterns inspired by local culture, applied to the logo, T-shirts and business cards.", "lp": "Uma identidade que celebra o Nordeste brasileiro com paleta vibrante e grafismos inspirados na cultura local, aplicada no logotipo, camisetas e cartões de visita.", "tge": ["Logo", "Patterns", "Print"], "tgp": ["Logotipo", "Grafismos", "Impressos"], "cover": "https://static.wixstatic.com/media/7fb3ee_b3303fb5f8004e69b5e0d13d8e4a9d0c~mv2.jpg/v1/fit/w_900,h_900,q_85/7fb3ee_b3303fb5f8004e69b5e0d13d8e4a9d0c~mv2.jpg", "imgs": ["https://static.wixstatic.com/media/7fb3ee_b3303fb5f8004e69b5e0d13d8e4a9d0c~mv2.jpg/v1/fit/w_1600,h_1600,q_85/7fb3ee_b3303fb5f8004e69b5e0d13d8e4a9d0c~mv2.jpg", "https://static.wixstatic.com/media/7fb3ee_75e145aa96854f37ae1a5f287582f8e1~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_75e145aa96854f37ae1a5f287582f8e1~mv2.png"], "orig": "https://www.simthaisa.com/projects/terra-vita-mercatto"}, {"id": "nanotech1000---koube", "ce": "Product marketing", "cp": "Marketing de produto", "te": "Nanotech1000 by Koube — Sales Materials", "tp": "Nanotech1000 Koube — Materiais de Divulgação", "se": "A modern, tech identity for product sales and social media materials.", "sp": "Identidade moderna e tecnológica para materiais de venda e redes sociais.", "le": "A modern, technological visual identity for the sales and promotional materials of the Nanotech product line, including social media pieces.", "lp": "Uma identidade visual moderna e tecnológica para os materiais de venda e divulgação da linha Nanotech, incluindo peças para redes sociais.", "tge": ["Sales materials", "Social media"], "tgp": ["Materiais de venda", "Redes sociais"], "cover": "https://static.wixstatic.com/media/7fb3ee_ad63c21a2f824007b0db943dd3e7cc9f~mv2.png/v1/fit/w_900,h_900,q_85/7fb3ee_ad63c21a2f824007b0db943dd3e7cc9f~mv2.png", "imgs": ["https://static.wixstatic.com/media/7fb3ee_ad63c21a2f824007b0db943dd3e7cc9f~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_ad63c21a2f824007b0db943dd3e7cc9f~mv2.png", "https://static.wixstatic.com/media/7fb3ee_8a24d08c96884d9bbfb02c10ef398f54~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_8a24d08c96884d9bbfb02c10ef398f54~mv2.png", "https://static.wixstatic.com/media/7fb3ee_77f580fe5ece46b5bd73ff25f8c62708~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_77f580fe5ece46b5bd73ff25f8c62708~mv2.png", "https://static.wixstatic.com/media/7fb3ee_91be006e336f4160a278b0fba049b89c~mv2.png/v1/fit/w_1600,h_1600,q_85/7fb3ee_91be006e336f4160a278b0fba049b89c~mv2.png"], "orig": "https://www.simthaisa.com/projects/nanotech1000---koube"}, {"id": "alcance-social", "ce": "Social media", "cp": "Redes sociais", "te": "Alcance Social — Social Media", "tp": "Alcance Social — Social Media", "se": "Daily content for a non-profit's Instagram.", "sp": "Conteúdo diário para o Instagram de uma organização social.", "le": "Daily social media content for the non-profit Alcance Social, where I was Graphic Designer and later Communication Coordinator. See the content on instagram.com/alcancesocial.", "lp": "Conteúdo diário para as redes da organização social Alcance Social, onde fui designer e depois coordenadora de comunicação. Veja em instagram.com/alcancesocial.", "tge": ["Instagram", "Content"], "tgp": ["Instagram", "Conteúdo"], "cover": "https://static.wixstatic.com/media/7fb3ee_8b195ebb93564fc093a3c1a588e4bb39~mv2.jpg/v1/fit/w_900,h_900,q_85/7fb3ee_8b195ebb93564fc093a3c1a588e4bb39~mv2.jpg", "imgs": ["https://static.wixstatic.com/media/7fb3ee_8b195ebb93564fc093a3c1a588e4bb39~mv2.jpg/v1/fit/w_1600,h_1600,q_85/7fb3ee_8b195ebb93564fc093a3c1a588e4bb39~mv2.jpg"], "orig": "https://www.simthaisa.com/projects/alcance-social"}];
+const T={
+ en:{nav_work:"Work",nav_about:"About",nav_contact:"Contact",eyebrow:"Brand & graphic designer · Remote from Brazil",
+  h1:'Brands with a <span class="mk">clear</span> point of view.',
+  lead:"I'm Thaisa, a brand and graphic designer with 8+ years creating visual identities, presentations, campaigns and social media content for businesses in Brazil, Portugal, Spain and the United States.",
+  chips:["Visual identity","Presentation design","Social media","Campaigns & events","Short-form video"],
+  work_t:"Selected work",all:"All",
+  about_t:"About me",
+  about_p1:"I started as a marketing assistant and graphic designer, became Communication Coordinator at a non-profit (leading a team of about 15 creatives) and later Marketing Analyst at a B2B accounting firm, where I led its rebrand.",
+  about_p2:"Today I run my own studio, a.estrategista, working remotely with small businesses abroad on brand strategy, design, content and websites, using AI tools to speed up production.",
+  f1:"years in design and marketing",f2:"creatives led as Communication Coordinator",f3:"countries where my current clients are",
+  contact_t:"Let's work together?",foot:"© Thaisa Smokowicz · Curitiba, Brazil · Remote (UTC-3)",orig:"See the original page",close:"Close"},
+ pt:{nav_work:"Projetos",nav_about:"Sobre",nav_contact:"Contato",eyebrow:"Designer de marca e gráfica · Remoto do Brasil",
+  h1:'Marcas com um ponto de vista <span class="mk">claro</span>.',
+  lead:"Sou a Thaisa, designer de marca e gráfica com mais de 8 anos criando identidades visuais, apresentações, campanhas e conteúdo para redes sociais para negócios no Brasil, em Portugal, na Espanha e nos Estados Unidos.",
+  chips:["Identidade visual","Design de apresentação","Redes sociais","Campanhas e eventos","Vídeos curtos"],
+  work_t:"Projetos selecionados",all:"Todos",
+  about_t:"Sobre mim",
+  about_p1:"Comecei como assistente de marketing e designer gráfica, fui coordenadora de comunicação numa organização social (liderando um time de cerca de 15 criativos) e depois analista de marketing numa contabilidade B2B, onde conduzi o rebranding.",
+  about_p2:"Hoje tenho meu próprio estúdio, a a.estrategista, e trabalho remotamente com pequenos negócios no exterior em estratégia de marca, design, conteúdo e sites, usando ferramentas de IA para acelerar a produção.",
+  f1:"anos em design e marketing",f2:"criativos liderados como coordenadora de comunicação",f3:"países dos meus clientes atuais",
+  contact_t:"Vamos trabalhar juntos?",foot:"© Thaisa Smokowicz · Curitiba, Brasil · Remoto (UTC-3)",orig:"Ver a página original",close:"Fechar"}
+};
+let lang='en',filt='all';
+const $=s=>document.querySelector(s);
+function setLang(l){
+  lang=l;document.documentElement.lang=l==='en'?'en':'pt-BR';
+  try{localStorage.setItem('ts_lang',l)}catch(e){}
+  document.querySelectorAll('[data-t]').forEach(e=>{e.innerHTML=T[l][e.dataset.t]});
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+  $('#chips').innerHTML=T[l].chips.map(c=>`<span class="chip">${c}</span>`).join('');
+  $('#m-close').setAttribute('aria-label',T[l].close);
+  renderFilters();renderGrid();
+  const u=new URL(location);u.searchParams.set('lang',l);history.replaceState(null,'',u);
+}
+function cat(it){return lang==='en'?it.ce:it.cp}
+function renderFilters(){
+  const cats=[...new Set(ITEMS.map(cat))];
+  $('#filters').innerHTML=[['all',T[lang].all],...cats.map(c=>[c,c])].map(([k,v])=>`<button data-f="${k}" aria-pressed="${filt===k}">${v}</button>`).join('');
+}
+function renderGrid(){
+  const list=ITEMS.filter(it=>filt==='all'||cat(it)===filt);
+  $('#grid').innerHTML=list.map(it=>`<button class="card" data-id="${it.id}">
+    <div class="ph"><img src="${it.cover}" alt="" loading="lazy"></div>
+    <div class="tx"><span class="cat">${cat(it)}</span><h3>${lang==='en'?it.te:it.tp}</h3><p>${lang==='en'?it.se:it.sp}</p></div></button>`).join('');
+}
+let lastFocus=null;
+function openItem(id){
+  const it=ITEMS.find(x=>x.id===id);if(!it)return;lastFocus=document.activeElement;
+  $('#m-cat').textContent=cat(it);$('#m-t').textContent=lang==='en'?it.te:it.tp;$('#m-p').textContent=lang==='en'?it.le:it.lp;
+  $('#m-tags').innerHTML=(lang==='en'?it.tge:it.tgp).map(t=>`<span>${t}</span>`).join('');
+  $('#m-gal').innerHTML=it.imgs.map(s=>`<img src="${s}" alt="" loading="lazy">`).join('');
+  $('#modal').hidden=false;document.body.style.overflow='hidden';$('#modal').scrollTop=0;$('#m-close').focus();
+}
+function closeItem(){$('#modal').hidden=true;document.body.style.overflow='';lastFocus&&lastFocus.focus()}
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){setLang(g.dataset.go);$('#gate').hidden=true;return}
+  const l=e.target.closest('[data-lang]');if(l){setLang(l.dataset.lang);return}
+  const f=e.target.closest('[data-f]');if(f){filt=f.dataset.f;renderFilters();renderGrid();return}
+  const c=e.target.closest('.card');if(c){openItem(c.dataset.id);return}
+  if(e.target.id==='modal'||e.target.id==='m-close')closeItem();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden)closeItem()});
+const q=new URL(location).searchParams.get('lang');
+if(q==='en'||q==='pt'){setLang(q);$('#gate').hidden=true}else{setLang('en')}
+</script>
+</body>
+</html>
