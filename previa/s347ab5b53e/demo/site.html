@@ -690,7 +690,7 @@ h1 em,h2 em{font-style:normal!important}
  .sob-txt blockquote{font-size:18px}
 }
 @media (prefers-reduced-motion:reduce){.sgwin,.sgphone,.sgtoast{animation:none!important}}
-</style></head>
+</style><style>#gl{filter:saturate(1.3) brightness(1.1)}@media (min-width:901px){#gl{filter:saturate(1.3) brightness(1.1) drop-shadow(0 0 5px rgba(245,190,80,.8))}}</style></head>
 <body><a class="faixa-painel" href="painel.html">🔒 Aceder ao painel exclusivo de marcações →</a>
 <canvas id="gl"></canvas>
 <div class="wm" aria-hidden="true" id="wm"></div>
@@ -898,8 +898,8 @@ var sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,50);cam.positio
 function rs(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();}rs();addEventListener('resize',rs);
 var g=new THREE.BufferGeometry(),pos=new Float32Array(N*3),tgt=new Float32Array(N*3),col=new Float32Array(N*3);
 for(var i=0;i<N*3;i++)pos[i]=(Math.random()-.5)*6;
-var c1=new THREE.Color('#C9B38D'),c2=new THREE.Color('#A7926F'),c3=new THREE.Color('#C9B38D');
-var cw=new THREE.Color('#182B44');for(var i=0;i<N;i++){var c=Math.random()<.55?cw.clone().lerp(c1,Math.random()*.5):c1.clone().lerp(c2,Math.random()*.45);col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b;}
+var c1=new THREE.Color('#FFE29A'),c2=new THREE.Color('#F5C35C'),c3=new THREE.Color('#FFF3CF');
+var cw=new THREE.Color('#E2AC3F');for(var i=0;i<N;i++){var c=Math.random()<.55?cw.clone().lerp(c1,Math.random()*.5):c1.clone().lerp(c2,Math.random()*.45);col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b;}
 g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));
 var tc=document.createElement('canvas');tc.width=tc.height=64;var tx=tc.getContext('2d'),gr=tx.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.45,'rgba(255,255,255,.95)');gr.addColorStop(.7,'rgba(255,255,255,.25)');gr.addColorStop(1,'rgba(255,255,255,0)');tx.fillStyle=gr;tx.fillRect(0,0,64,64);
 var mat=new THREE.PointsMaterial({size:mob?.011:.016,map:new THREE.CanvasTexture(tc),vertexColors:true,transparent:true,depthWrite:false,opacity:0});
@@ -923,7 +923,7 @@ function loop(n){requestAnimationFrame(loop);var t=(n-t0)/1000,f=lastN?Math.min(
  var q=L(.05*sp,f);gx+=(tgx-gx)*q;gy+=(tgy-gy)*(phr&&phr.height&&Math.abs(tgy-gy)<vh*.6?L(.35,f):q);gs+=(tgs-gs)*q;op+=((t>1.6?cur[4]:0)-op)*L(.05,f);flap+=(0-flap)*L(.06,f);
  grp.position.set(gx+Math.sin(t*.7)*.05,gy+Math.sin(t*1.1)*.06,0);grp.scale.setScalar(gs);
  var ry=inM?0:(mx*.6+Math.sin(t*.4)*.35),rx=inM?0:(my*.3-.15*flap);grp.rotation.y+=(ry-grp.rotation.y)*L(.08,f);grp.rotation.x+=(rx-grp.rotation.x)*L(.08,f);if(inM)grp.position.x+=Math.sin(t*.6)*vw*.012;
- mat.opacity=op;var bs=(mob?.011:.016)*(inM?(mob?1.8:1.55):1);mat.size+=(bs-mat.size)*L(.06,f);var li=1;tint=1;var bl=THREE.NormalBlending;if(mat.blending!==bl){mat.blending=bl;mat.needsUpdate=true;}mat.color.setRGB(1,.97,.86);
+ mat.opacity=op;var bs=(mob?.011:.016)*(inM?(mob?1.8:1.55):1);mat.size+=(bs-mat.size)*L(.06,f);var li=1;tint=1;var bl=THREE.NormalBlending;if(mat.blending!==bl){mat.blending=bl;mat.needsUpdate=true;}mat.color.setRGB(1,1,1);
  var KK=[];for(var u=0;u<7;u++)KK[u]=L(Math.min(.5,(.045+u*.006)*sp),f);
  var sh=shapes[cur[0]],a=(Math.sin(t*4.2)*.42+.3)*flap,ca=Math.cos(a),sa=Math.sin(a);
  var fr2=(window.__fr=(window.__fr||0)+1),half=mob?2:1,st0=fr2%half;if(half>1)for(var u=0;u<7;u++)KK[u]=1-Math.pow(1-KK[u],2);
