@@ -23,7 +23,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .btn{display:inline-flex;align-items:center;gap:10px;background:var(--orange);color:var(--char);text-decoration:none;font:700 16px var(--display);padding:16px 26px;border:0;border-radius:0;cursor:pointer;transition:transform .15s}
 .btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--char)}
 
-.nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;background:rgba(28,31,34,.92);backdrop-filter:blur(8px)}
+.nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;background:rgba(28,31,34,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .nav-in{display:flex;align-items:center;gap:18px;padding-block:14px}
 .logo{font:800 20px var(--display);color:var(--white);text-decoration:none;letter-spacing:.12em;white-space:nowrap}
 .logo span{color:var(--orange)}

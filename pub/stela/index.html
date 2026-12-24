@@ -34,7 +34,7 @@ h2 em{font-style:italic}
 .rv.in{opacity:1;transform:none}
 /* nav */
 nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:20px clamp(20px,5vw,72px);transition:background .4s,padding .4s}
-nav.s{background:rgba(13,11,10,.78);backdrop-filter:blur(14px);padding-top:12px;padding-bottom:12px}
+nav.s{background:rgba(13,11,10,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding-top:12px;padding-bottom:12px}
 .brand{display:flex;align-items:center;gap:12px}
 .mono{height:52px;width:auto;display:block}
 .brand .t1{font:600 24px/1 'Cormorant Garamond',serif;letter-spacing:.12em;color:var(--gold2)}.brand .t1 i{font:400 24px/1 Allura,cursive;letter-spacing:0;margin-left:2px}
@@ -78,7 +78,7 @@ h1 em{font-style:italic;padding-right:.06em}
 .c2 .new{font:600 30px/1 'Cormorant Garamond',serif;color:#fff}
 .c2 .new small{font:500 12px Jost;color:var(--soft)}
 .c3{right:clamp(300px,33vw,520px);bottom:20%;animation-delay:2.5s,2.5s}
-.ticker{position:absolute;left:0;right:0;bottom:0;z-index:8;border-top:1px solid rgba(201,164,106,.25);background:rgba(13,11,10,.85);backdrop-filter:blur(10px);overflow:hidden;padding:16px 0}
+.ticker{position:absolute;left:0;right:0;bottom:0;z-index:8;border-top:1px solid rgba(201,164,106,.25);background:rgba(13,11,10,.85);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);overflow:hidden;padding:16px 0}
 .track{display:flex;gap:56px;width:max-content;animation:marq 52s linear infinite}
 .track p{font:italic 500 18px 'Cormorant Garamond',serif;white-space:nowrap}
 .track p:before{content:"★★★★★";font:normal 11px Jost;letter-spacing:2px;color:var(--gold);margin-right:12px;vertical-align:2px}
@@ -90,7 +90,7 @@ h1 em{font-style:italic;padding-right:.06em}
 .proc h2 em{color:#9A7740}
 .proc .sub{font-size:17px;line-height:1.65;color:#5A6560;max-width:560px;font-weight:300}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:64px;max-width:1100px}
-.step{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8);border-radius:28px;padding:34px 30px 32px;backdrop-filter:blur(6px);transition:transform .5s,box-shadow .5s}
+.step{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8);border-radius:28px;padding:34px 30px 32px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform .5s,box-shadow .5s}
 .step:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 30px 60px -30px rgba(40,70,60,.35)}
 .step .num{font:400 64px/1 Allura,cursive;color:#9A7740}
 .step h3{font:500 28px/1.1 'Cormorant Garamond',serif;margin:14px 0 10px}
@@ -818,7 +818,7 @@ requestAnimationFrame(loop);}
 <style>
 .tc .mk{margin-top:18px;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:99px;border:0;cursor:pointer;font:600 14px Jost,sans-serif;background:linear-gradient(100deg,#b08848,#ecd29d,#b08848);background-size:200%;color:#1a1208;animation:shine 5s linear infinite;transition:transform .25s}
 .tc .mk:hover{transform:translateY(-2px)}
-#bk{position:fixed;inset:0;z-index:95;display:none;align-items:center;justify-content:center;background:rgba(8,6,5,.7);backdrop-filter:blur(8px)}
+#bk{position:fixed;inset:0;z-index:95;display:none;align-items:center;justify-content:center;background:rgba(8,6,5,.7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 #bk.on{display:flex}
 #bk{overscroll-behavior:contain}#bk .bkp{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 
