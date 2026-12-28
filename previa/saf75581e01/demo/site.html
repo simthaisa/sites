@@ -976,11 +976,11 @@ function load(cb){if(!API||live)return cb();C.innerHTML=head('A carregar horári
 /* horários dos próximos 14 dias pedidos logo que o site abre (sem esperar o "Marcar"); os outros meses só quando a cliente os abre */
 if(API)setTimeout(pref,800);
 window.bkOpenCat=function(i){open(i)};
-function open(i){st={svc:null,day:null,slot:null,flt:i==null?null:CARD[i],fromList:1};M.classList.add('on');travar();chooseSvc();pref()}
-window.bkOpenSvc=function(n){var s=SVC.find(function(x){return x.n==n});st={svc:s,day:null,slot:null};M.classList.add('on');travar();load(pick)};
+function open(i){st={svc:null,day:null,slot:null,flt:i==null?null:CARD[i],fromList:1};M.classList.remove('sai');M.classList.add('on');travar();chooseSvc();pref()}
+window.bkOpenSvc=function(n){var s=SVC.find(function(x){return x.n==n});st={svc:s,day:null,slot:null};M.classList.remove('sai');M.classList.add('on');travar();load(pick)};
 /* trava a rolagem do fundo com o painel de marcação aberto (funciona também no iPhone) */
 var _sy=0;function travar(){if(document.body.style.position==='fixed')return;_sy=window.scrollY||window.pageYOffset;var b=document.body.style;b.position='fixed';b.top=(-_sy)+'px';b.left='0';b.right='0';b.width='100%';b.overflow='hidden';document.documentElement.style.overflow='hidden'}function destravar(){var b=document.body.style;if(b.position!=='fixed')return;b.position='';b.top='';b.left='';b.right='';b.width='';b.overflow='';document.documentElement.style.overflow='';window.scrollTo(0,_sy)}
-function close(){M.classList.remove('on');destravar()}
+function close(){if(!M.classList.contains('on')||M.classList.contains('sai'))return;M.classList.add('sai');setTimeout(function(){if(!M.classList.contains('sai'))return;M.classList.remove('on','sai');destravar()},matchMedia('(prefers-reduced-motion:reduce)').matches?20:300)}/*sobe*/
 if(API){var dm=document.getElementById('demo');if(dm)dm.innerHTML='Teste: os horários vêm das agendas Google de teste e cada marcação entra de verdade na agenda e na planilha. <button id="tm">Ver a agenda da equipa</button>'}
 function head(t,s){return '<div class="bkh"><div><small>'+s+'</small><h3>'+t+'</h3></div><button class="x" aria-label="Fechar">✕</button></div>'}
 function chooseSvc(){var html='';CATS.forEach(function(c){var it=c.i;if(!it.length)return;var hit=st.flt?it.filter(st.flt).length:0;
@@ -1259,7 +1259,9 @@ function desenha(n){var t=(n-t0)/1000,r=sec.getBoundingClientRect(),alvo=Math.mi
  for(i=0;i<NP;i++){var k=pd[i],yy=((k[1]-t*k[3])%6.4+6.4)%6.4-2.1;po.position.set(k[0]+Math.sin(t*k[5]*.7+k[4])*.55,yy,k[2]+Math.cos(t*k[5]*.5+k[4])*.4);po.rotation.set(t*k[5]+k[4],t*k[5]*.7,Math.sin(t+k[4]));po.updateMatrix();pet.setMatrixAt(i,po.matrix)}pet.instanceMatrix.needsUpdate=true;
  if(c1){var o=1-ss(.16,.42,pr);sec.style.setProperty('--o',.35+.65*o);c1.style.opacity=o;c1.style.transform='translateY('+(-pr*90)+'px)';c1.style.pointerEvents=o<.4?'none':''}if(c2){var o2=ss(.52,.74,pr);c2.style.opacity=o2;c2.style.transform='translateY('+((1-o2)*36)+'px)';c2.style.pointerEvents=o2<.5?'none':''}if(cd)cd.style.opacity=1-ss(.1,.3,pr);
  pinta(t)}
-function loop(n){if(!vis||run)return;run=true;ritmo(n);desenha(n);run=false;if(!calm)requestAnimationFrame(loop)}
+var jan=document.getElementById('bk');
+/* com a janela de marcação aberta a floresta descansa, para a janela subir lisa */
+function loop(n){if(!vis||run)return;if(jan&&jan.classList.contains('on')){tq=0;requestAnimationFrame(loop);return}run=true;ritmo(n);desenha(n);run=false;if(!calm)requestAnimationFrame(loop)}
 if(calm)addEventListener('scroll',function(){desenha(performance.now())},{passive:true});
 window.__flo={r:R.info,n:function(){return [nivel,DPR.toFixed(2),lento.toFixed(1)].join(' ')}};
 })();
@@ -1273,5 +1275,19 @@ function vai(){if(!ok||Date.now()<trava)return;ir(b,q,qual())}
 function ini(){if(ok||!mq.matches||!b.offsetWidth)return;b.dataset.cta=cta;pr(b,q,cta);ir(b,q,qual(),1);ok=1}
 b.addEventListener('click',function(e){var a=e.target.closest('a');if(!a||!ok)return;ir(b,q,a);trava=Date.now()+(a===home||a===rev?1100:900);setTimeout(vai,1150)},true);
 addEventListener('scroll',function(){requestAnimationFrame(vai)},{passive:true});addEventListener('resize',function(){ini();if(ok&&b.offsetWidth)ir(b,q,qual(),1)});
-(document.fonts&&document.fonts.ready||Promise.resolve()).then(ini);setTimeout(ini,1500)})();</script></body>
+(document.fonts&&document.fonts.ready||Promise.resolve()).then(ini);setTimeout(ini,1500)})();</script><style id="janela-sobe">#bk.on{animation:bkfundo .34s ease-out both}
+#bk.on .bkp{animation:bksobe .46s cubic-bezier(.3,.9,.3,1) both!important}
+#bk.sai{animation:bkfundo .3s ease-in reverse both!important;pointer-events:none}
+#bk.sai .bkp{animation:bkdesce .3s cubic-bezier(.4,0,.9,.7) both!important}
+@keyframes bkfundo{from{opacity:0}to{opacity:1}}
+@keyframes bksobe{from{opacity:0;transform:translateY(90px)}to{opacity:1;transform:none}}
+@keyframes bkdesce{from{opacity:1;transform:none}to{opacity:0;transform:translateY(90px)}}
+@media(max-width:900px){
+@keyframes bksobe{from{transform:translateY(100%)}to{transform:none}}
+@keyframes bkdesce{from{transform:none}to{transform:translateY(100%)}}
+#bk.on:not(.sai) .bkp{animation-duration:.52s!important}
+#bk .bkp:before{content:"";display:block;width:42px;height:5px;border-radius:9px;background:currentColor;opacity:.22;margin:10px auto -4px}
+#bk.on~.tabbar{display:flex!important;opacity:0!important;pointer-events:none!important;transition:opacity .22s .1s}
+.tabbar{transition:opacity .22s}}
+@media(prefers-reduced-motion:reduce){#bk.on,#bk.on .bkp,#bk.sai,#bk.sai .bkp{animation-duration:.01s!important}}#bk .demo{color:#2F5138!important;background:rgba(40,120,70,.09)!important;border-color:rgba(40,120,70,.4)!important}#bk .demo a,#bk .demo button{color:#1F5A38!important}</style></body>
 </html>
