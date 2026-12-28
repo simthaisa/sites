@@ -46,7 +46,7 @@ body[data-v=site],body[data-v=app]{overflow:hidden}
  .view.app .side b{display:block;font-family:var(--serif);font-size:26px;color:var(--ink);font-weight:600;margin-bottom:6px;line-height:1.1}}
 @media (max-width:899px){.view.app .side{display:none}.view.app .col{max-width:none}}
 /* barra do topo (fica por cima, nunca tapa o site nem o sistema) */
-.view{top:52px}
+.view{top:52px;bottom:auto;height:calc(100% - 52px);height:calc(max(100dvh,var(--vh,0px)) - 52px)}
 .bar{position:fixed;left:0;right:0;top:0;height:52px;z-index:40;display:none;align-items:center;justify-content:center;gap:4px;padding:0 10px;background:var(--ink);box-shadow:0 6px 20px -12px rgba(0,0,0,.5)}
 body[data-v=site] .bar,body[data-v=app] .bar{display:flex}
 .bar button{color:rgba(255,255,255,.75);font-size:13.5px;font-weight:500;padding:8px 16px;border-radius:99px;white-space:nowrap}
@@ -93,8 +93,10 @@ body[data-v=site] .bar,body[data-v=app] .bar{display:flex}
 <script>
 (function(){
 var b=document.body,bar=document.getElementById('bar'),to=document.getElementById('toast'),fs=document.getElementById('fsite'),fa=document.getElementById('fapp'),tt;
+/* iPhone: a barra do Safari encolhe e deixava uma faixa vazia em baixo (28/12/2026) */
+function alt(){document.documentElement.style.setProperty('--vh',innerHeight+'px')}alt();['resize','orientationchange','pageshow'].forEach(function(e){addEventListener(e,alt)});if(window.visualViewport)visualViewport.addEventListener('resize',alt);
 function carrega(f){if(!f.src)f.src=f.dataset.src}
-function show(v,semHist){if(v!=='app')v='home';b.dataset.v=v;
+function show(v,semHist){if(v!=='app')v='home';b.dataset.v=v;alt();setTimeout(alt,700);
   if(v==='app')carrega(fa);
   [].forEach.call(bar.children,function(x){x.classList.toggle('on',x.dataset.go===v)});
   if(!semHist&&location.hash!==(v==='home'?'':'#'+v))history.pushState(null,'',v==='home'?location.pathname:'#'+v);
