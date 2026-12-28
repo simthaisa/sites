@@ -60,7 +60,7 @@ body[data-v=site] .bar,body[data-v=app] .bar{display:flex}
 @media (max-width:720px){.cards{grid-template-columns:1fr;width:100%;max-width:420px}.card .th{aspect-ratio:16/9}.bar{justify-content:flex-end}.bar button{padding:8px 12px;font-size:13px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<style>h1 em,h2 em,h1 i,h2 i{font-style:normal!important}@media(max-width:600px){#toast{width:calc(100vw - 28px)!important;max-width:none!important;box-sizing:border-box}}</style><style>.card.fora{opacity:.5;cursor:default;pointer-events:none;filter:grayscale(1)}</style></head>
+<style>h1 em,h2 em,h1 i,h2 i{font-style:normal!important}@media(max-width:600px){#toast{width:calc(100vw - 28px)!important;max-width:none!important;box-sizing:border-box}}</style><style>.toast .tx{background:none!important;color:inherit!important;width:44px;height:44px;padding:0!important;margin:-6px -8px -6px -6px!important;font-size:16px!important}</style><style>.card.fora{opacity:.5;cursor:default;pointer-events:none;filter:grayscale(1)}</style></head>
 <body data-v="home">
 <main class="home">
   <div>
@@ -88,7 +88,7 @@ body[data-v=site] .bar,body[data-v=app] .bar{display:flex}
   <button data-go="home">← Início</button>
   <button data-go="app">O sistema</button>
 </nav>
-<div class="toast" id="toast"><div class="ic">✓</div><div><b>Nova marcação no seu sistema</b><span>Acabou de chegar à agenda</span></div><button data-go="app">Ver</button></div>
+<div class="toast" id="toast"><div class="ic">✓</div><div><b>Nova marcação no seu sistema</b><span>Acabou de chegar à agenda</span></div><button data-go="app">Ver</button><button class="tx" id="tfecha" aria-label="Fechar aviso">✕</button></div>
 
 <script>
 (function(){
@@ -99,6 +99,7 @@ function show(v,semHist){if(v!=='app')v='home';b.dataset.v=v;
   [].forEach.call(bar.children,function(x){x.classList.toggle('on',x.dataset.go===v)});
   if(!semHist&&location.hash!==(v==='home'?'':'#'+v))history.pushState(null,'',v==='home'?location.pathname:'#'+v);
   if(v==='home')scrollTo(0,0)}
+document.getElementById('tfecha').onclick=function(){to.classList.remove('on')};
 document.addEventListener('click',function(e){var x=e.target.closest('[data-go]');if(x){show(x.dataset.go);if(x.closest('.toast'))to.classList.remove('on')}});
 addEventListener('popstate',function(){show(location.hash.slice(1),true)});
 show(location.hash.slice(1),true);
