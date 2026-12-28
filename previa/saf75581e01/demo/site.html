@@ -1275,17 +1275,18 @@ function vai(){if(!ok||Date.now()<trava)return;ir(b,q,qual())}
 function ini(){if(ok||!mq.matches||!b.offsetWidth)return;b.dataset.cta=cta;pr(b,q,cta);ir(b,q,qual(),1);ok=1}
 b.addEventListener('click',function(e){var a=e.target.closest('a');if(!a||!ok)return;ir(b,q,a);trava=Date.now()+(a===home||a===rev?1100:900);setTimeout(vai,1150)},true);
 addEventListener('scroll',function(){requestAnimationFrame(vai)},{passive:true});addEventListener('resize',function(){ini();if(ok&&b.offsetWidth)ir(b,q,qual(),1)});
-(document.fonts&&document.fonts.ready||Promise.resolve()).then(ini);setTimeout(ini,1500)})();</script><style id="janela-sobe">#bk.on{animation:bkfundo .34s ease-out both}
-#bk.on .bkp{animation:bksobe .46s cubic-bezier(.3,.9,.3,1) both!important}
+(document.fonts&&document.fonts.ready||Promise.resolve()).then(ini);setTimeout(ini,1500)})();</script><style id="janela-sobe">#bk#bk{background:rgba(14,22,18,.5)!important}
+#bk.on{animation:bkfundo .5s ease-out both}
+#bk.on .bkp{animation:bksobe .8s both!important}
 #bk.sai{animation:bkfundo .3s ease-in reverse both!important;pointer-events:none}
 #bk.sai .bkp{animation:bkdesce .3s cubic-bezier(.4,0,.9,.7) both!important}
 @keyframes bkfundo{from{opacity:0}to{opacity:1}}
-@keyframes bksobe{from{opacity:0;transform:translateY(90px)}to{opacity:1;transform:none}}
+@keyframes bksobe{0%{opacity:0;transform:translateY(46vh);animation-timing-function:cubic-bezier(.25,.6,.3,1)}72%{opacity:1;transform:translateY(-12px);animation-timing-function:ease-in-out}100%{opacity:1;transform:none}}
 @keyframes bkdesce{from{opacity:1;transform:none}to{opacity:0;transform:translateY(90px)}}
 @media(max-width:900px){
-@keyframes bksobe{from{transform:translateY(100%)}to{transform:none}}
+@keyframes bksobe{0%{transform:translateY(100%);animation-timing-function:cubic-bezier(.3,.5,.3,1)}74%{transform:translateY(-14px);animation-timing-function:ease-in-out}100%{transform:none}}
 @keyframes bkdesce{from{transform:none}to{transform:translateY(100%)}}
-#bk.on:not(.sai) .bkp{animation-duration:.52s!important}
+#bk.on:not(.sai) .bkp{animation-duration:.9s!important;box-shadow:0 -14px 50px rgba(0,0,0,.28),0 40px 0 #F0EEF0!important}
 #bk .bkp:before{content:"";display:block;width:42px;height:5px;border-radius:9px;background:currentColor;opacity:.22;margin:10px auto -4px}
 #bk.on~.tabbar{display:flex!important;opacity:0!important;pointer-events:none!important;transition:opacity .22s .1s}
 .tabbar{transition:opacity .22s}}
