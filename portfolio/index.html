@@ -453,7 +453,7 @@ main{position:relative}
     <nav>
       <a class="nl" href="#services" data-t="nav_svc"></a>
       <a class="nl" href="#work" data-t="nav_work"></a>
-      <a class="nl" href="#sites" data-t="nav_sites"></a>
+      <a class="nl" href="websites/" id="navSites" data-t="nav_sites"></a>
       
       <a class="nl" href="#about" data-t="nav_about"></a>
       <a class="nl" href="#contact" data-t="nav_contact"></a>
@@ -497,7 +497,9 @@ main{position:relative}
     <div class="wrap">
       <h2 class="sec-t" data-t="work_t"></h2>
       <div class="pick" id="pick"></div>
-      <div id="allp" hidden><div class="work-hd">
+      <div id="allp" hidden><div class="rail" data-rail="sgrid"><button class="rail-b prev" type="button" aria-label="Previous">‹</button><div class="sgrid row" id="sgrid"></div><button class="rail-b next" type="button" aria-label="Next">›</button></div>
+      <div class="rail-foot"><button class="rail-all" type="button" data-for="sgrid"></button></div>
+    <div class="work-hd">
         
         <div class="filters" id="filters"></div>
       </div>
@@ -534,14 +536,7 @@ main{position:relative}
   
 
 
-  <section class="sites" id="sites">
-    <div class="wrap">
-      <h2 class="sec-t" data-t="sites_t"></h2>
-      <p class="sec-l" data-t="sites_l"></p>
-      <div class="rail" data-rail="sgrid"><button class="rail-b prev" type="button" aria-label="Previous">‹</button><div class="sgrid row" id="sgrid"></div><button class="rail-b next" type="button" aria-label="Next">›</button></div>
-      <div class="rail-foot"><button class="rail-all" type="button" data-for="sgrid"></button></div>
-    </div>
-  </section>
+  
 
 
 
@@ -683,7 +678,7 @@ function renderFilters(){
   $('#filters').innerHTML=[['all',T[lang].all],...cats.map(c=>[c,c])].map(([k,v])=>`<button data-f="${esc(k)}" aria-pressed="${filt===k}">${esc(v)}</button>`).join('');
 }
 const PICK=[['social','social-media/',{en:'Social media',pt:'Redes sociais',es:'Redes sociales'},'m'],['design','design/',{en:'Brand & design',pt:'Marca e design',es:'Marca y diseño'},'c'],['videos','videos/',{en:'Videos',pt:'Vídeos',es:'Videos'},'b'],['events','events/',{en:'Events',pt:'Eventos',es:'Eventos'},'c'],['slides','presentations/',{en:'Slides & ebooks',pt:'Slides e ebooks',es:'Slides y ebooks'},'b'],['print','print/',{en:'Print',pt:'Impressos',es:'Impresos'},'m'],['sites','websites/',{en:'Websites & apps',pt:'Sites e apps',es:'Sitios y apps'},'b'],['newsletter','newsletter/',{en:'Newsletter',pt:'Newsletter',es:'Newsletter'},'m'],['ads','#ads',{en:'Paid ads',pt:'Tráfego pago',es:'Anuncios pagos'},'c']];
-function renderPick(){$('#pick').innerHTML=PICK.map(([k,h,t,c])=>`<a class="pk ${c}" href="${h[0]==='#'?h:h+'?lang='+lang}"><h3>${esc(t[lang])}<i aria-hidden="true">${h[0]==='#'?'↓':'→'}</i></h3><img src="capas/home-${k}.webp" alt="" width="900" height="470"></a>`).join('')}
+function renderPick(){$('#navSites').href='websites/?lang='+lang;$('#pick').innerHTML=PICK.map(([k,h,t,c])=>`<a class="pk ${c}" href="${h[0]==='#'?h:h+'?lang='+lang}"><h3>${esc(t[lang])}<i aria-hidden="true">${h[0]==='#'?'↓':'→'}</i></h3><img src="capas/home-${k}.webp" alt="" width="900" height="470"></a>`).join('')}
 function renderGrid(){renderPick();window.__rebuildThread&&window.__rebuildThread();
   const list=ITEMS.filter(it=>filt==='all'||L(it,'c')===filt||(X(it,'x')||[]).includes(filt));
   $('#grid').innerHTML=list.map(it=>`<button class="card" data-id="${esc(it.slug)}">
