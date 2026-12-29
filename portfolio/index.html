@@ -484,7 +484,7 @@ main{position:relative}
           </div>
         </div>
         <div class="head-ph" id="headPh">
-          <div class="hp-img" id="hpImg"><img src="foto-verde.jpg" alt="Thaisa Smokowicz"></div>
+          <div class="hp-img" id="hpImg"><img src="foto-celular.jpg" alt="Thaisa Smokowicz"></div>
           <svg class="hp-frame" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true"><path id="hpPath" d="M28,2 H372 Q398,2 398,28 V472 Q398,498 372,498 H28 Q2,498 2,472 V28 Q2,2 28,2 Z"/><g id="hpAnch"><rect x="-5" y="-5" width="10" height="10"/><rect x="395" y="-5" width="10" height="10"/><rect x="395" y="495" width="10" height="10"/><rect x="-5" y="495" width="10" height="10"/></g></svg>
         </div>
         <svg class="pen-cursor" id="penCursor" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 34 L12 18 L20 6 L28 18 L34 34 L20 26 Z" fill="#fff" stroke="#0E4961" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 6 V22" stroke="#0E4961" stroke-width="2"/><circle cx="20" cy="22" r="2.6" fill="#0E4961"/></svg>
@@ -917,6 +917,7 @@ const GLYPHS={"en":{"w":6734,"h":3650,"glyphs":[{"d":"M641 858Q641 948 579.0 999
     tn.innerHTML=nodes.map(n=>`<g class="nd"><rect x="${n.x-5}" y="${n.y-5}" width="10" height="10"/></g>`).join('');
     bloom.style.setProperty('--bx',X+'px');
   }
+  let FREEZE=0;
   function threadFrame(p){
     if(!TL)return;
     const main=document.querySelector('main'),top0=main.getBoundingClientRect().top+scrollY;
@@ -931,14 +932,18 @@ const GLYPHS={"en":{"w":6734,"h":3650,"glyphs":[{"d":"M641 858Q641 948 579.0 999
     const L=TL*k,a=tp.getPointAtLength(L),b=tp.getPointAtLength(Math.max(0,L-2));
     const ang=Math.atan2(a.y-b.y,a.x-b.x)*180/Math.PI-90;
     [...tn.children].forEach((g,i)=>g.classList.toggle('on',k>=.995||a.y>=nodes[i].y-2));
-    pen.setAttribute('transform',`translate(${a.x},${a.y}) rotate(${(isNaN(ang)||L<2)?180:ang+180})`);
-    pen.setAttribute('opacity',(p>=.995&&k<.995)?1:0);
+    const fz=performance.now()<FREEZE;
+    if(!fz)pen.setAttribute('transform',`translate(${a.x},${a.y}) rotate(${(isNaN(ang)||L<2)?180:ang+180})`);
+    pen.setAttribute('opacity',(p>=.995&&k<.995&&!fz)?1:0);
     const cr=contact.getBoundingClientRect();const kb=ease(cl((innerHeight-cr.top)/(innerHeight*.9)));
     bloom.style.transform=`translate(-50%,-50%) scale(${RM?1:kb})`;
   }
-  addEventListener('resize',()=>{clearTimeout(window.__tb);window.__tb=setTimeout(buildThread,200)});
+  let lastW=innerWidth;addEventListener('resize',()=>{if(innerWidth===lastW)return;lastW=innerWidth;clearTimeout(window.__tb);window.__tb=setTimeout(buildThread,200)});
   addEventListener('load',buildThread);
-  window.__rebuildThread=()=>setTimeout(buildThread,60);
+  // a pagina mudou de altura (abriu uma opcao, carregou algo): a caneta some, a linha se refaz e a caneta volta no lugar certo
+  let lastH=0;function soft(){const h=document.querySelector('main').offsetHeight;if(h===lastH||!TL)return;lastH=h;FREEZE=performance.now()+230;buildThread()}
+  window.__rebuildThread=soft;
+  if(window.ResizeObserver)new ResizeObserver(soft).observe(document.querySelector('main'));
   setTimeout(buildThread,600);
   requestAnimationFrame(frame);
 })();
