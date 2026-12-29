@@ -425,7 +425,9 @@ main{position:relative}
 .pk h3 i{flex:none;width:48px;height:48px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:22px;font-weight:700;transition:background .2s,color .2s}
 .pk img{width:100%;height:auto;transition:transform .35s}
 .pk:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(14,73,97,.16)}.pk:hover i{background:var(--ink);color:var(--mint)}.pk:hover img{transform:scale(1.04)}
+#ads{scroll-margin-top:66px}
 @media(max-width:900px){.pick{grid-template-columns:1fr 1fr;gap:12px}.pk{min-height:0;border-radius:22px}.pk h3{padding:16px 14px 0 18px;font-size:clamp(19px,5vw,28px)}.pk h3 i{width:34px;height:34px;font-size:16px}}
+@media(max-width:900px){.pk:last-child{grid-column:1/-1}.pk:last-child img{max-width:420px;margin:0 auto}}
 @media(prefers-reduced-motion:reduce){.pk,.pk img{transition:none}}
 </style>
 </head>
@@ -680,7 +682,7 @@ function renderFilters(){
   const cats=[...new Set(ITEMS.flatMap(it=>[L(it,'c'),...(X(it,'x')||[])]))];
   $('#filters').innerHTML=[['all',T[lang].all],...cats.map(c=>[c,c])].map(([k,v])=>`<button data-f="${esc(k)}" aria-pressed="${filt===k}">${esc(v)}</button>`).join('');
 }
-const PICK=[['social','social-media/',{en:'Social media',pt:'Redes sociais',es:'Redes sociales'},'m'],['design','design/',{en:'Design',pt:'Design',es:'Diseño'},'c'],['videos','videos/',{en:'Videos',pt:'Vídeos',es:'Videos'},'b'],['slides','presentations/',{en:'Slides & ebooks',pt:'Slides e ebooks',es:'Slides y ebooks'},'b'],['print','print/',{en:'Print',pt:'Impressos',es:'Impresos'},'m'],['sites','#sites',{en:'Websites & apps',pt:'Sites e apps',es:'Sitios y apps'},'c']];
+const PICK=[['social','social-media/',{en:'Social media',pt:'Redes sociais',es:'Redes sociales'},'m'],['design','design/',{en:'Brand & design',pt:'Marca e design',es:'Marca y diseño'},'c'],['videos','videos/',{en:'Videos',pt:'Vídeos',es:'Videos'},'b'],['events','events/',{en:'Events',pt:'Eventos',es:'Eventos'},'c'],['slides','presentations/',{en:'Slides & ebooks',pt:'Slides e ebooks',es:'Slides y ebooks'},'b'],['print','print/',{en:'Print',pt:'Impressos',es:'Impresos'},'m'],['sites','websites/',{en:'Websites & apps',pt:'Sites e apps',es:'Sitios y apps'},'b'],['newsletter','newsletter/',{en:'Newsletter',pt:'Newsletter',es:'Newsletter'},'m'],['ads','#ads',{en:'Paid ads',pt:'Tráfego pago',es:'Anuncios pagos'},'c']];
 function renderPick(){$('#pick').innerHTML=PICK.map(([k,h,t,c])=>`<a class="pk ${c}" href="${h[0]==='#'?h:h+'?lang='+lang}"><h3>${esc(t[lang])}<i aria-hidden="true">${h[0]==='#'?'↓':'→'}</i></h3><img src="capas/home-${k}.webp" alt="" width="900" height="470"></a>`).join('')}
 function renderGrid(){renderPick();window.__rebuildThread&&window.__rebuildThread();
   const list=ITEMS.filter(it=>filt==='all'||L(it,'c')===filt||(X(it,'x')||[]).includes(filt));
@@ -771,7 +773,7 @@ if(q==='en'||q==='pt'||q==='es'){setLang(q);$('#gate').hidden=true}else{setLang(
   const V={en:'Edited videos',pt:'Vídeos editados',es:'Videos editados'};
   const A={danilo:'danilo-fermino',asf:'asf','alcance-social':'alcance-social','parada-social':'parada-social---evento','large-format':'large-format'};
   const go=()=>{const w=document.getElementById('work');w&&w.scrollIntoView()};
-  if(h==='newsletter'){$('#allp').hidden=false;$('#pick').hidden=true;filt='Newsletter';renderFilters();renderGrid();setTimeout(go,350);return}
+  if(h==='newsletter'){location.replace('newsletter/?lang='+lang);return;filt='Newsletter';renderFilters();renderGrid();setTimeout(go,350);return}
   if(h==='videos'){location.replace('videos/?lang='+lang);return;filt=V[lang]||V.en;renderFilters();renderGrid();setTimeout(go,350);return}
   const id=h.startsWith('design-de-apresenta')?'orconsil-contabilidade':(A[h]||h);if(ITEMS.some(x=>x.slug===id)){$('#gate').hidden=true;const it=ITEMS.find(x=>x.slug===id);filt=((it.xe||[]).includes('Edited videos'))?(V[lang]||V.en):'all';renderFilters();renderGrid();setTimeout(()=>{go();openItem(id);setTimeout(()=>{const f=document.querySelector('#m-body .feed-t');f&&f.scrollIntoView({behavior:'smooth'})},500)},400)}
 })();
