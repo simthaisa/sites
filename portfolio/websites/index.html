@@ -151,16 +151,23 @@ header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);backdro
 .cgrid.land .seam.cc.port .track img{object-fit:contain;background:#efe9ff}
 .lb.tall{display:block;overflow-y:auto;text-align:center}.lb.tall img{max-height:none;width:min(100%,760px);margin:0 auto}.lb.tall button{position:fixed}
 @media(max-width:700px){.dz .cl-in{grid-template-columns:1fr;gap:12px}.mos{grid-template-columns:1fr 1fr;gap:10px}.mos .tl:first-child{grid-column:1/-1;grid-row:auto}.mos .tl{aspect-ratio:4/3}.tgrid{grid-template-columns:1fr 1fr;gap:10px}.tags li{font-size:13px;padding:3px 11px}}
-.vr{--h:430px}.cgrid+.vr,.masonry+.vr{margin-top:16px}
-.vr>.track{gap:14px;border:0;border-radius:0;align-items:center;scroll-snap-type:x proximity;scrollbar-width:none;padding-bottom:2px}
+.vr{--h:430px;margin-top:28px}
+.rh{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;margin-bottom:12px}
+.rh h3{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.rh span{display:flex;gap:8px}
+.seam .rh .nv2{position:static;width:44px;height:44px;box-shadow:none;border:1.5px solid var(--ink);transition:opacity .15s}
+.seam .rh .nv2:disabled{opacity:.25;cursor:default}
+.vr>.track{gap:14px;border:0;border-radius:0;align-items:stretch;scroll-snap-type:x proximity;scrollbar-width:none;padding-bottom:2px}
 .vr>.track::-webkit-scrollbar{display:none}
-.vr>.track>*{flex:0 0 auto;scroll-snap-align:start}
+.vr>.track>*{flex:0 0 auto;scroll-snap-align:start;height:var(--h)}
+.vr .vi{border:0;background:#000}
 .vr .vi video{height:var(--h);width:auto;aspect-ratio:9/16;max-width:none}
 .vr .vi.wide{max-width:none;grid-column:auto}.vr .vi.wide video{aspect-ratio:16/9}
-.vr .seam.cc{width:calc(var(--h)*.8);height:var(--h)}.vr .seam.cc .track img{height:var(--h);aspect-ratio:auto}
-.vr>.nv2{width:52px;height:52px;top:calc(50% - 26px);z-index:2}
-@media(max-width:700px){.vr{--h:360px;margin-inline:-20px}.vr>.track{padding-inline:20px;scroll-padding-inline:20px;gap:10px}.vr .vi.wide video{height:auto;width:min(82vw,560px)}}
-.mos+.vr{margin-top:16px}
+/* na linha, arrastar move a linha; as paginas do carrossel passam pela seta do cartao */
+.vr .seam.cc{width:calc(var(--h)*.8)}.vr .seam.cc .track{overflow-x:hidden;height:100%}
+.seam.vr .seam.cc .track img,.vr .seam.cc .vv video{width:100%;height:100%;aspect-ratio:auto}
+.vr .seam.cc .pc2{height:100%}
+@media(max-width:700px){.vr{--h:360px;margin-inline:-20px}.rh{padding-inline:20px}.rh h3{font-size:19px}.vr>.track{padding-inline:20px;scroll-padding-inline:20px;gap:10px}.vr .vi.wide video{width:82vw;aspect-ratio:auto;object-fit:contain}}
 .vr .fone{height:var(--h);padding:0;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff;cursor:zoom-in}.vr .fone img{height:100%;width:auto;max-width:none}
 .sg{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 20px}.sc{text-decoration:none;display:block}.sc .im{display:block;aspect-ratio:16/10;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--soft);margin-bottom:14px}.sc img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .35s}.sc:hover img{transform:scale(1.03)}
 .sc .cat{font-size:13px;font-weight:600;color:var(--ink-2)}.sc h3{margin:2px 0 4px;font-size:21px;font-weight:800;letter-spacing:-.02em}.sc p{font-size:15px;color:var(--ink-2)}
@@ -230,6 +237,10 @@ function results(r){
   if(!r)return '';const u=UI[lang],ul=k=>`<div class="rc ${k}"><h3>${esc(u[k])}</h3><ul>${r[k][lang].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
   return `<div class="res">${r.goal?`<p class="goal">${esc(r.goal[lang])}</p>`:''}${r.n?`<dl class="nums${r.n.length<2?" n1":""}">${r.n.map(x=>`<div><dt>${esc(x[0])}</dt><dd>${esc(x[1][lang])}</dd></div>`).join('')}</dl>`:''}${ul('did')}${r.got?ul('got'):''}</div>`;
 }
+// linha padrao: titulo, setas a direita e tudo na mesma altura, arrastando para o lado
+const RT={c:{en:'Carousels and posts',pt:'Carrosséis e posts',es:'Carruseles y posts'},v:{en:'Videos',pt:'Vídeos',es:'Videos'},t:{en:'Screens',pt:'Telas',es:'Pantallas'}};
+function linha(k,inner){const u=UI[lang];return inner?`<div class="seam vr"><div class="rh"><h3>${RT[k][lang]}</h3><span><button class="nv2 l" data-d="-1" aria-label="${u.prev}">‹</button><button class="nv2 r" data-d="1" aria-label="${u.next}">›</button></span></div><div class="track" tabindex="0">${inner}</div></div>`:''}
+const post1=m=>m.t==='img'?media({...m,t:'ph'}):media(m);
 function render(){
   const u=UI[lang];document.documentElement.lang=lang;
   const q='?lang='+lang;
@@ -247,19 +258,15 @@ function render(){
   const nm=k=>typeof k.nome==='string'?k.nome:k.nome[lang],av=k=>k.av?`<img class="av" src="../av/${k.av}.jpg" alt="">`:`<span class="av" aria-hidden="true">${esc(nm(k)[0])}</span>`;
   BIG=[];
   $('#blocks').innerHTML=P.blocks.map(b=>{
-    const pick=f=>b.media.filter(f).map(media).join('');
-    const cr=b.media.filter(m=>m.t==='seam'||m.t==='deck'),im=pick(m=>m.t==='img'),vs=b.media.filter(m=>m.t==='mp4'||m.t==='ig'||m.t==='ph');
-    // cliente: videos numa fileira so, arrastando para o lado; carrossel sozinho entra na mesma fileira
-    const one=b.k&&vs.length&&cr.length===1;
-    const sm=b.k?(one?'':cr.map(carr).join('')):cr.map(media).join('');
-    const vd=b.k?(vs.length?`<div class="seam vr"><div class="track" tabindex="0">${one?carr(cr[0]):''}${vs.map(media).join('')}</div><button class="nv2 l" data-d="-1" aria-label="${u.prev}" hidden>‹</button><button class="nv2 r" data-d="1" aria-label="${u.next}" hidden>›</button></div>`:''):(vs.length?`<div class="vgrid">${vs.map(media).join('')}</div>`:'');
-    const body=(sm?`<div class="${b.k?'cgrid':'seams'}">${sm}</div>`:'')+(im?`<div class="masonry">${im}</div>`:'')+vd;
+    const cr=b.media.filter(m=>m.t==='seam'||m.t==='deck'),im=b.media.filter(m=>m.t==='img'||m.t==='ph'),vs=b.media.filter(m=>m.t==='mp4'||m.t==='ig');
+    const body=b.k?linha('c',cr.map(carr).join('')+im.map(post1).join(''))+linha('v',vs.map(media).join(''))
+      :(cr.length?`<div class="seams">${cr.map(media).join('')}</div>`:'')+(im.length?`<div class="masonry">${im.map(media).join('')}</div>`:'')+(vs.length?`<div class="vgrid">${vs.map(media).join('')}</div>`:'');
     const see=b.slug?`<a class="see" href="../${q}#${b.slug}">${u.see} →</a>`:'';
     const gh=b.g?`<div class="gh"><div class="wrap"><h2>${esc(b.g[lang])}</h2>${b.more?`<a class="see" href="../${b.more}/${q}">${u.sall} →</a>`:''}</div></div>`:'';
-    const rail=a=>a&&a.length?`<div class="seam vr"><div class="track" tabindex="0">${a.map(media).join('')}</div><button class="nv2 l" data-d="-1" aria-label="${u.prev}" hidden>‹</button><button class="nv2 r" data-d="1" aria-label="${u.next}" hidden>›</button></div>`:'';
+    const rail=a=>a&&a.length?linha(a[0].t==='ph'?'t':'v',a.map(media).join('')):'';
     if(b.sites){const X=(x,f)=>x[f+{en:'e',pt:'p',es:'s'}[lang]]||x[f+'e'];return `${gh}<section class="block"><div class="wrap"><div class="sg">${b.sites.map(x=>`<a class="sc" href="${esc(x.url)}" target="_blank" rel="noopener"><span class="im">${x.img?`<img src="${esc(x.img.startsWith('http')?x.img:'../'+x.img)}" alt="" loading="lazy">`:''}</span><span class="cat">${esc(X(x,'c'))}</span><h3>${esc(X(x,'t'))}</h3><p>${esc(X(x,'d'))}</p></a>`).join('')}</div></div></section>`}
     if(!b.k&&b.g){const tl=b.media.filter(m=>m.t==='tile').map(tile).join(''),cs=b.media.filter(m=>m.t!=='tile'),land=cs.some(m=>m.l);
-      return `${gh}<section class="block"><div class="wrap">${cs.length?`<div class="cgrid${land?' land':''}">${cs.map(m=>carr(m).replace('seam cc',m.l===0?'seam cc port':'seam cc')).join('')}</div>`:''}${tl?`<div class="tgrid">${tl}</div>`:''}</div></section>`}
+      return `${gh}<section class="block"><div class="wrap">${!cs.length?'':land?`<div class="cgrid land">${cs.map(m=>carr(m).replace('seam cc',m.l===0?'seam cc port':'seam cc')).join('')}</div>`:linha('c',cs.map(carr).join(''))}${tl?`<div class="tgrid">${tl}</div>`:''}</div></section>`}
     if(b.tags)return `${gh}<section class="block cli dz" id="c-${b.k.id}" style="--c:${b.k.c};--ct:${b.k.ct}"><div class="cl"><div class="wrap cl-in"><div><span class="st">${esc(b.k.setor[lang])}</span><h2>${esc(nm(b.k))}</h2></div><ul class="tags">${b.tags[lang].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div><div class="wrap"><div class="cl-sub"><p>${esc(b.sub[lang])}</p>${see}</div>${b.media.length?`<div class="mos">${b.media.map(tile).join('')}</div>`:''}${rail(b.vs)}${b.mail?`<a class="ml" href="../newsletter/${b.mail}-${lang==='pt'?'pt':'en'}.html"><img src="../newsletter/${b.mail}-${lang==='pt'?'pt':'en'}.jpg" alt=""><span><b>${esc(b.mt[lang])}</b><i>${{en:'Read the newsletter',pt:'Ler a newsletter',es:'Leer la newsletter (en inglés)'}[lang]} →</i></span></a>`:''}${b.got?`<p class="gotl"><b>${esc(u.got.replace(/s$/,''))}</b>${esc(b.got[lang])}</p>`:''}</div></section>`;
     if(b.k)return `<section class="block cli" id="c-${b.k.id}" style="--c:${b.k.c};--ct:${b.k.ct}"><div class="cl"><div class="wrap cl-in">${av(b.k)}<div><span class="st">${esc(b.k.setor[lang])}</span><h2>${esc(nm(b.k))}</h2></div><p class="rl"><b>${esc(u.papel)}</b>${esc(b.k.papel[lang])}</p></div></div><div class="wrap"><div class="cl-sub"><p>${esc(b.sub[lang])}</p>${see}</div>${results(b.r)}${body}</div></section>`;
     return `<section class="block"><div class="wrap"><div class="bh"><span class="cat">${esc(b.cat[lang])}</span><h2>${esc(b.title[lang])}</h2><p>${esc(b.sub[lang])}</p>${see}</div>${results(b.r)}${body}</div></section>`;
@@ -271,13 +278,13 @@ function show(k){cur=(k+BIG.length)%BIG.length;$('#lbi').src=BIG[cur];$('#lb').h
 function hide(){$('#lb').hidden=true;$('#lbi').src='';document.body.style.overflow=''}
 document.addEventListener('click',e=>{
   const l=e.target.closest('.lang button');if(l){lang=l.dataset.lang;const u=new URL(location);u.searchParams.set('lang',lang);history.replaceState(null,'',u);render();return}
-  const d=e.target.closest('.nv2');if(d){const r=d.parentNode.querySelector('.track');r.scrollBy({left:d.dataset.d*r.clientWidth*(r.parentNode.classList.contains('cc')?1:.8),behavior:'smooth'});return}
+  const d=e.target.closest('.nv2');if(d){const r=d.closest('.seam').querySelector('.track');r.scrollBy({left:d.dataset.d*r.clientWidth*(r.parentNode.classList.contains('cc')?1:.8),behavior:'smooth'});return}
   const p=e.target.closest('.pc,.pc2');if(p){show(+p.dataset.k);return}
   if(e.target.id==='lbx'||e.target.id==='lb')hide();
   if(e.target.id==='lbp')show(cur-1);
   if(e.target.id==='lbn')show(cur+1);
 });
-function setas(c){const r=c.querySelector('.track');c.querySelector(':scope>.l').hidden=r.scrollLeft<8;c.querySelector(':scope>.r').hidden=r.scrollLeft>r.scrollWidth-r.clientWidth-8}
+function setas(c){const r=c.querySelector(':scope>.track'),h=c.querySelector(':scope>.rh'),m=r.scrollWidth-r.clientWidth;h.querySelector('span').hidden=m<8;h.querySelector('.l').disabled=r.scrollLeft<8;h.querySelector('.r').disabled=r.scrollLeft>m-8}
 // carrossel de videos curtos: toca sozinho, sem som, so a pagina que esta na tela
 const vvo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!matchMedia('(prefers-reduced-motion:reduce)').matches)e.target.play().catch(()=>{});else e.target.pause()}),{threshold:.6});
 function todas(){document.querySelectorAll('.vr').forEach(setas);document.querySelectorAll('.vv video').forEach(v=>vvo.observe(v))}
