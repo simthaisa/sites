@@ -1408,33 +1408,125 @@ function pr(b,q,cta){if(b.classList.contains('pl'))return;var s=b.querySelector(
 function ir(b,q,el,seco){var p=b.querySelector(':scope>i'),A=b.querySelectorAll(q),an=b.querySelector('.at');if(an===el&&!seco)return;var mk=function(x){A.forEach(function(a){a.classList.toggle('at',a===x);if(a===x)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})};b.classList.add('nt');mk(el);var x=el.offsetLeft,w=el.offsetWidth;if(!seco){mk(an);b.offsetWidth;b.classList.remove('nt');b.offsetWidth;mk(el)}p.style.width=w+'px';p.style.transform='translateX('+x+'px)';p.classList.toggle('c',el.matches(b.dataset.cta));if(seco){b.offsetWidth;b.classList.remove('nt')}}
 
 function f(){var b=document.querySelector('nav.tb');if(!b||!mq.matches||b.classList.contains('pl'))return;b.dataset.cta=cta;pr(b,q,cta);var a=b.querySelector('button.on')||b.querySelector(cta),k=a.dataset.t,de=ult&&b.querySelector('button[data-t="'+ult+'"]');if(de&&ult!==k){ir(b,q,de,1);b.offsetWidth;ir(b,q,a)}else ir(b,q,a,1);ult=k}
-new MutationObserver(f).observe(document.body,{childList:true,subtree:true});f();addEventListener('resize',f);(document.fonts&&document.fonts.ready||Promise.resolve()).then(function(){var b=document.querySelector('nav.tb.pl');if(b){b.querySelectorAll(q).forEach(function(a){a.style.setProperty('--w',(a.querySelector('span').scrollWidth+8)+'px')});var a=b.querySelector('.at');a&&ir(b,q,a,1)}})})();</script><style id="tutorial">#tutf{position:fixed;z-index:9990;border-radius:18px;box-shadow:0 0 0 9999px rgba(12,20,16,.66);outline:3px solid #fff;outline-offset:3px;filter:drop-shadow(0 0 14px rgba(255,255,255,.95));pointer-events:none;transition:left .3s,top .3s,width .3s,height .3s}#tutf:after{content:"";position:absolute;inset:-3px;border-radius:21px;border:3px solid #fff;animation:tutp 1.4s ease-out infinite}@keyframes tutp{to{transform:scale(1.12);opacity:0}}
-#tutc{position:fixed;z-index:9991;left:50%;width:min(340px,calc(100vw - 32px));transform:translateX(-50%);background:#fff;color:#1d2722;border-radius:20px;padding:16px 18px;box-shadow:0 18px 50px rgba(0,0,0,.35);font-family:inherit;font-size:15.5px;line-height:1.45;box-sizing:border-box;text-align:left}#tutc p{margin:0}#tutc .av{display:flex;align-items:center;justify-content:center;min-height:50px;width:100%;margin-top:14px;border:0;border-radius:99px;padding:14px;background:#B40E1A;color:#fff;font-weight:600;font-size:16px;line-height:1.2;letter-spacing:0;font-family:inherit;text-decoration:none;cursor:pointer}#tutc div{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:13px;color:#5b6961}#tutc div button{border:0;background:none;color:#5b6961;font-weight:500;font-size:13px;line-height:1.2;letter-spacing:0;font-family:inherit;padding:8px 0;cursor:pointer}
-#tutf.ve:after{display:none}
-#tuti{position:fixed;inset:0;z-index:9992;display:grid;place-items:center;padding:20px;background:rgba(12,20,16,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}#tuti>div{width:min(380px,100%);max-height:calc(100dvh - 40px);overflow:auto;box-sizing:border-box;background:#fff;color:#1d2722;border-radius:28px;padding:28px 24px 20px;text-align:center;font-family:inherit;animation:tuts .5s cubic-bezier(.2,.9,.3,1)}@keyframes tuts{from{transform:translateY(60px);opacity:0}}#tuti h2{margin:0 0 8px;font-size:25px;line-height:1.2;color:#1d2722;text-align:center}#tuti p{margin:0 0 16px;font-size:15.5px;line-height:1.5;color:#46554c}#tuti ul{list-style:none;margin:0 0 20px;padding:0;text-align:left;display:grid;gap:12px}#tuti li{display:flex;gap:12px;align-items:center;font-size:15px;line-height:1.35}#tuti li i{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-size:20px;background:#EEF3EC}#tuti .go2{display:block;width:100%;border:0;border-radius:99px;padding:16px;background:#B40E1A;color:#fff;font-weight:600;font-size:16px;line-height:1.2;letter-spacing:0;font-family:inherit;cursor:pointer}#tuti .de{border:0;background:none;margin-top:8px;padding:12px;color:#46554c;font-weight:500;font-size:14.5px;line-height:1.2;letter-spacing:0;font-family:inherit;cursor:pointer}
-#tutr{position:fixed;right:14px;bottom:96px;z-index:60;width:42px;height:42px;border-radius:50%;border:1px solid rgba(0,0,0,.12);background:#fff;color:#1d2722;font:700 18px system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.14);cursor:pointer}@media(prefers-reduced-motion:reduce){#tutf,#tutf:after,#tuti>div{transition:none;animation:none}}</style><script id="tutorial-js">(function(){var P={"k": "painel", "ob": 0, "t": "Conheça o seu sistema em 1 minuto", "s": "Vamos mostrar-lhe onde está cada coisa.", "l": [["👥", "O seu horário e as suas folgas"], ["🛏️", "Salas e equipamentos sem sobreposições"], ["⚙️", "Tudo num só sítio: Configurações"]], "p": [["#cfgb", "Aqui em cima ficam as <b>Configurações</b>: é onde muda tudo."], ["#sheet.on [data-cfg=eq]", "<b>Equipa</b>: o seu horário e, se um dia precisar, mais pessoas."], ["#sheet.on .eqp.ac:not(.ab)>[data-ab]", "O seu <b>nome</b> abre com um toque."], ["#sheet.on [data-tu]", "Em <b>Mudar</b>, altera o seu horário."], ["#sheet.on .tue", "Escolha os <b>dias</b> e as <b>horas</b> em que trabalha.", 1, "#sheet.on .cfv"], ["#sheet.on [data-cfg=rc]", "<b>Salas e equipamentos</b>: para duas pessoas não usarem a mesma máquina ao mesmo tempo."], ["#sheet.on .rcp,#sheet.on .rcn", "Diga <b>quantas marcações</b> cabem ao mesmo tempo. Ao marcar, <b>fica reservado sozinho</b>.", 1, "#sheet.on .x"], [".risq", "Fora do horário, a agenda fica com <b>risquinhos</b> e ninguém consegue marcar.", 1], ["nav.tb [data-t=lb]", "<b>Lembretes</b>: as mensagens de hoje e da semana, prontas a enviar."], ["nav.tb [data-t=nv]", "No <b>+</b>, marca uma cliente ou bloqueia um horário."]], "fim": ["Já está! 🎉", "Pode rever isto quando quiser, em <b>Configurações</b>."]},K='tut_s11d4aba284_'+P.k+'_1',i=-1,al=null,f,c,deixa=0,raf,I;
+new MutationObserver(f).observe(document.body,{childList:true,subtree:true});f();addEventListener('resize',f);(document.fonts&&document.fonts.ready||Promise.resolve()).then(function(){var b=document.querySelector('nav.tb.pl');if(b){b.querySelectorAll(q).forEach(function(a){a.style.setProperty('--w',(a.querySelector('span').scrollWidth+8)+'px')});var a=b.querySelector('.at');a&&ir(b,q,a,1)}})})();</script><style id="tutorial">/* Mini tutorial calmo (Thaisa, 30/12/2026). Usa as cores de cada painel: --dom (botão), --gold2 (destaque), --card, --txt, --soft */
+#tutf,#tutc,#tutm,#tutn,#tuti{--ta:var(--dom,var(--gold2,#1F6141));--td:var(--gold2,#1F6141);font-family:inherit;letter-spacing:0;text-transform:none}
+#tutf{position:fixed;z-index:10010;border-radius:18px;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--td),0 0 26px 8px rgba(255,255,255,.55),0 0 0 9999px rgba(20,18,20,.5);pointer-events:none;opacity:0;transition:opacity .35s,left .65s cubic-bezier(.45,.05,.25,1),top .65s cubic-bezier(.45,.05,.25,1),width .65s cubic-bezier(.45,.05,.25,1),height .65s cubic-bezier(.45,.05,.25,1)}
+#tutf.on{opacity:1}
+#tutf.tq:after{content:"";position:absolute;inset:-6px;border-radius:inherit;border:3px solid var(--td);animation:tutp 1.7s ease-out infinite}
+@keyframes tutp{0%{transform:scale(1);opacity:1}100%{transform:scale(1.35);opacity:0}}
+#tutm{position:fixed;z-index:10012;width:44px;height:44px;pointer-events:none;opacity:0;transition:opacity .3s;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+#tutm.on{opacity:1}#tutm svg{display:block;width:100%;height:100%;transform-origin:30% 10%;animation:tutd 1.7s ease-in-out infinite}
+@keyframes tutd{0%,55%,100%{transform:translate(7px,9px)}25%{transform:translate(0,0) scale(.92)}}
+#tutc{position:fixed;z-index:10011;left:0;top:0;width:min(360px,calc(100vw - 24px));box-sizing:border-box;background:var(--card,#fff);color:var(--txt,#222);border-radius:22px;padding:14px 16px 12px;box-shadow:0 18px 50px rgba(0,0,0,.32);text-align:left;opacity:0;visibility:hidden;transition:opacity .28s,visibility .28s;outline:none}
+#tutc.on{opacity:1;visibility:visible}
+#tutc .tttk{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;line-height:1.2;color:var(--soft,#666)}#tutc .tttk strong{font-weight:600;color:var(--td);font-size:15px}
+#tutc .tttb{height:4px;border-radius:9px;background:var(--line,#ddd);margin:9px 0 11px;overflow:hidden}#tutc .tttb i{display:block;height:100%;border-radius:9px;background:var(--td);transition:width .4s}
+#tutc p{margin:0;font-size:16.5px;line-height:1.4;color:var(--txt,#222);text-wrap:pretty}#tutc p b{font-weight:600}
+#tutc .tttf{display:flex;align-items:center;gap:6px;margin-top:12px}
+#tutc button,#tuti button{flex:none;width:auto;margin:0;border:0;background:none;color:var(--soft,#555);font:500 15px/1.2 inherit;font-family:inherit;min-height:46px;padding:0 12px;border-radius:99px;cursor:pointer;letter-spacing:0;text-transform:none}
+#tutc .tttf .ttsa{margin-right:auto;padding-left:0}#tutc .ttvo{border:1px solid var(--line,#ddd);color:var(--txt,#222);padding:0 16px}
+#tutc .ttav{background:var(--ta);color:#fff;font-weight:600;padding:0 20px;border:1.5px solid var(--ta)}#tutc.tq .ttav{background:transparent;color:var(--txt,#222)}
+#tutc button:focus-visible,#tuti button:focus-visible,#tutr:focus-visible{outline:3px solid var(--td);outline-offset:2px}
+#tuts{position:absolute;z-index:-1;width:18px;height:18px;background:inherit;transform:rotate(45deg);border-radius:4px}
+#tutn{position:fixed;width:max-content;z-index:10013;left:50%;bottom:130px;transform:translateX(-50%);max-width:calc(100vw - 40px);box-sizing:border-box;background:var(--ta);color:#fff;border-radius:99px;padding:14px 24px;font-size:17px;font-weight:600;line-height:1.3;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.3);pointer-events:none;opacity:0;transition:opacity .3s}#tutn.on{opacity:1}
+#tuti{position:fixed;inset:0;z-index:10014;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(20,18,20,.42);animation:tute .35s ease-out}
+#tuti>div{width:min(350px,100%);box-sizing:border-box;background:var(--card,#fff);color:var(--txt,#222);border-radius:26px;padding:26px 22px 14px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35);outline:none}
+#tuti h2{margin:0 0 6px;font-size:24px;line-height:1.2;color:var(--txt,#222);text-align:center}#tuti p{margin:0 0 18px;font-size:16.5px;line-height:1.45;color:var(--soft,#555)}
+#tuti button{display:block;width:100%}#tuti .ttgo{min-height:52px;background:var(--ta);color:#fff;font-weight:600;font-size:17px}#tuti .ttde{margin-top:4px}
+@keyframes tute{from{opacity:0}}
+#tutr{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin:8px 0 0;padding:0 16px 0 13px;border:1px solid var(--line,#ddd);border-radius:99px;background:var(--card,#fff);color:var(--txt,#222);font-family:inherit;font-size:14.5px;font-weight:500;line-height:1;cursor:pointer}#tutr svg{width:18px;height:18px;color:var(--gold2)}
+@media(prefers-reduced-motion:reduce){#tutf,#tutc,#tutm,#tutn,#tutc .tttb i{transition:none}#tutf.tq:after,#tutm svg,#tuti{animation:none}}</style><script id="tutorial-js">(function(){
+/* Mini tutorial calmo (Thaisa, 30/12/2026): começa no ecrã inicial, nada avança sozinho, cada toque mostra primeiro o ecrã novo e só depois explica. */
+var K='tut2_s11d4aba284_1',D=document,RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var L=[],i=-1,q=0,f,c,m,n,al=null,ativo=0,deixa=0,ocup=0,tk=0,I=null,rel;
 function visto(v){try{if(v===undefined)return localStorage.getItem(K);localStorage.setItem(K,v)}catch(e){return null}}
-function E(t,id,h){var e=document.createElement(t);e.id=id;e.innerHTML=h||'';document.body.appendChild(e);return e}
-function vis(e){if(!e)return false;var r=e.getBoundingClientRect();return r.width>4&&r.height>4&&getComputedStyle(e).visibility!=='hidden'}
-function acha(s){var L=document.querySelectorAll(s);for(var j=0;j<L.length;j++)if(vis(L[j]))return L[j];return null}
-function fim(ok){cancelAnimationFrame(raf);[f,c].forEach(function(e){e&&e.remove()});f=c=null;i=-1;al=null;visto('1');window.__TUT=0;document.removeEventListener('click',clique,true);
- if(ok&&P.fim){I=E('div','tuti','<div role="dialog" aria-modal="true"><h2>'+P.fim[0]+'</h2><p>'+P.fim[1]+'</p><button class="go2">Começar a usar</button></div>');I.querySelector('.go2').onclick=function(){I.remove()}}}
-function passo(n){i=n;al=null;if(n>=P.p.length)return fim(true);if(!f){f=E('div','tutf');c=E('div','tutc');c.setAttribute('role','status')}
- var S=P.p[n];f.style.opacity=c.style.opacity=0;var t0=Date.now();(function esp(){if(i!==n||!f)return;var e=acha(S[0]);if(!e){if((S[0]==='.risq'||S[0].indexOf('[data-ab]')>0)&&Date.now()-t0>700)return passo(n+1);if(Date.now()-t0>5000)return fim(false);return setTimeout(esp,120)}
- var r=e.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-270)e.scrollIntoView({block:r.height>innerHeight*.5?'start':'center'});
- setTimeout(function(){if(i!==n||!c)return;al=acha(S[0]);var ult=n===P.p.length-1;c.innerHTML='<p>'+S[1]+'</p><button type="button" class="av">'+(ult?(P.t?'Concluir':'Abrir a marcação'):'Avançar')+'</button><div><span>'+(P.p.length>1?(n+1)+' de '+P.p.length:'')+'</span><button type="button" class="sa">'+(P.p.length>1?'Sair do tutorial':'Agora não')+'</button></div>';if(P.ob)c.querySelector('.sa').style.visibility='hidden';
- c.querySelector('.sa').onclick=function(){fim(false)};c.querySelector('.av').onclick=function(){if(i===n)anda(n)};f.className=S[2]?'ve':'';f.style.opacity=c.style.opacity=1;cancelAnimationFrame(raf);segue()},e.closest('.box,.sheet')?430:280)})()}
-/* Avançar faz o mesmo que tocar no botão; nos passos que mostram uma função, fecha a janela se for o caso */
-function anda(n){var S=P.p[n],q=S[2]?(S[3]?acha(S[3]):null):acha(S[0]);deixa=1;if(q)q.click();deixa=0;setTimeout(function(){passo(n+1)},30)}
-function segue(){if(!f)return;if(!al||!al.isConnected)al=acha(P.p[i][0]);if(al){var S=P.p[i],r=al.getBoundingClientRect(),m=S[2]?8:5,h=c.offsetHeight,L=0,tp=Math.max(6,r.top-m),bt=Math.min(innerHeight-6,r.bottom+m),lf=Math.max(4,r.left-m),rt=Math.min(innerWidth-4,r.right+m);
- if(S[2]&&bt+h+24>innerHeight&&tp-h-24<0)bt=innerHeight-h-28;
- f.style.left=lf+'px';f.style.top=tp+'px';f.style.width=(rt-lf)+'px';f.style.height=(bt-tp)+'px';var b=bt+L+14+h<innerHeight-6;c.style.top=(b?bt+L+14:Math.max(8,tp-L-h-14))+'px';
-}raf=requestAnimationFrame(segue)}
-function clique(e){if(deixa||(c&&c.contains(e.target)))return;if(al&&(al===e.target||al.contains(e.target))){if(P.p[i][2])return;var n=i+1;setTimeout(function(){passo(n)},30);return}e.preventDefault();e.stopPropagation()}
-function comeca(){window.__TUT=1;document.addEventListener('click',clique,true);passo(0)}
-function intro(){if(!P.t){comeca();return}window.__TUT=1;I=E('div','tuti','<div role="dialog" aria-modal="true"><h2>'+P.t+'</h2><p>'+P.s+'</p><ul>'+P.l.map(function(x){return '<li><i>'+x[0]+'</i><span>'+x[1]+'</span></li>'}).join('')+'</ul><button class="go2">Mostrar-me como funciona</button><button class="de">Ver mais tarde</button></div>');
- I.querySelector('.go2').onclick=function(){I.remove();comeca()};I.querySelector('.de').onclick=function(){I.remove();window.__TUT=0}}
-window.TUTORIAL=function(d){d===1?comeca():intro()};
-var forca=location.hash==='#tutorial';(function ini(){if(!innerWidth||!innerHeight||document.visibilityState==='hidden'||!acha(P.p[0][0])||document.querySelector('.sheet.on,#bk.on'))return setTimeout(ini,500);
- if((visto()||navigator.webdriver||window.ASSIST)&&!forca)return;setTimeout(intro,P.t?700:1800)})()})();</script></body>
+function $(s){if(Array.isArray(s)){for(var z=0;z<s.length;z++){var y=$(s[z]);if(y)return y}return null}var A=D.querySelectorAll(s);for(var j=0;j<A.length;j++){var r=A[j].getBoundingClientRect();if(r.width>4&&r.height>4&&getComputedStyle(A[j]).visibility!=='hidden')return A[j]}return null}
+function equipa(){return !!(window.EQ&&EQ.length>1)}
+function menu(t){return 'nav.tb [data-t='+t+']'}
+/* a: área · t: separador onde se está · e: elemento explicado · x: texto · b/bx: botão a tocar e o que diz */
+var PASSOS=[
+ {a:'Ecrã inicial',t:'ag',e:'.hjn',x:function(){return $('.hjn.none')?'Aqui aparece a sua <b>próxima cliente</b>: a hora, o nome e o que vem fazer.':'A sua <b>próxima cliente</b>: a hora, o nome e o que vem fazer.'}},
+ {a:'Ecrã inicial',t:'ag',e:'.hjk',x:'Os <b>números do dia</b>: marcações, confirmações e quanto vai fazer.'},
+ {a:'Ecrã inicial',t:'ag',e:'.hjbox:not(.hjsm)',op:1,x:function(){var a=$('.hjps.p-at'),v=$('.hjps.p-vg');return 'O que <b>precisa de si</b>: '+(a&&v?'clientes que já deviam ter voltado e horas vagas.':a?'clientes habituais que já deviam ter voltado.':'horas vagas onde ainda cabe uma cliente.')}},
+ {a:'Ecrã inicial',t:'ag',e:'nav.tb',x:'Este é o <b>menu</b>. Leva a todas as áreas e está sempre à mão.'},
+ {a:'Agenda',t:'ag',e:['.tlw','.app>.appt','.days'],x:function(){var d=innerWidth<1024;return equipa()?(d?'Descendo, vê o':'O')+' <b>dia, hora a hora</b>, com uma coluna para cada pessoa.':(d?'Descendo, vê o':'O')+' seu <b>dia, hora a hora</b>. Toque numa marcação para a mudar.'}},
+ {a:'Marcar',t:'nv',b:menu('nv'),bx:'<b>Toque aqui</b>, no +, para marcar uma cliente ou bloquear horas.',e:'#nvtp',x:'<b>Marcar cliente</b>, para quem liga. <b>Bloquear horário</b>, para as suas pausas.'},
+ {a:'Clientes',t:'cl',b:menu('cl'),bx:'<b>Toque aqui</b> para ver as suas clientes.',e:'#cl .cli',x:'Cada cliente tem a sua <b>ficha</b>, com as visitas, o contacto e as notas.'},
+ {a:'Lembretes',t:'lb',b:menu('lb'),bx:'<b>Toque aqui</b> para ver as mensagens de hoje.',e:'.lbp',x:'As mensagens já vêm <b>escritas</b>. É só enviar pelo WhatsApp.'},
+ {a:'Relatórios',t:'rl',b:menu('rl'),bx:'<b>Toque aqui</b> para ver como corre o mês.',e:'.rcard.big',x:'Quanto <b>faturou</b> e quantas clientes vieram, por mês ou por ano.'},
+ {a:'Configurações',t:'cfg',b:'#cfgb',bx:'Agora vamos às Configurações, na engrenagem, aqui em cima. <b>Toque aqui</b>.',e:'#sheet.on .cfl',x:function(){return equipa()?'Aqui muda a <b>equipa</b>, os horários de cada pessoa e os serviços.':'Os seus <b>horários</b> estão em Equipa. Aqui também muda os serviços.'}}];
+function E(id,h,t){var e=D.createElement(t||'div');e.id=id;e.innerHTML=h||'';D.body.appendChild(e);return e}
+function tab(){var S=$('#sheet.on');if(S)return 'cfg';var a=D.querySelector('.app');return a&&a.dataset.tab||'ag'}
+function toca(e){if(!e)return;deixa=1;e.click();deixa=0}
+function fecha(){toca($('#sheet.on .x'))}
+/* põe o sistema no ecrã certo; devolve true se mudou */
+function vai(t){var mudou=false;if(t==='cfg'){if(tab()!=='cfg'){toca($('#cfgb'));mudou=true}return mudou}
+ if(tab()==='cfg'){fecha();mudou=true}if(D.getElementById('mfecha'))toca(D.getElementById('mfecha'));
+ if(tab()!==t){toca($(menu(t)));mudou=true}if(t==='ag'&&D.getElementById('hojeb')){toca(D.getElementById('hojeb'));mudou=true}return mudou}
+function depois(ms,fn){var k=++tk;ocup=1;setTimeout(function(){if(k!==tk||!ativo)return;ocup=0;fn()},ms)}
+function limpa(){[f,c,m].forEach(function(e){e&&e.classList.remove('on')});al=null}
+/* chapa curta que diz onde se está, com o ecrã todo à vista */
+function chapa(x,ms){if(!n)n=E('tutn');n.setAttribute('role','status');n.textContent=x;void n.offsetWidth;n.classList.add('on');clearTimeout(n.z);n.z=setTimeout(function(){n&&n.classList.remove('on')},ms)}
+function mostra(k,fase,mudou){i=k;q=fase;var S=L[k];if(mudou){limpa();chapa('Está em: '+S.a,1250);depois(1700,pinta)}else{c.classList.remove('on');m.classList.remove('on');depois(200,pinta)}}
+function segue(){if(ocup||!ativo)return;var S=L[i];if(q===0&&S.b){var e=$(S.b);toca(e);return entrou()}if(i===L.length-1)return fim();mostra(i+1,L[i+1].b?0:1,false)}
+function entrou(){mostra(i,1,true)}
+function volta(){if(ocup||!ativo||i<1)return;var k=i-1;mostra(k,1,vai(L[k].t))}
+function zona(e){var W=innerWidth,H=innerHeight,z={l:12,t:12,r:W-12,b:H-12},N=$('nav.tb'),r=N&&N.getBoundingClientRect();
+ if(r&&!$('#sheet.on')){if(r.top>H*.5)z.b=r.top-12;else if(r.right<W*.4)z.l=r.right+16}return z}
+function pinta(){var S=L[i],T=q===0&&S.b,e=$(T||S.e),t0=pinta.t||(pinta.t=Date.now());
+ if(!e){if(Date.now()-t0<2500)return depois(150,pinta);pinta.t=0;if(i<L.length-1)return mostra(i+1,L[i+1].b?0:1,false);return fim()}pinta.t=0;al=e;
+ var tx=T?S.bx:typeof S.x==='function'?S.x():S.x,u=i===L.length-1&&!T;
+ c.className=T?'tq':'';c.innerHTML='<i id="tuts"></i><div class="tttk"><strong>'+(T&&i&&L[i-1].a!==S.a?'A seguir: ':'')+S.a+'</strong><span>'+(i+1)+' de '+L.length+'</span></div><div class="tttb"><i style="width:'+(i+1)/L.length*100+'%"></i></div><p aria-live="polite">'+tx+'</p><div class="tttf"><button type="button" class="ttsa">Saltar</button>'+(i?'<button type="button" class="ttvo">Voltar</button>':'')+'<button type="button" class="ttav">'+(u?'Terminar':'Seguinte')+'</button></div>';
+ var sa=c.querySelector('.ttsa'),vo=c.querySelector('.ttvo');if(sa)sa.onclick=salta;if(vo)vo.onclick=volta;c.querySelector('.ttav').onclick=segue;
+ /* letra mais larga: encolhe um pouco para caber em 2 linhas */
+ var pp=c.querySelector('p');for(var z=16;z>=14&&pp.offsetHeight>parseFloat(getComputedStyle(pp).lineHeight)*2.4;z-=.5)pp.style.fontSize=z+'px';
+ f.classList.toggle('tq',!!T);poe(e,T,true);f.classList.add('on');
+ depois(RM?60:720,function(){c.classList.add('on');if(T)m.classList.add('on');c.focus({preventScroll:true})})}
+function rola(e,d){if(!d)return;var B=e.closest('#sbox'),a=B?B.scrollTop:scrollY,t0=performance.now(),k=tk,vaiA=function(y){if(B)B.scrollTop=y;else scrollTo({top:y,behavior:'instant'})};
+ if(RM)return vaiA(a+d);(function p(t){var x=Math.min(1,Math.max(0,(t-t0)/650)),z=x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;vaiA(a+d*z);if(x<1&&ativo&&k===tk)requestAnimationFrame(p);else if(x<1&&ativo)vaiA(a+d)})(t0)}
+/* junta destaque, cartão e seta: o cartão nunca tapa o que explica, nem o menu, nem sai do ecrã */
+function poe(e,T,anda){var z=zona(e),W=innerWidth,H=innerHeight,p=T?5:8,g=T?26:20,r=e.getBoundingClientRect(),fx=!!e.closest('nav.tb'),B=e.closest('#sbox'),h=r.height+2*p,w=c.offsetWidth,ch=c.offsetHeight,y=r.top-p,d=0,av=z.b-z.t;
+ var lado=0,xl=r.left-p,xr=r.right+p;if(h+g+ch>av||(fx&&z.l>40)){if(z.r-xr>=w+g+8)lado=1;else if(xl-z.l>=w+g+8)lado=-1}
+ var cabe=fx||(lado?y>=z.t&&y+Math.min(h,av)<=z.b+1:y>=z.t&&(y+h+g+ch<=z.b||(y-g-ch>=z.t&&y+h<=z.b)));
+ if(!cabe&&anda){var alvo=z.t+Math.max(0,(av-(lado?h:h+g+ch))/2),mx=B?B.scrollHeight-B.clientHeight-B.scrollTop:D.documentElement.scrollHeight-H-scrollY,mn=B?-B.scrollTop:-scrollY;d=Math.max(mn,Math.min(mx,y-alvo));y-=d}
+ var y1=Math.max(4,y),y2=y+h,cx=(r.left+r.right)/2,x,cy,s=c.querySelector('#tuts');
+ if(!fx)y2=Math.min(y2,z.b);
+ if(lado){cy=Math.max(z.t,Math.min(z.b-ch,Math.max(y1,Math.min((y1+y2)/2-ch/2,y1+80))));x=lado>0?xr+g:xl-g-w}
+ else{x=Math.max(z.l,Math.min(z.r-w,cx-w/2));if(y2+g+ch<=z.b)cy=y2+g;else if(y1-g-ch>=z.t)cy=y1-g-ch;else{cy=z.b-ch;y2=cy-g}}
+ xl=Math.max(4,xl);xr=Math.min(W-4,xr);
+ f.style.left=xl+'px';f.style.top=y1+'px';f.style.width=(xr-xl)+'px';f.style.height=Math.max(24,Math.min(y2,H-4)-y1)+'px';f.style.borderRadius=((parseFloat(getComputedStyle(e).borderRadius)||12)+p)+'px';
+ c.style.left=x+'px';c.style.top=cy+'px';
+ if(lado){var my=Math.max(cy+20,Math.min(cy+ch-38,(y1+Math.min(y2,H))/2-9));s.style.cssText='top:'+(my-cy)+'px;'+(lado>0?'left:-7px':'right:-7px')}
+ else s.style.cssText='left:'+Math.max(22,Math.min(w-40,cx-x-9))+'px;'+(cy>y1?'top:-7px':'bottom:-7px');
+ if(T){m.style.left=Math.min(W-46,cx-2)+'px';m.style.top=Math.min(H-46,(y1+y2)/2+4)+'px'}
+ if(d)rola(e,d)}
+function acaba(){ativo=0;tk++;ocup=0;clearInterval(rel);[f,c,m].forEach(function(e){e&&e.remove()});f=c=m=al=null;i=-1;visto('1');window.__TUT=0;liga(0)}
+function casa(){vai('ag');scrollTo({top:0,behavior:'instant'})}
+function salta(){if($('#sheet.on'))fecha();acaba();chapa('Pode ver depois em “Ver o tutorial”',2600)}
+function fim(){casa();acaba();caixa('Já está!','Para rever, toque em “Ver o tutorial”, no ecrã inicial.','Experimentar à vontade',null)}
+/* convite e fim: a mesma janela simples */
+function caixa(t,x,b1,b2,ok){window.__TUT=1;I=E('tuti','<div role="dialog" aria-modal="true" aria-labelledby="tutt" tabindex="-1"><h2 id="tutt">'+t+'</h2><p>'+x+'</p><button type="button" class="ttgo">'+b1+'</button>'+(b2?'<button type="button" class="ttde">'+b2+'</button>':'')+'</div>');
+ var sai=function(){if(I)I.remove();I=null;window.__TUT=0;D.removeEventListener('keydown',ki,true)},nao=function(){sai();visto('1');if(b2)chapa('Pode ver depois em “Ver o tutorial”',2600)};
+ function ki(e){var B=I.querySelectorAll('button');if(e.key==='Escape'){e.preventDefault();if(!ok||b2)nao()}else if(e.key==='Tab'){e.preventDefault();var j=[].indexOf.call(B,D.activeElement);B[(j+(e.shiftKey?B.length-1+(j<0):1))%B.length].focus()}}
+ D.addEventListener('keydown',ki,true);I.querySelector('.ttgo').onclick=function(){sai();ok&&ok()};if(b2)I.querySelector('.ttde').onclick=nao;I.firstChild.focus({preventScroll:true})}
+function convite(){caixa('Quer uma volta rápida?','1 minuto, ao seu ritmo.','Começar','Agora não',comeca)}
+function comeca(){if(ativo)return;if(I){I.remove();I=null}if(n)n.classList.remove('on');window.__TUT=1;ativo=1;casa();
+ L=PASSOS.filter(function(S){return S.b?$(S.b):S.op?$(S.e):1});f=E('tutf');c=E('tutc');c.tabIndex=-1;c.setAttribute('role','dialog');c.setAttribute('aria-label','Tutorial');m=E('tutm','<svg viewBox="0 0 24 24"><path d="M8.2 2.2c-1 0-1.8.8-1.8 1.800v9l-1.500-1.500c-.8-.8-2-.8-2.700-.1-.7.7-.7 1.800 0 2.600l5 5.800c1 1.200 2.500 1.900 4.100 1.900h2.900c3 0 5.300-2.400 5.300-5.300v-4.700c0-.9-.7-1.600-1.600-1.600-.4 0-.8.1-1.100.4-.2-.7-.8-1.200-1.600-1.200-.5 0-.9.2-1.200.500-.3-.6-.8-1-1.500-1-.4 0-.8.1-1.100.4V4c0-1-.8-1.800-1.800-1.800z" fill="#fff" stroke="#222" stroke-width="1.300" stroke-linejoin="round"/></svg>');
+ liga(1);rel=setInterval(function(){if(!ativo||ocup||!al)return;if(!al.isConnected)al=$(q===0&&L[i].b||L[i].e);if(al)poe(al,q===0&&L[i].b,false)},400);
+ i=0;q=1;chapa('Está em: Ecrã inicial',900);depois(1300,pinta)}
+/* enquanto o tutorial corre, só respondem o cartão e o botão iluminado */
+function bot(t){return q===0&&!ocup&&al&&L[i]&&L[i].b&&(al===t||al.contains(t))}
+function clique(e){if(deixa||(c&&c.contains(e.target)))return;if(bot(e.target)){entrou();return}e.preventDefault();e.stopPropagation()}
+function trava(e){if(!(c&&c.contains(e.target))&&!bot(e.target)&&e.cancelable)e.preventDefault()}
+function tecla(e){var k=e.key;if(k==='Escape'){e.preventDefault();e.stopPropagation();if(c.querySelector('.ttsa'))salta()}else if(k==='ArrowRight'){e.preventDefault();segue()}else if(k==='ArrowLeft'){e.preventDefault();volta()}
+ else if(k==='Tab'){e.preventDefault();var B=[].slice.call(c.querySelectorAll('button'));if(q===0&&L[i].b&&al)B.push(al);var j=B.indexOf(D.activeElement);B[j<0?(e.shiftKey?B.length-1:0):(j+(e.shiftKey?B.length-1:1))%B.length].focus({preventScroll:true})}
+ else if((k==='Enter'||k===' ')){if(D.activeElement===c||D.activeElement===D.body){e.preventDefault();segue()}}else if(/^(Arrow(Up|Down)|Page(Up|Down)|Home|End)$/.test(k))e.preventDefault()}
+function refaz(){if(ativo&&al&&!ocup)poe(al,q===0&&L[i].b,true)}
+function liga(on){var a=on?'addEventListener':'removeEventListener',o={capture:true,passive:false};D[a]('click',clique,true);D[a]('keydown',tecla,true);['wheel','touchmove','mousedown'].forEach(function(t){D[a](t,trava,o)});window[a]('resize',refaz)}
+window.TUTORIAL=function(){comeca()};
+/* botão sempre à vista no ecrã inicial */
+function botao(){var h=D.querySelector('.hjt');if(!h||D.getElementById('tutr'))return;var b=D.createElement('button');b.id='tutr';b.type='button';b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.500v7l5.500-3.500z" fill="currentColor"/></svg>Ver o tutorial';b.onclick=function(){comeca()};h.appendChild(b)}
+new MutationObserver(botao).observe(D.getElementById('root'),{childList:true});botao();
+var forca=location.hash==='#tutorial';(function ini(){if(!innerWidth||!innerHeight||D.visibilityState==='hidden'||!$('.hjt')||$('.sheet.on,#bk.on,#cxa,.toast'))return setTimeout(ini,500);
+ if((visto()||navigator.webdriver||window.ASSIST)&&!forca)return;window.__TUT=1;setTimeout(convite,1200)})()})();</script></body>
 </html>
