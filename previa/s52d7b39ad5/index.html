@@ -940,18 +940,35 @@ function form(){var DD='<option value="">Dia</option>',MM='<option value="">Mês
  '<label class="cons"><input type="checkbox" id="fc"><span>Li e aceito os <a href="privacidade.html#termos" target="_blank" rel="noopener">termos de utilização</a> e a <a href="privacidade.html#privacidade" target="_blank" rel="noopener">política de privacidade</a>, e aceito receber lembretes sobre as minhas marcações e comunicações da empresa.</span></label></div>'+
  '<p class="bkerr fx" id="fx" hidden></p><button class="go off" disabled>Confirmar marcação</button><button class="back">← Mudar dia ou hora</button></div>';
  var fn=C.querySelector('#fn'),fp=C.querySelector('#fp'),go=C.querySelector('.go'),fd=C.querySelector('#fd'),fm=C.querySelector('#fm'),fe=C.querySelector('#fe'),fi=C.querySelector('#fi'),fc=C.querySelector('#fc'),fx=C.querySelector('#fx');
- function bad(){var e=fe.value.trim(),d=fd.value,m=fm.value,n=fi.value.replace(/\s/g,'');
-  if(e&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e))return 'Verifique o e-mail, por favor.';
-  if((d&&!m)||(!d&&m))return 'Escolha o dia e o mês de nascimento.';
-  if(d&&m&&new Date(2000,+m-1,+d).getMonth()!==+m-1)return 'Essa data não existe. Verifique o dia e o mês.';
-  if(n&&!/^\d{9}$/.test(n))return 'O n.º de contribuinte tem 9 dígitos.';return ''}
- function show(){var b=bad();fx.textContent=b;fx.hidden=!b}
- function chk(){go.disabled=!(fn.value.trim().length>1&&fp.value.replace(/\D/g,'').length>=9)||!!bad();go.classList.toggle('off',!fc.checked);if(!bad())fx.hidden=true}
- fc.onchange=chk;
- fn.oninput=fp.oninput=fe.oninput=fi.oninput=chk;fe.onblur=fi.onblur=function(){chk();show()};
- fd.onchange=fm.onchange=function(){fd.classList.toggle('vz',!fd.value);fm.classList.toggle('vz',!fm.value);chk();if(fd.value&&fm.value)show()};
+ /*erro-no-campo*/
+ var CAMPOS={nome:[fn],tel:[fp],nasc:[fd,fm],mail:[fe],nif:[fi],aceite:[fc]},VISTO={};
+ function erroDe(k){var v,d,m;
+  if(k==='nome'){v=fn.value.trim();return v.length>1?'':'Escreva o seu nome.'}
+  if(k==='tel'){v=fp.value.trim();if(!v)return 'Escreva o seu telemóvel.';if(/[^\d\s+().\-]/.test(v))return 'O telemóvel só leva números.';d=v.replace(/\D/g,'');
+   if(/^(\+|00)/.test(v)&&!/^(00)?351/.test(d))return d.length>=8&&d.length<=17?'':'Verifique o número, com o indicativo do país.';
+   d=d.replace(/^00351/,'').replace(/^351(?=\d{7,})/,'');
+   if(d.length<9)return 'O telemóvel tem 9 dígitos. '+(9-d.length===1?'Falta 1.':'Faltam '+(9-d.length)+'.');
+   if(d.length>9)return 'O telemóvel tem 9 dígitos. Se for de outro país, comece por +.';return ''}
+  if(k==='mail'){v=fe.value.trim();return !v||/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?'':(v.indexOf('@')<0?'Falta o @ no e-mail.':'O e-mail está incompleto. Exemplo: nome@gmail.com')}
+  if(k==='nasc'){d=fd.value;m=fm.value;if(d&&!m)return 'Falta escolher o mês.';if(!d&&m)return 'Falta escolher o dia.';return d&&m&&new Date(2000,+m-1,+d).getMonth()!==+m-1?'Essa data não existe. Verifique o dia e o mês.':''}
+  if(k==='nif'){v=fi.value.replace(/\s/g,'');return !v||/^\d{9}$/.test(v)?'':'O n.º de contribuinte tem 9 dígitos.'}
+  return fc.checked?'':'Para confirmar, marque esta caixa.'}
+ function bad(){for(var k in CAMPOS)if(k!=='aceite'){var e=erroDe(k);if(e)return e}return ''}
+ function mostra(k){var els=CAMPOS[k],e=VISTO[k]?erroDe(k):'',id='ec-'+k,p=C.querySelector('#'+id),onde=k==='nasc'?fd.parentNode:k==='aceite'?fc.closest('label'):els[0];
+  els.forEach(function(x){x.classList.toggle('ruim',!!e);if(e){x.setAttribute('aria-invalid','true');x.setAttribute('aria-describedby',id)}else{x.removeAttribute('aria-invalid');x.removeAttribute('aria-describedby')}});
+  if(!e){if(p)p.remove();return}
+  if(!p){p=document.createElement('div');p.id=id;p.className='ec';p.setAttribute('role','alert');onde.insertAdjacentElement('afterend',p)}
+  if(p.textContent!==e)p.textContent=e}
+ function chk(){if(go.textContent==='A marcar…')return;go.disabled=false;go.classList.toggle('off',!!bad()||!fc.checked);for(var k in CAMPOS)mostra(k);if(!bad())fx.hidden=true}
+ function todos(){var p=null;for(var k in CAMPOS){VISTO[k]=1;mostra(k);if(!p&&erroDe(k))p=CAMPOS[k][0]}if(p){p.scrollIntoView({block:'center',behavior:'smooth'});try{p.focus({preventScroll:true})}catch(e){}}return !p}
+ fc.onchange=function(){VISTO.aceite=1;chk()};
+ fn.oninput=fp.oninput=fe.oninput=fi.oninput=chk;
+ [['nome',fn],['tel',fp],['mail',fe],['nif',fi]].forEach(function(z){z[1].addEventListener('blur',function(){if(z[1].value.trim()||VISTO[z[0]]){VISTO[z[0]]=1;chk()}})});
+ fd.onchange=fm.onchange=function(){fd.classList.toggle('vz',!fd.value);fm.classList.toggle('vz',!fm.value);if(fd.value&&fm.value)VISTO.nasc=1;chk()};
+ C.querySelector('.nasc').addEventListener('focusout',function(e){if(e.relatedTarget===fd||e.relatedTarget===fm)return;if(fd.value||fm.value){VISTO.nasc=1;chk()}});
+ chk();
  C.querySelector('.back').onclick=pick;
- go.onclick=function(){var sg0=emSug(fe.value);if(sg0)fe.value=sg0;if(!fc.checked){fx.textContent='Para confirmar, marque a caixa de aceitação.';fx.hidden=false;return}if(live){go.disabled=true;go.textContent='A marcar…';var nm=fn.value.trim();
+ go.onclick=function(){var sg0=emSug(fe.value);if(sg0)fe.value=sg0;if(!todos())return;if(live){go.disabled=true;go.textContent='A marcar…';var nm=fn.value.trim();
   fetch(API,{method:'POST',body:JSON.stringify({svc:st.svc.n,price:st.svc.p,dur:st.svc.d,date:ds_(st.day),start:st.slot.t,who:st.slot.av,name:nm,phone:fp.value.trim(),nasc:(fd.value&&fm.value?fd.value+'/'+fm.value:''),email:fe.value.trim(),nif:fi.value.replace(/\s/g,''),consent:!!fc.checked})}).then(function(r){return r.json()}).then(function(j){
    if(j.ok){try{localStorage.setItem('sc_cli',JSON.stringify({n:nm,p:fp.value.trim(),e:fe.value.trim(),i:fi.value.replace(/\s/g,''),d:fd.value,m:fm.value}))}catch(e){}seed(st.day).push({st:j.who,a:st.slot.t,b:st.slot.t+st.svc.d,svc:st.svc.n,c:nm,nw:1});done(j.who,nm)}
    else{live=false;loading=null;st.slot=null;load(function(){pick();var e=C.querySelector('.bkb');if(e)e.insertAdjacentHTML('afterbegin','<p class="bkerr">Esse horário acabou de ser ocupado. Escolha outro, por favor.</p>')})}
@@ -1020,5 +1037,9 @@ m.querySelector('.mcta').addEventListener('click',function(e){e.preventDefault()
 <script>(function(){var L=document.getElementById('lbx'),I=L.querySelector('img');
 document.querySelectorAll('.zoom').forEach(function(z){z.addEventListener('click',function(){var im=z.querySelector('img');I.src=im.src;I.alt=im.alt;L.classList.add('on');document.body.style.overflow='hidden'})});
 function c(){L.classList.remove('on');document.body.style.overflow=''}L.addEventListener('click',function(e){if(e.target!==I)c()});addEventListener('keydown',function(e){if(e.key==='Escape')c()})})();</script>
-<script>/* sem zoom com dois dedos nem toque duplo (iPhone ignora o maximum-scale) */(function(){function no(e){e.preventDefault()}['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,no,{passive:false})});document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});var lt=0;document.addEventListener('touchend',function(e){var n=Date.now();if(n-lt<300&&!(e.target.closest&&e.target.closest('input,select,textarea,a,button,label')))e.preventDefault();lt=n},{passive:false})})();</script></body>
+<script>/* sem zoom com dois dedos nem toque duplo (iPhone ignora o maximum-scale) */(function(){function no(e){e.preventDefault()}['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,no,{passive:false})});document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});var lt=0;document.addEventListener('touchend',function(e){var n=Date.now();if(n-lt<300&&!(e.target.closest&&e.target.closest('input,select,textarea,a,button,label')))e.preventDefault();lt=n},{passive:false})})();</script><style id="erro-no-campo">.fld .ec{display:flex;gap:7px;align-items:flex-start;margin:-3px 4px 3px;font-size:13.5px;line-height:1.35;font-weight:600;color:#FFB4A8;animation:ecin .22s ease-out both}
+.fld .ec:before{content:"!";flex:none;width:17px;height:17px;border-radius:50%;background:#FFB4A8;color:#2A0F0B;font-size:12px;font-weight:800;line-height:17px;text-align:center;margin-top:1px}
+.fld input.ruim,.fld select.ruim,.fld input.ruim:focus,.fld select.ruim:focus{border-color:#FFB4A8!important;box-shadow:0 0 0 1px #FFB4A8}
+@keyframes ecin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.fld .ec{animation:none}}</style></body>
 </html>
