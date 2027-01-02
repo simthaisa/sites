@@ -175,7 +175,7 @@ footer{padding:22px 0;font-size:13px;color:var(--ink-2);border-top:1px solid var
 .tx-b ul+p{margin-top:12px}
 @media(max-width:760px){.hist .txs{padding:6px 18px 22px}.hist summary{padding:12px 18px}.resu{padding-left:16px}.resu .tx-b p{font-size:16px}}
 .vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.vids figure{margin:0}.vids figcaption{margin-top:10px;font-size:15px;line-height:1.5}.case{display:block;width:100%;height:1600px;border:0}.vids video{width:100%;border-radius:16px;background:#111;max-height:70vh}
+.vids figure{margin:0}.vids figcaption{margin-top:10px;font-size:15px;line-height:1.5}.outro{margin-top:clamp(40px,6vw,72px);padding-top:clamp(28px,4vw,44px);border-top:2px solid var(--line)}.outro h4{font-size:clamp(20px,2.2vw,26px);margin:0 0 6px}.outro>p{margin:0 0 20px;color:var(--ink-2)}.case{display:block;width:100%;height:1600px;border:0}.vids video{width:100%;border-radius:16px;background:#111;max-height:70vh}
 
 .stack{border-radius:18px;overflow:hidden;display:flex;flex-direction:column;gap:0}
 .stack img,.stack video{width:100%;display:block}
@@ -730,10 +730,13 @@ function openItem(id,keep){
   const bs=it.sec.map(bl),res=it.res?bs.pop():'';
   if(res)h+=`<div class="resu">${res}</div>`;
   h+=bs.length<2&&!res?`<div class="txs">${bs.join('')}</div>`:`<details class="hist"${keep&&aberta?' open':''}><summary><span>${{en:'Project story',pt:'História do projeto',es:'Historia del proyecto'}[lang]}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="txs">${bs.join('')}</div></details>`;
-  if(it.mail){const m=it.mail,k=lang==='pt'?'pt':'en';h+=`<a class="mail" href="newsletter/${m.f}-${k}.html" target="_blank" rel="noopener"><img src="newsletter/${m.f}-${k}.jpg" alt="" loading="lazy"><span class="mtx"><span class="cat">Newsletter</span><b>${esc(X(m,'t'))}</b><span>${esc(X(m,'d'))}</span><span class="go">${{en:'Read the newsletter',pt:'Ler a newsletter',es:'Leer la newsletter'}[lang]} ↗</span></span></a>`}
+  let ml='';if(it.mail){const m=it.mail,k=lang==='pt'?'pt':'en';ml=`<a class="mail" href="newsletter/${m.f}-${k}.html" target="_blank" rel="noopener"><img src="newsletter/${m.f}-${k}.jpg" alt="" loading="lazy"><span class="mtx"><span class="cat">Newsletter</span><b>${esc(X(m,'t'))}</b><span>${esc(X(m,'d'))}</span><span class="go">${{en:'Read the newsletter',pt:'Ler a newsletter',es:'Leer la newsletter'}[lang]} ↗</span></span></a>`}
+  // com pagina propria, a newsletter vai para o fim, separada: e outro trabalho
+  if(!it.case)h+=ml;
   if(it.case)h+=`<iframe class="case" src="${it.case}?lang=${lang}" title="${esc(L(it,'t'))}" scrolling="no"></iframe>`;
   if(!it.case&&it.videos.length)h+=`<div class="vids">${it.videos.map(v=>`<figure><video src="${v.src||v}" ${v.poster?`poster="${v.poster}" preload="none"`:'preload="metadata"'} controls playsinline></video>${v.cap?`<figcaption>${esc(v.cap[lang]||v.cap.en)}</figcaption>`:''}</figure>`).join('')}</div>`;
   if(!it.case)h+=it.groups.map(slider).join('');
+  if(it.case&&ml)h+=`<section class="outro"><h4>${{en:'A separate piece: newsletter',pt:'Outro conteúdo: newsletter',es:'Otro contenido: newsletter'}[lang]}</h4><p>${{en:'This is not part of the visual identity above. It is an e-mail newsletter sample, created separately.',pt:'Não faz parte da identidade visual acima. É uma amostra de newsletter por e-mail, criada à parte.',es:'No forma parte de la identidad visual de arriba. Es una muestra de newsletter por e-mail, creada aparte.'}[lang]}</p>${ml}</section>`;
   h+=feed(it);
   $('#m-body').innerHTML=h;
   initSliders($('#m-body'));
